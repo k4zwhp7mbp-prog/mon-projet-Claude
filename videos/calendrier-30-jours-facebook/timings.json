@@ -1,0 +1,283 @@
+{
+  "duree_totale_s": 38.711,
+  "scenes": [
+    {
+      "n": "01",
+      "type": "accroche",
+      "debut": 0,
+      "duree": 2.65,
+      "voix_s": 2.4,
+      "clic": null
+    },
+    {
+      "n": "02",
+      "type": "etape",
+      "debut": 2.65,
+      "duree": 7.84,
+      "voix_s": 7.14,
+      "clic": {
+        "x": 832.95,
+        "y": 609.6,
+        "a": 5.2
+      }
+    },
+    {
+      "n": "03",
+      "type": "etape",
+      "debut": 10.49,
+      "duree": 6.55,
+      "voix_s": 5.85,
+      "clic": {
+        "x": 832.95,
+        "y": 609.6,
+        "a": 4
+      }
+    },
+    {
+      "n": "04",
+      "type": "etape",
+      "debut": 17.04,
+      "duree": 8.061,
+      "voix_s": 7.361,
+      "clic": {
+        "x": 684,
+        "y": 555.84,
+        "a": 6
+      }
+    },
+    {
+      "n": "05",
+      "type": "resultat",
+      "debut": 25.101,
+      "duree": 6.9,
+      "voix_s": 6,
+      "clic": null
+    },
+    {
+      "n": "06",
+      "type": "cta",
+      "debut": 32.001,
+      "duree": 6.71,
+      "voix_s": 5.41,
+      "clic": null
+    }
+  ],
+  "sous_titres": [
+    {
+      "debut": 0.1,
+      "fin": 0.522,
+      "texte": "Un mois de"
+    },
+    {
+      "debut": 0.522,
+      "fin": 1.392,
+      "texte": "posts Facebook,"
+    },
+    {
+      "debut": 1.392,
+      "fin": 2.131,
+      "texte": "prêt en 10"
+    },
+    {
+      "debut": 2.131,
+      "fin": 2.65,
+      "texte": "minutes."
+    },
+    {
+      "debut": 2.75,
+      "fin": 3.47,
+      "texte": "Étape 1 :"
+    },
+    {
+      "debut": 3.47,
+      "fin": 4.19,
+      "texte": "sur Claude,"
+    },
+    {
+      "debut": 4.19,
+      "fin": 4.708,
+      "texte": "en version"
+    },
+    {
+      "debut": 4.708,
+      "fin": 5.37,
+      "texte": "gratuite,"
+    },
+    {
+      "debut": 5.37,
+      "fin": 5.888,
+      "texte": "demande un"
+    },
+    {
+      "debut": 5.888,
+      "fin": 7.04,
+      "texte": "calendrier de 30"
+    },
+    {
+      "debut": 7.04,
+      "fin": 7.673,
+      "texte": "jours."
+    },
+    {
+      "debut": 7.673,
+      "fin": 8.796,
+      "texte": "Donne ton activité,"
+    },
+    {
+      "debut": 8.796,
+      "fin": 9.314,
+      "texte": "ta ville et"
+    },
+    {
+      "debut": 9.314,
+      "fin": 10.24,
+      "texte": "tes clients."
+    },
+    {
+      "debut": 10.59,
+      "fin": 11.416,
+      "texte": "Étape 2 :"
+    },
+    {
+      "debut": 11.416,
+      "fin": 12.209,
+      "texte": "demande-lui de"
+    },
+    {
+      "debut": 12.209,
+      "fin": 13.069,
+      "texte": "rédiger chaque"
+    },
+    {
+      "debut": 13.069,
+      "fin": 13.565,
+      "texte": "post,"
+    },
+    {
+      "debut": 13.565,
+      "fin": 14.523,
+      "texte": "avec le texte,"
+    },
+    {
+      "debut": 14.523,
+      "fin": 15.515,
+      "texte": "trois hashtags et"
+    },
+    {
+      "debut": 15.515,
+      "fin": 16.109,
+      "texte": "une idée de"
+    },
+    {
+      "debut": 16.109,
+      "fin": 16.79,
+      "texte": "photo."
+    },
+    {
+      "debut": 17.14,
+      "fin": 17.992,
+      "texte": "Étape 3 :"
+    },
+    {
+      "debut": 17.992,
+      "fin": 19.082,
+      "texte": "dans Meta Business"
+    },
+    {
+      "debut": 19.082,
+      "fin": 19.662,
+      "texte": "Suite,"
+    },
+    {
+      "debut": 19.662,
+      "fin": 20.139,
+      "texte": "ouvre le"
+    },
+    {
+      "debut": 20.139,
+      "fin": 21.375,
+      "texte": "Planificateur."
+    },
+    {
+      "debut": 21.434,
+      "fin": 22.49,
+      "texte": "Colle le texte,"
+    },
+    {
+      "debut": 22.49,
+      "fin": 23.615,
+      "texte": "choisis la date,"
+    },
+    {
+      "debut": 23.615,
+      "fin": 24.851,
+      "texte": "puis programme."
+    },
+    {
+      "debut": 25.201,
+      "fin": 25.976,
+      "texte": "Résultat :"
+    },
+    {
+      "debut": 25.976,
+      "fin": 26.65,
+      "texte": "ton mois est"
+    },
+    {
+      "debut": 26.65,
+      "fin": 27.493,
+      "texte": "programmé,"
+    },
+    {
+      "debut": 27.493,
+      "fin": 28.854,
+      "texte": "sans payer d'outil."
+    },
+    {
+      "debut": 28.909,
+      "fin": 29.988,
+      "texte": "Relis juste chaque"
+    },
+    {
+      "debut": 29.988,
+      "fin": 30.729,
+      "texte": "post avant de"
+    },
+    {
+      "debut": 30.729,
+      "fin": 31.551,
+      "texte": "valider."
+    },
+    {
+      "debut": 32.101,
+      "fin": 33.318,
+      "texte": "Commente CALENDRIER"
+    },
+    {
+      "debut": 33.318,
+      "fin": 34.062,
+      "texte": "et je t'envoie"
+    },
+    {
+      "debut": 34.062,
+      "fin": 35.426,
+      "texte": "le prompt complet."
+    },
+    {
+      "debut": 35.482,
+      "fin": 36.158,
+      "texte": "Suis la page"
+    },
+    {
+      "debut": 36.158,
+      "fin": 36.902,
+      "texte": "pour d'autres"
+    },
+    {
+      "debut": 36.902,
+      "fin": 37.861,
+      "texte": "astuces IA."
+    }
+  ],
+  "avertissements": []
+}

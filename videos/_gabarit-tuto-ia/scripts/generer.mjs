@@ -549,7 +549,7 @@ for (const [index, s] of scenes.entries()) {
     <div class="cta-commente" id="s${s.n}-commente">Commente</div>
     <div class="cta-mot" id="s${s.n}-mot">${echapper(s.mot_cle || "IA")}</div>
     <div class="cta-texte" id="s${s.n}-texte">${marquer(s.ecran || "")}</div>
-    <div class="cta-abonne" id="s${s.n}-abonne"><div class="cta-bouton">+ Abonne-toi</div><div class="cta-sous">${echapper(s.abonnement || "")}</div><div class="cta-pseudo">${echapper(PSEUDO)}</div></div>
+    <div class="cta-abonne" id="s${s.n}-abonne"><div class="cta-bouton">${echapper(s.bouton || "+ Abonne-toi")}</div><div class="cta-sous">${echapper(s.abonnement || "")}</div><div class="cta-pseudo">${echapper(PSEUDO)}</div></div>
   </div>${emojiHTML}`;
     anims.push(`tl.fromTo("#s${s.n}-commente", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);`);
     anims.push(`tl.fromTo("#s${s.n}-mot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.3);`);
