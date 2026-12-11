@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- FICHIER GÉNÉRÉ par scripts/generer.mjs : modifie tuto.json ou le générateur, pas ce fichier. -->
+<html lang="fr">
+<head><meta charset="UTF-8" /></head>
+<body>
+<template id="scene-02-template">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: block; }
+  #root { --fond: #14123A; --fond-2: #211E5C; --texte: #FFF4E2; --accent: #FF8A1F; --succes: #3DDC97; --titre: "Bricolage Grotesque", "DM Sans", sans-serif; --corps: "DM Sans", sans-serif; position: absolute; inset: 0; overflow: hidden; font-family: var(--corps); color: var(--texte); }
+  
+  .scene-int { position: absolute; inset: 0; }
+  .accent { color: var(--accent); }
+  .accroche { position: absolute; left: 90px; right: 90px; top: 280px; height: 920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px; }
+  .accroche-ligne { font-family: var(--titre); font-weight: 800; font-size: 90px; line-height: 1.02; letter-spacing: -0.03em; }
+  .chrono { margin-top: 56px; display: flex; align-items: center; gap: 34px; }
+  .chrono-avant { position: relative; font-family: var(--titre); font-weight: 700; font-size: 110px; color: color-mix(in srgb, var(--texte) 62%, var(--fond)); }
+  .barre { position: absolute; left: -8px; right: -8px; top: 52%; height: 12px; border-radius: 6px; background: var(--accent); transform-origin: 0 50%; }
+  .chrono-fleche { font-size: 96px; font-weight: 700; color: var(--texte); }
+  .chrono-apres { font-family: var(--titre); font-weight: 800; font-size: 136px; color: var(--fond); background: var(--accent); padding: 4px 36px 12px; border-radius: 28px; }
+  .badge { position: absolute; left: 90px; top: 250px; padding: 10px 28px; border-radius: 999px; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-succes { background: var(--succes); }
+  .titre { position: absolute; left: 90px; right: 90px; top: 330px; font-family: var(--titre); font-weight: 800; font-size: 92px; line-height: 1.0; letter-spacing: -0.03em; }
+  .carte { position: absolute; left: 90px; top: 470px; width: 900px; height: 720px; border-radius: 44px; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--texte) 16%, transparent), 0 40px 90px rgba(0, 0, 0, 0.45); }
+  .carte-img { position: absolute; left: 0; top: 0; width: 900px; transform-origin: 0 0; }
+  .carte-img img { display: block; width: 100%; height: 100%; }
+  .clic { position: absolute; width: 0; height: 0; opacity: 0; }
+  .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
+  .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
+  .gain { position: absolute; right: 70px; top: 1120px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .cta { position: absolute; left: 90px; right: 90px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
+  .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
+  .cta-texte { margin-top: 44px; font-size: 54px; font-weight: 600; line-height: 1.2; max-width: 860px; }
+  .cta-abonne { margin-top: 70px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .cta-bouton { padding: 18px 52px; border-radius: 999px; border: 5px solid var(--texte); font-family: var(--titre); font-weight: 800; font-size: 56px; }
+  .cta-sous { font-size: 42px; font-weight: 600; color: color-mix(in srgb, var(--texte) 85%, var(--fond)); }
+  .cta-pseudo { font-size: 38px; font-weight: 700; color: var(--accent); }
+</style>
+<div id="root" data-composition-id="scene-02" data-start="0" data-duration="5.308" data-width="1080" data-height="1920">
+  <div id="s02-scene" class="clip" data-start="0" data-duration="5.308" data-track-index="0">
+    <div class="scene-int" id="s02-int">
+    <div class="badge " id="s02-badge">Étape 1/3</div><div class="titre" id="s02-titre">Joins ton <span class="accent">fichier</span></div><div class="carte" id="s02-carte"><div class="carte-img" id="s02-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/etape-1.png" alt="" /></div><div class="clic" id="s02-clic" style="left:297px;top:428px"><div class="clic-onde" id="s02-onde"></div><div class="clic-point" id="s02-point"></div></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s02-int", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);
+  tl.fromTo("#s02-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+  tl.fromTo("#s02-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+  tl.fromTo("#s02-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);
+  tl.fromTo("#s02-img", { x: 0, y: -880, scale: 1 }, { x: -9, y: -1924.8, scale: 1.7, duration: 1.1, ease: "power2.inOut" }, 0.55);
+  tl.fromTo("#s02-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.08);
+  tl.fromTo("#s02-point", { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.2);
+  tl.fromTo("#s02-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 2.2);
+  tl.to("#s02-clic", { opacity: 0, duration: 0.25 }, 3.1);
+  tl.to({}, { duration: 5.308 }, 0);
+  window.__timelines["scene-02"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>

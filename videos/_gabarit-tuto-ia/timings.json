@@ -1,0 +1,253 @@
+{
+  "duree_totale_s": 33.414,
+  "scenes": [
+    {
+      "n": "01",
+      "type": "accroche",
+      "debut": 0,
+      "duree": 3.087,
+      "voix_s": 2.837,
+      "clic": null
+    },
+    {
+      "n": "02",
+      "type": "etape",
+      "debut": 3.087,
+      "duree": 5.308,
+      "voix_s": 4.608,
+      "clic": {
+        "x": 297,
+        "y": 428,
+        "a": 2.2
+      }
+    },
+    {
+      "n": "03",
+      "type": "etape",
+      "debut": 8.395,
+      "duree": 6.247,
+      "voix_s": 5.547,
+      "clic": {
+        "x": 832.95,
+        "y": 609.6,
+        "a": 4.6
+      }
+    },
+    {
+      "n": "04",
+      "type": "etape",
+      "debut": 14.642,
+      "duree": 6.14,
+      "voix_s": 5.44,
+      "clic": {
+        "x": 832.95,
+        "y": 609.6,
+        "a": 3.6
+      }
+    },
+    {
+      "n": "05",
+      "type": "resultat",
+      "debut": 20.782,
+      "duree": 6.361,
+      "voix_s": 5.461,
+      "clic": null
+    },
+    {
+      "n": "06",
+      "type": "cta",
+      "debut": 27.143,
+      "duree": 6.271,
+      "voix_s": 4.971,
+      "clic": null
+    }
+  ],
+  "sous_titres": [
+    {
+      "debut": 0.1,
+      "fin": 0.711,
+      "texte": "Un rapport de"
+    },
+    {
+      "debut": 0.711,
+      "fin": 1.766,
+      "texte": "40 pages ?"
+    },
+    {
+      "debut": 1.766,
+      "fin": 2.432,
+      "texte": "Résumé en 2"
+    },
+    {
+      "debut": 2.432,
+      "fin": 3.087,
+      "texte": "minutes."
+    },
+    {
+      "debut": 3.187,
+      "fin": 3.964,
+      "texte": "Étape 1 :"
+    },
+    {
+      "debut": 3.964,
+      "fin": 5.02,
+      "texte": "ouvre ton assistant"
+    },
+    {
+      "debut": 5.02,
+      "fin": 5.361,
+      "texte": "IA,"
+    },
+    {
+      "debut": 5.361,
+      "fin": 6.324,
+      "texte": "touche le plus,"
+    },
+    {
+      "debut": 6.324,
+      "fin": 7.07,
+      "texte": "puis joins ton"
+    },
+    {
+      "debut": 7.07,
+      "fin": 8.041,
+      "texte": "fichier PDF."
+    },
+    {
+      "debut": 8.495,
+      "fin": 9.206,
+      "texte": "Étape 2 :"
+    },
+    {
+      "debut": 9.206,
+      "fin": 10.287,
+      "texte": "colle ce prompt."
+    },
+    {
+      "debut": 10.287,
+      "fin": 10.969,
+      "texte": "Résume en 5"
+    },
+    {
+      "debut": 10.969,
+      "fin": 11.51,
+      "texte": "points :"
+    },
+    {
+      "debut": 11.51,
+      "fin": 12.392,
+      "texte": "chiffres clés,"
+    },
+    {
+      "debut": 12.392,
+      "fin": 12.903,
+      "texte": "risques et"
+    },
+    {
+      "debut": 12.903,
+      "fin": 13.529,
+      "texte": "décisions à"
+    },
+    {
+      "debut": 13.529,
+      "fin": 14.277,
+      "texte": "prendre."
+    },
+    {
+      "debut": 14.742,
+      "fin": 15.502,
+      "texte": "Étape 3 :"
+    },
+    {
+      "debut": 15.502,
+      "fin": 16.231,
+      "texte": "demande-lui un"
+    },
+    {
+      "debut": 16.231,
+      "fin": 17.355,
+      "texte": "tableau d'actions,"
+    },
+    {
+      "debut": 17.355,
+      "fin": 18.388,
+      "texte": "avec un responsable"
+    },
+    {
+      "debut": 18.388,
+      "fin": 19.178,
+      "texte": "et une échéance"
+    },
+    {
+      "debut": 19.178,
+      "fin": 20.439,
+      "texte": "pour chaque ligne."
+    },
+    {
+      "debut": 20.882,
+      "fin": 21.563,
+      "texte": "Résultat :"
+    },
+    {
+      "debut": 21.563,
+      "fin": 22.393,
+      "texte": "un plan d'actions"
+    },
+    {
+      "debut": 22.393,
+      "fin": 22.896,
+      "texte": "clair,"
+    },
+    {
+      "debut": 22.896,
+      "fin": 23.666,
+      "texte": "prêt à envoyer"
+    },
+    {
+      "debut": 23.666,
+      "fin": 24.668,
+      "texte": "à ton équipe."
+    },
+    {
+      "debut": 24.673,
+      "fin": 25.384,
+      "texte": "Deux heures de"
+    },
+    {
+      "debut": 25.384,
+      "fin": 26.563,
+      "texte": "lecture gagnées."
+    },
+    {
+      "debut": 27.243,
+      "fin": 28.29,
+      "texte": "Commente RÉSUMÉ et"
+    },
+    {
+      "debut": 28.29,
+      "fin": 29.009,
+      "texte": "je t'envoie le"
+    },
+    {
+      "debut": 29.009,
+      "fin": 30.209,
+      "texte": "prompt complet."
+    },
+    {
+      "debut": 30.252,
+      "fin": 31.233,
+      "texte": "Abonne-toi pour un"
+    },
+    {
+      "debut": 31.233,
+      "fin": 31.822,
+      "texte": "tuto IA par"
+    },
+    {
+      "debut": 31.822,
+      "fin": 32.433,
+      "texte": "jour."
+    }
+  ],
+  "avertissements": []
+}
