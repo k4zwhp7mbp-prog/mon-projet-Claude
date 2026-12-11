@@ -14,6 +14,7 @@ voix off, calage des sous-titres, zooms, compositions HyperFrames. L'exemple liv
 | Scène       | Durée typique | Ce qui s'affiche                                                                 |
 | ----------- | ------------- | -------------------------------------------------------------------------------- |
 | `accroche`  | 3 s maximum   | Grand titre + compteur avant / après (ex. « ~~2 h~~ → 2 min »)                  |
+| `intro`     | 4 à 6 s (facultative) | Présentation de la chaîne juste après l'accroche : logo, nom, promesse, rythme |
 | `etape` x 3 | 4 à 7 s       | Badge « Étape 1/3 », titre court, capture d'écran qui zoome puis clic animé     |
 | `resultat`  | 4 à 7 s       | Badge « Résultat », capture du résultat, tampon de gain (« ✓ 2 h gagnées »)      |
 | `cta`       | 4 à 6 s       | « Commente MOT-CLÉ », promesse, bouton « + Abonne-toi », pseudo                 |
@@ -84,6 +85,8 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
 | `gain`         | resultat                     | Texte du tampon vert, ex. `"2 h gagnées"`                                                |
 | `mot_cle`      | cta                          | Mot à commenter, ex. `"RÉSUMÉ"`                                                          |
 | `abonnement`   | cta                          | Promesse sous le bouton, ex. `"Un tuto IA par jour"`                                     |
+| `sur`, `promesse`, `etiquette` | intro | Petite ligne au-dessus du nom (« Bienvenue sur »), promesse sous le nom, pastille verte (« 1 astuce IA chaque semaine ») |
+| `logo`, `initiale` | intro (facultatif) | Image ronde du logo (chemin), ou lettre affichée à sa place                     |
 | `bouton`       | cta (facultatif)             | Texte du bouton, `"+ Abonne-toi"` par défaut (ex. `"+ Suis la page"` sur Facebook)       |
 | `frappe`       | etape (facultatif)           | Prompt qui s'écrit lettre à lettre dans une bulle, puis s'efface avant le clic           |
 | `frappe_debut` | etape (facultatif)           | Seconde où la frappe commence (1,0 par défaut)                                           |
@@ -200,6 +203,19 @@ produit `NN.wav` :
   virgule, 0,1 s ailleurs ; début et fin coupés net, fondus de 8 ms sans clic ;
 - volume normalisé à -16 LUFS (crête -1,5 dB), identique d'une scène à l'autre.
 
+**Contrôle par transcription** (`voix.verification`, activé par défaut, `false` pour le couper) :
+`scripts/verifier-voix.mjs` transcrit chaque prise avec ElevenLabs Scribe (une seule fois par prise,
+cache `assets/voix/NN.mots*.json`) et :
+- coupe les hésitations (« euh », « heu », « hum »…) et les bruits repérés ;
+- coupe le « e » muet traîné en fin de phrase (« programme-euh ») : creux de la dernière consonne suivi
+  d'une voyelle tenue ;
+- retire les bouts de son isolés de moins de 80 ms en début ou fin de prise (attaque coupée) ;
+- avertit si une hésitation reste audible ou si la transcription ne correspond pas au texte (mot mal
+  prononcé : « Commente » entendu « Commande », par exemple) ;
+- cale les sous-titres sur les temps réels de chaque mot.
+Évite de finir une phrase sur un mot à « e » muet ou sur un nom de bouton anglais (« Programmer ») :
+la voix clonée a tendance à y ajouter un « euh ».
+
 Changer le nettoyage ne recoûte aucun crédit : `npm run generer` repart des prises brutes. Pour
 ajuster, mets un objet à la place de `true`, par exemple
 `"nettoyage": { "pauseLongue": 0.4, "pauseVirgule": 0.2 }`, ou `false` pour le couper.
@@ -228,10 +244,10 @@ Un groupe de 1 à 3 mots à la fois, le mot prononcé surligné en orange, entre
 haut (hors de l'interface TikTok / Reels / Shorts). Le texte vient du champ `voix`, donc
 l'orthographe est toujours exacte.
 
-Le calage est estimé : chaque mot reçoit une part de la parole proportionnelle à sa longueur, la
-ponctuation ajoute une pause, et les silences de début et de fin sont détectés par FFmpeg. Le modèle
-Whisper ne peut pas être téléchargé dans cet environnement (huggingface.co bloqué). Les temps
-calculés sont écrits dans `timings.json` pour contrôle.
+Avec la voix ElevenLabs, chaque mot prend ses temps réels, donnés par la transcription Scribe
+(voir Contrôle par transcription). Sans transcription (Kokoro, réseau coupé), le calage est estimé :
+chaque mot reçoit une part de la parole proportionnelle à sa longueur, la ponctuation ajoute une
+pause. Les temps sont écrits dans `timings.json` pour contrôle.
 
 ## Musique
 

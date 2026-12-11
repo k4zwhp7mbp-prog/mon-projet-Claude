@@ -28,6 +28,13 @@
   .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
   .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
   .gain { position: absolute; right: 70px; top: 1120px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .intro { position: absolute; left: 90px; right: 90px; top: 240px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .intro-logo { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 170px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent), 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .intro-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-sur { margin-top: 64px; font-size: 46px; font-weight: 600; color: color-mix(in srgb, var(--texte) 80%, var(--fond)); }
+  .intro-nom { margin-top: 10px; font-family: var(--titre); font-weight: 800; font-size: 112px; line-height: 1.0; letter-spacing: -0.03em; }
+  .intro-promesse { margin-top: 40px; font-size: 54px; font-weight: 700; line-height: 1.2; max-width: 860px; }
+  .intro-etiquette { margin-top: 48px; padding: 14px 40px; border-radius: 999px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; }
   .cta { position: absolute; left: 90px; right: 90px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
   .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
@@ -51,15 +58,10 @@
   .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
   .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
-<div id="root" data-composition-id="scene-06" data-start="0" data-duration="6.71" data-width="1080" data-height="1920">
-  <div id="s06-scene" class="clip" data-start="0" data-duration="6.71" data-track-index="0">
+<div id="root" data-composition-id="scene-06" data-start="0" data-duration="6.9" data-width="1080" data-height="1920">
+  <div id="s06-scene" class="clip" data-start="0" data-duration="6.9" data-track-index="0">
     <div class="scene-int" id="s06-int"><div class="cam" id="s06-cam"><div class="coup" id="s06-coup">
-    <div class="cta">
-    <div class="cta-commente" id="s06-commente">Commente</div>
-    <div class="cta-mot" id="s06-mot">CALENDRIER</div>
-    <div class="cta-texte" id="s06-texte">et reçois le prompt complet</div>
-    <div class="cta-abonne" id="s06-abonne"><div class="cta-bouton">+ Suis la page</div><div class="cta-sous">Des astuces IA chaque semaine</div><div class="cta-pseudo">Les astuces de Kol</div></div>
-  </div>
+    <div class="badge badge-succes" id="s06-badge">Résultat</div><div class="titre" id="s06-titre">Mois <span class="accent">programmé</span></div><div class="carte" id="s06-carte"><div class="carte-img" id="s06-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/resultat.png" alt="" /></div></div><div class="gain" id="s06-gain">✓ <span id="s06-gain-n">8</span> h gagnées</div>
     </div></div></div>
   </div>
 </div>
@@ -67,14 +69,16 @@
 (function () {
   var tl = gsap.timeline({ paused: true });
   tl.fromTo("#s06-int", { opacity: 0, scale: 1.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 0);
-  tl.fromTo("#s06-commente", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
-  tl.fromTo("#s06-mot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.3);
-  tl.to("#s06-mot", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.2);
-  tl.fromTo("#s06-texte", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.7);
-  tl.fromTo("#s06-abonne", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.691);
-  tl.fromTo("#s06-coup", { scale: 1 }, { scale: 1.06, duration: 0.1, ease: "power2.out", immediateRender: false }, 0.35);
-  tl.fromTo("#s06-coup", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.45);
-  tl.to({}, { duration: 6.71 }, 0);
+  tl.fromTo("#s06-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+  tl.fromTo("#s06-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+  tl.fromTo("#s06-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);
+  tl.fromTo("#s06-img", { x: 0, y: -280, scale: 1 }, { x: -36, y: -331.2, scale: 1.08, duration: 1.1, ease: "power2.inOut" }, 0.55);
+  tl.fromTo("#s06-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 1.9);
+  tl.fromTo("#s06-cam", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 4);
+  tl.fromTo("#s06-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 6.1);
+  tl.fromTo("#s06-gain", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2.2)" }, 2);
+  tl.fromTo("#s06-gain-n", { innerText: 0 }, { innerText: 8, snap: { innerText: 1 }, duration: 0.6, ease: "power2.out" }, 2);
+  tl.to({}, { duration: 6.9 }, 0);
   window.__timelines["scene-06"] = tl;
 })();
 </script>

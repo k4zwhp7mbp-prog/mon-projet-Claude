@@ -28,6 +28,13 @@
   .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
   .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
   .gain { position: absolute; right: 70px; top: 1120px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .intro { position: absolute; left: 90px; right: 90px; top: 240px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .intro-logo { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 170px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent), 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .intro-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-sur { margin-top: 64px; font-size: 46px; font-weight: 600; color: color-mix(in srgb, var(--texte) 80%, var(--fond)); }
+  .intro-nom { margin-top: 10px; font-family: var(--titre); font-weight: 800; font-size: 112px; line-height: 1.0; letter-spacing: -0.03em; }
+  .intro-promesse { margin-top: 40px; font-size: 54px; font-weight: 700; line-height: 1.2; max-width: 860px; }
+  .intro-etiquette { margin-top: 48px; padding: 14px 40px; border-radius: 999px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; }
   .cta { position: absolute; left: 90px; right: 90px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
   .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
@@ -51,10 +58,10 @@
   .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
   .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
-<div id="root" data-composition-id="scene-05" data-start="0" data-duration="6.9" data-width="1080" data-height="1920">
-  <div id="s05-scene" class="clip" data-start="0" data-duration="6.9" data-track-index="0">
+<div id="root" data-composition-id="scene-05" data-start="0" data-duration="8.15" data-width="1080" data-height="1920">
+  <div id="s05-scene" class="clip" data-start="0" data-duration="8.15" data-track-index="0">
     <div class="scene-int" id="s05-int"><div class="cam" id="s05-cam"><div class="coup" id="s05-coup">
-    <div class="badge badge-succes" id="s05-badge">Résultat</div><div class="titre" id="s05-titre">Mois <span class="accent">programmé</span></div><div class="carte" id="s05-carte"><div class="carte-img" id="s05-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/resultat.png" alt="" /></div></div><div class="gain" id="s05-gain">✓ <span id="s05-gain-n">8</span> h gagnées</div><div class="emoji" id="s05-emoji">✅</div>
+    <div class="badge " id="s05-badge">Étape 3/3</div><div class="titre" id="s05-titre">Programme dans <span class="accent">Meta</span></div><div class="carte" id="s05-carte"><div class="carte-img" id="s05-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/etape-3.png" alt="" /></div><div class="projecteur" id="s05-projecteur" style="left:607px;top:429.32px;width:280px;height:150px"></div><div class="clic" id="s05-clic" style="left:747px;top:504.32px"><div class="clic-onde" id="s05-onde"></div></div><div class="curseur" id="s05-curseur" style="left:747px;top:504.32px"><svg viewBox="0 0 40 52" width="64" height="83"><path d="M3 3 L3 43 L13 33 L20 49 L28 45 L21 30 L35 30 Z" fill="#FFFFFF" stroke="#0B0A1F" stroke-width="3.5" stroke-linejoin="round"/></svg></div></div>
     </div></div></div>
   </div>
 </div>
@@ -62,20 +69,26 @@
 (function () {
   var tl = gsap.timeline({ paused: true });
   tl.fromTo("#s05-int", { opacity: 0, scale: 1.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 0);
-  tl.fromTo("#s05-emoji", { opacity: 0, scale: 0.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 10, duration: 0.45, ease: "back.out(2.6)" }, 0.35);
-  tl.fromTo("#s05-emoji", { rotation: 10 }, { rotation: -6, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 0.8);
   tl.fromTo("#s05-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
   tl.fromTo("#s05-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
   tl.fromTo("#s05-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);
-  tl.fromTo("#s05-img", { x: 0, y: -280, scale: 1 }, { x: -36, y: -331.2, scale: 1.08, duration: 1.1, ease: "power2.inOut" }, 0.55);
+  tl.fromTo("#s05-img", { x: 0, y: -200, scale: 1 }, { x: -45, y: -836.8, scale: 1.1, duration: 1.1, ease: "power2.inOut" }, 0.55);
+  tl.fromTo("#s05-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 6.58);
+  tl.fromTo("#s05-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 6.7);
+  tl.to("#s05-clic", { opacity: 0, duration: 0.25 }, 7.6);
+  tl.fromTo("#s05-curseur", { opacity: 0, x: 9, y: 172.48 }, { opacity: 1, duration: 0.15 }, 5.85);
+  tl.fromTo("#s05-curseur", { x: 9, y: 172.48 }, { x: 0, y: 0, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 5.85);
+  tl.fromTo("#s05-curseur", { scale: 1 }, { scale: 0.8, duration: 0.08, ease: "power1.in", immediateRender: false }, 6.7);
+  tl.fromTo("#s05-curseur", { scale: 0.8 }, { scale: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, 6.78);
+  tl.fromTo("#s05-curseur", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 7.7);
+  tl.fromTo("#s05-projecteur", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 6.3);
+  tl.fromTo("#s05-projecteur", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 7.8);
+  tl.fromTo("#s05-coup", { scale: 1 }, { scale: 1.04, duration: 0.1, ease: "power2.out", immediateRender: false }, 6.7);
+  tl.fromTo("#s05-coup", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 6.8);
   tl.fromTo("#s05-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 1.9);
   tl.fromTo("#s05-cam", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 4);
   tl.fromTo("#s05-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 6.1);
-  tl.fromTo("#s05-gain", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2.2)" }, 2);
-  tl.fromTo("#s05-gain-n", { innerText: 0 }, { innerText: 8, snap: { innerText: 1 }, duration: 0.6, ease: "power2.out" }, 2);
-  tl.fromTo("#s05-coup", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: false }, 2.1);
-  tl.fromTo("#s05-coup", { scale: 1.07 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 2.2);
-  tl.to({}, { duration: 6.9 }, 0);
+  tl.to({}, { duration: 8.15 }, 0);
   window.__timelines["scene-05"] = tl;
 })();
 </script>

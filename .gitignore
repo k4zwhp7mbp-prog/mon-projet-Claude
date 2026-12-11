@@ -18,3 +18,6 @@ videos/*/echantillons/
 
 # Prises brutes ElevenLabs (avant nettoyage)
 videos/*/assets/voix/*.brut.wav
+
+# Transcriptions de la voix clonée (contrôle des prises)
+videos/*/assets/voix/*.mots*.json

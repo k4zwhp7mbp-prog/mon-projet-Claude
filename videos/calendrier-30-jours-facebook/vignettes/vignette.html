@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Vignette de la vidéo 02. Taille choisie par le fragment : #1080x1920, #1080x1350, #1080x1080.
+     Concept : le calendrier qui se remplit tout seul, et le chrono barré 8 h → 10 min. -->
+<html lang="fr"><head><meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; }
+  :root { --fond: #14123A; --fond2: #211E5C; --creme: #FFF4E2; --orange: #FF8A1F; --menthe: #3DDC97; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: var(--w); height: var(--h); overflow: hidden; background: var(--fond); font-family: "DM Sans", sans-serif; color: var(--creme); position: relative; }
+  .decor { position: absolute; inset: 0; background: radial-gradient(circle at 88% 6%, rgba(255,138,31,.30) 0, transparent 36%), radial-gradient(circle at 6% 92%, var(--fond2) 0, transparent 55%); }
+  .zone { position: absolute; left: 0; right: 0; top: 50%; height: var(--zh); transform: translateY(-50%); padding: 0 84px; display: flex; flex-direction: column; justify-content: center; }
+  .marque { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 36px; color: rgba(255,244,226,.85); }
+  .k { width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--fond); display: grid; place-items: center; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 38px; }
+  h1 { margin-top: 34px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: var(--t); line-height: .92; letter-spacing: -.04em; }
+  h1 em { font-style: normal; color: var(--orange); }
+  .chrono { margin-top: 30px; display: flex; align-items: center; gap: 26px; }
+  .avant { position: relative; font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 96px; color: rgba(255,244,226,.55); }
+  .avant::after { content: ""; position: absolute; left: -8px; right: -8px; top: 52%; height: 12px; border-radius: 6px; background: var(--orange); transform: rotate(-6deg); }
+  .fleche { font-size: 80px; font-weight: 700; }
+  .apres { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 120px; color: var(--fond); background: var(--orange); padding: 0 32px 8px; border-radius: 26px; transform: rotate(-3deg); }
+  .cal { margin-top: 44px; background: var(--creme); border-radius: 30px; padding: 22px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; box-shadow: 0 30px 70px rgba(0,0,0,.45); transform: rotate(-2deg); width: var(--cw); }
+  .j { height: var(--jh); border-radius: 10px; background: #ECE4D3; }
+  .j.p { background: var(--orange); } .j.m { background: var(--menthe); }
+  .gratuit { position: absolute; right: 110px; bottom: var(--gb); padding: 16px 30px; border-radius: 999px; background: var(--menthe); color: var(--fond); font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 44px; transform: rotate(4deg); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .haut, .bas { position: absolute; left: 84px; display: none; font-family: "Bricolage Grotesque"; font-weight: 800; }
+  .haut { top: 200px; padding: 14px 30px; border-radius: 999px; border: 4px solid var(--orange); color: var(--orange); font-size: 38px; letter-spacing: .04em; }
+  .bas { top: 1560px; right: 84px; font-family: "DM Sans"; font-weight: 700; font-size: 44px; color: rgba(255,244,226,.85); }
+  .outils { margin-top: 30px; font-size: 38px; font-weight: 600; color: rgba(255,244,226,.9); }
+</style></head>
+<body>
+  <div class="decor"></div>
+  <div class="zone">
+    <div class="marque"><div class="k">K</div>Les astuces de Kol</div>
+    <h1>1 mois de <em>posts</em><br>Facebook</h1>
+    <div class="chrono"><div class="avant">8 h</div><div class="fleche">→</div><div class="apres">10 min</div></div>
+    <div class="cal" id="cal"></div>
+    <div class="outils">Claude + Meta Business Suite</div>
+  </div>
+  <div class="gratuit">✓ 0 FCFA</div>
+  <div class="haut" id="haut">TUTO IA · ASTUCE N° 1</div>
+  <div class="bas" id="bas">Le prompt complet en commentaire</div>
+<script>
+  var t = (location.hash || "#1080x1920").slice(1).split("x").map(Number), w = t[0], h = t[1];
+  var r = document.documentElement.style;
+  r.setProperty("--w", w + "px"); r.setProperty("--h", h + "px");
+  // Zone utile : 4:5 centrée sur la couverture Reel (le fil recadre), pleine hauteur sinon.
+  var zh = Math.min(h, Math.round(w * 1.25)) - (h === w ? 40 : 0);
+  r.setProperty("--zh", zh + "px");
+  r.setProperty("--t", (h === w ? 112 : 132) + "px");
+  r.setProperty("--jh", (h === w ? 26 : 40) + "px");
+  r.setProperty("--cw", (h === w ? 600 : 760) + "px");
+  r.setProperty("--gb", Math.round((h - zh) / 2 + (h === w ? 60 : 90)) + "px");
+  if (h > w * 1.4) { document.getElementById("haut").style.display = "block"; document.getElementById("bas").style.display = "block"; }
+  if (h === w) { document.querySelector(".outils").style.display = "none"; }
+  var pleins = { 3: "p", 5: "m", 7: "p", 10: "p", 12: "m", 14: "p", 17: "p", 19: "m", 21: "p", 24: "p", 26: "m", 28: "p" };
+  var c = document.getElementById("cal");
+  for (var i = 0; i < 35; i++) { var d = document.createElement("div"); d.className = "j " + (pleins[i] || ""); c.appendChild(d); }
+</script>
+</body></html>

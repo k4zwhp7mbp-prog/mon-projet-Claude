@@ -18,7 +18,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFil
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as A from "./animations.mjs";
-import { nettoyerVoix } from "./nettoyage-voix.mjs";
+import { lire, nettoyerVoix } from "./nettoyage-voix.mjs";
+import { alignerMots, coupesHesitations, transcrire } from "./verifier-voix.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -235,9 +236,26 @@ for (const s of scenes) {
     // Nettoyage automatique : souffles retirés, pauses régulières, volume normalisé.
     if (VOIX.nettoyage === false) copyFileSync(brut, wav);
     else {
-      const r = nettoyerVoix(brut, wav, { ...(typeof VOIX.nettoyage === "object" ? VOIX.nettoyage : {}), texte: s.voix });
-      console.log(`🧹 Voix ${s.n} : ${r.souffles_retires} souffle(s) retiré(s), ${r.pauses} pause(s) régularisée(s), ${r.duree_avant_s} → ${r.duree_apres_s} s`);
+      // Hésitations (« euh ») et « e » muet traîné en fin de phrase : repérés par transcription de la prise brute.
+      let coupes = [];
+      const motsBruts = VOIX.verification === false ? null : await transcrire(brut, join(ICI, `assets/voix/${s.n}.mots-brut.json`));
+      if (motsBruts) {
+        const h = coupesHesitations(motsBruts, lire(brut, 24000), 24000);
+        coupes = h.coupes;
+        if (h.hesitations.length) console.log(`✂️  Voix ${s.n} : hésitation(s) retirée(s) : ${h.hesitations.join(", ")}`);
+        if (h.schwas.length) console.log(`✂️  Voix ${s.n} : « e » final traîné coupé : ${h.schwas.join(", ")}`);
+      }
+      const r = nettoyerVoix(brut, wav, { ...(typeof VOIX.nettoyage === "object" ? VOIX.nettoyage : {}), texte: s.voix, coupes });
+      console.log(`🧹 Voix ${s.n} : ${r.souffles_retires} souffle(s), ${r.parasites_retires} bruit(s) de bord retiré(s), ${r.pauses} pause(s) régularisée(s), ${r.duree_avant_s} → ${r.duree_apres_s} s`);
     }
+  }
+  // Transcription de la prise finale : contrôle du texte et temps réels des mots pour les sous-titres.
+  if (VOIX.moteur === "elevenlabs" && VOIX.verification !== false) {
+    s.mots = await transcrire(wav, join(ICI, `assets/voix/${s.n}.mots.json`));
+    if (s.mots) {
+      const reste = s.mots.filter((w) => w.type === "audio_event" || (w.type === "word" && /^(euh+|heu+|hum+|hmm+)[.,!?]*$/i.test(w.texte)));
+      if (reste.length) avertir(`Voix ${s.n} : hésitation encore audible (${reste.map((w) => w.texte).join(", ")}). Reformule la phrase ou change voix.elevenlabs.graine.`);
+    } else avertir(`Voix ${s.n} : transcription indisponible, sous-titres calés par estimation et hésitations non contrôlées.`);
   }
   s.voixDuree = duree(wav);
   s.parole = zoneParole(wav, s.voixDuree);
@@ -245,12 +263,12 @@ for (const s of scenes) {
 
 // ── 2. Durées et positions des scènes ─────────────────────────────────────
 const DECALAGE_VOIX = 0.1; // la voix démarre 0,1 s après le début de la scène
-const PAUSE = { accroche: 0.15, etape: 0.6, resultat: 0.8, cta: 1.2 };
+const PAUSE = { accroche: 0.15, intro: 0.25, etape: 0.6, resultat: 0.8, cta: 1.2 };
 let t = 0;
 const nbEtapes = scenes.filter((s) => s.type === "etape").length;
 let numEtape = 0;
 for (const s of scenes) {
-  if (!["accroche", "etape", "resultat", "cta"].includes(s.type)) throw new Error(`Scène ${s.n} : type inconnu « ${s.type} »`);
+  if (!["accroche", "intro", "etape", "resultat", "cta"].includes(s.type)) throw new Error(`Scène ${s.n} : type inconnu « ${s.type} »`);
   if (s.type === "etape") s.numero = ++numEtape;
   s.debut = r3(t);
   s.duree = r3(DECALAGE_VOIX + s.voixDuree + (PAUSE[s.type] ?? 0.3));
@@ -263,7 +281,8 @@ if (nbEtapes > 3) avertir(`${nbEtapes} étapes : le format en prévoit 3 au maxi
 if (TOTAL < 30 || TOTAL > 60) avertir(`Durée totale ${TOTAL.toFixed(1)} s : le format vise 30 à 60 s.`);
 
 // ── 3. Sous-titres mot à mot ──────────────────────────────────────────────
-// Sans modèle de transcription, chaque mot reçoit une part de la zone de parole
+// Avec la transcription ElevenLabs (verifier-voix.mjs), chaque mot prend ses temps réels.
+// Sans transcription, chaque mot reçoit une part de la zone de parole
 // proportionnelle à sa longueur ; la ponctuation ajoute une pause.
 function decouperMots(texte) {
   const bruts = texte.split(/\s+/).filter(Boolean);
@@ -293,11 +312,16 @@ for (const s of scenes) {
   const finParole = s.debut + DECALAGE_VOIX + s.parole.fin;
   const k = (finParole - debutParole) / total;
   let c = debutParole;
-  const timed = unites.map((u) => {
-    const w = { texte: u.m, debut: r3(c), fin: r3(c + u.p * k) };
-    c += (u.p + u.g) * k;
-    return w;
-  });
+  const reels = s.mots ? alignerMots(mots, s.mots) : null;
+  if (s.mots && !reels) avertir(`Voix ${s.n} : la transcription ne correspond pas au texte, sous-titres calés par estimation. Réécoute la scène.`);
+  const base = s.debut + DECALAGE_VOIX;
+  const timed = reels
+    ? unites.map((u, i) => ({ texte: u.m, debut: r3(base + reels[i].debut), fin: r3(base + reels[i].fin) }))
+    : unites.map((u) => {
+        const w = { texte: u.m, debut: r3(c), fin: r3(c + u.p * k) };
+        c += (u.p + u.g) * k;
+        return w;
+      });
   // Groupes de 3 mots / 18 caractères maximum, coupés après la ponctuation.
   let g = [];
   const pousser = () => {
@@ -408,6 +432,13 @@ const CSS_SCENES = `
   .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
   .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
   .gain { position: absolute; right: ${L.marge - 20}px; top: ${L.carteY + L.carteH - 70}px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .intro { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: 240px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .intro-logo { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 170px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent), 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .intro-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-sur { margin-top: 64px; font-size: 46px; font-weight: 600; color: color-mix(in srgb, var(--texte) 80%, var(--fond)); }
+  .intro-nom { margin-top: 10px; font-family: var(--titre); font-weight: 800; font-size: 112px; line-height: 1.0; letter-spacing: -0.03em; }
+  .intro-promesse { margin-top: 40px; font-size: 54px; font-weight: 700; line-height: 1.2; max-width: 860px; }
+  .intro-etiquette { margin-top: 48px; padding: 14px 40px; border-radius: 999px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; }
   .cta { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
   .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
@@ -544,6 +575,28 @@ for (const [index, s] of scenes.entries()) {
       if (R.coup_zoom) anims.push(...A.coupZoom(`#s${s.n}-coup`, a + 0.1));
       audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
     }
+  } else if (s.type === "intro") {
+    // Présentation de la chaîne juste après l'accroche : logo, nom, promesse, rythme de publication.
+    const initiale = echapper((s.initiale || PSEUDO.replace(/^@/, "").trim()[0] || "?").toUpperCase());
+    const logo = s.logo ? `<img src="${echapper(s.logo)}" alt="" />` : initiale;
+    contenu = `<div class="intro">
+    <div class="intro-logo" id="s${s.n}-logo">${logo}</div>
+    ${s.sur ? `<div class="intro-sur" id="s${s.n}-sur">${echapper(s.sur)}</div>` : ""}
+    <div class="intro-nom" id="s${s.n}-nom">${marquer(s.ecran || PSEUDO)}</div>
+    ${s.promesse ? `<div class="intro-promesse" id="s${s.n}-promesse">${marquer(s.promesse)}</div>` : ""}
+    ${s.etiquette ? `<div class="intro-etiquette" id="s${s.n}-etiquette">${echapper(s.etiquette)}</div>` : ""}
+  </div>${emojiHTML}`;
+    anims.push(`tl.fromTo("#s${s.n}-logo", { opacity: 0, scale: 0.3, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 0.05);`);
+    if (s.sur) anims.push(`tl.fromTo("#s${s.n}-sur", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.3);`);
+    anims.push(`tl.fromTo("#s${s.n}-nom", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.42);`);
+    if (s.promesse) anims.push(`tl.fromTo("#s${s.n}-promesse", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, ${r3(Math.min(1.2, s.duree * 0.35))});`);
+    if (s.etiquette) {
+      const e = Math.min(2.0, s.duree * 0.55);
+      anims.push(`tl.fromTo("#s${s.n}-etiquette", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, ${r3(e)});`);
+      audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + e, 0.5, 0.45);
+    }
+    anims.push(`tl.to("#s${s.n}-logo", { y: -12, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.6);`);
+    if (R.coup_zoom) anims.push(...A.coupZoom(`#s${s.n}-coup`, 0.45, 1.04));
   } else if (s.type === "cta") {
     contenu = `<div class="cta">
     <div class="cta-commente" id="s${s.n}-commente">Commente</div>
