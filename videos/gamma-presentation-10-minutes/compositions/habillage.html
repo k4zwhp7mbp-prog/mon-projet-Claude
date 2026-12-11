@@ -15,8 +15,8 @@
   .progression { position: absolute; left: 90px; right: 90px; top: 196px; height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--texte) 14%, transparent); overflow: hidden; }
   .progression-fill { position: absolute; inset: 0; background: var(--accent); border-radius: 8px; transform-origin: 0 50%; }
 </style>
-<div id="root" data-composition-id="habillage" data-start="0" data-duration="39.1" data-width="1080" data-height="1920">
-  <div id="habillage-fond" class="clip" data-start="0" data-duration="39.1" data-track-index="0">
+<div id="root" data-composition-id="habillage" data-start="0" data-duration="37.01" data-width="1080" data-height="1920">
+  <div id="habillage-fond" class="clip" data-start="0" data-duration="37.01" data-track-index="0">
     <div class="decor"></div>
     <div class="entete"><span>IA &amp; productivité</span><b>TUTO IA</b></div>
     <div class="progression"><div class="progression-fill" id="progression-fill"></div></div>
@@ -25,8 +25,8 @@
 <script>
 (function () {
   var tl = gsap.timeline({ paused: true });
-  tl.fromTo("#progression-fill", { scaleX: 0 }, { scaleX: 1, duration: 39.1, ease: "none" }, 0);
-  tl.to({}, { duration: 39.1 }, 0);
+  tl.fromTo("#progression-fill", { scaleX: 0 }, { scaleX: 1, duration: 37.01, ease: "none" }, 0);
+  tl.to({}, { duration: 37.01 }, 0);
   window.__timelines["habillage"] = tl;
 })();
 </script>

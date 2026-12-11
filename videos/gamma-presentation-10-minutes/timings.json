@@ -1,20 +1,20 @@
 {
-  "duree_totale_s": 39.1,
+  "duree_totale_s": 37.01,
   "scenes": [
     {
       "n": "01",
       "type": "accroche",
       "debut": 0,
-      "duree": 3.129,
-      "voix_s": 2.879,
+      "duree": 2.89,
+      "voix_s": 2.64,
       "clic": null
     },
     {
       "n": "02",
       "type": "etape",
-      "debut": 3.129,
-      "duree": 7.062,
-      "voix_s": 6.362,
+      "debut": 2.89,
+      "duree": 6.34,
+      "voix_s": 5.64,
       "clic": {
         "x": 243,
         "y": 328,
@@ -24,9 +24,9 @@
     {
       "n": "03",
       "type": "etape",
-      "debut": 10.191,
-      "duree": 8.084,
-      "voix_s": 7.384,
+      "debut": 9.23,
+      "duree": 8.24,
+      "voix_s": 7.54,
       "clic": {
         "x": 450,
         "y": 682.56,
@@ -36,9 +36,9 @@
     {
       "n": "04",
       "type": "etape",
-      "debut": 18.275,
-      "duree": 5.483,
-      "voix_s": 4.783,
+      "debut": 17.47,
+      "duree": 4.92,
+      "voix_s": 4.22,
       "clic": {
         "x": 450,
         "y": 463.68,
@@ -48,209 +48,209 @@
     {
       "n": "05",
       "type": "resultat",
-      "debut": 23.758,
-      "duree": 9.073,
-      "voix_s": 8.173,
+      "debut": 22.39,
+      "duree": 8.61,
+      "voix_s": 7.71,
       "clic": null
     },
     {
       "n": "06",
       "type": "cta",
-      "debut": 32.831,
-      "duree": 6.269,
-      "voix_s": 4.969,
+      "debut": 31,
+      "duree": 6.01,
+      "voix_s": 4.71,
       "clic": null
     }
   ],
   "sous_titres": [
     {
       "debut": 0.1,
-      "fin": 0.951,
+      "fin": 0.905,
       "texte": "Ta présentation en"
     },
     {
-      "debut": 0.951,
-      "fin": 1.934,
+      "debut": 0.905,
+      "fin": 1.835,
       "texte": "10 minutes,"
     },
     {
-      "debut": 1.934,
-      "fin": 2.36,
+      "debut": 1.835,
+      "fin": 2.237,
       "texte": "au lieu de"
     },
     {
-      "debut": 2.36,
-      "fin": 3.129,
+      "debut": 2.237,
+      "fin": 2.89,
       "texte": "2 heures."
     },
     {
-      "debut": 3.229,
-      "fin": 4.299,
+      "debut": 2.99,
+      "fin": 3.983,
       "texte": "Étape 1 :"
     },
     {
-      "debut": 4.299,
-      "fin": 5.712,
+      "debut": 3.983,
+      "fin": 5.294,
       "texte": "va sur gamma.app,"
     },
     {
-      "debut": 5.712,
-      "fin": 6.74,
+      "debut": 5.294,
+      "fin": 6.247,
       "texte": "crée un compte"
     },
     {
-      "debut": 6.74,
-      "fin": 8.024,
+      "debut": 6.247,
+      "fin": 7.438,
       "texte": "gratuit et clique"
     },
     {
-      "debut": 8.024,
-      "fin": 9.051,
+      "debut": 7.438,
+      "fin": 8.392,
       "texte": "sur Créer avec"
     },
     {
-      "debut": 9.051,
-      "fin": 9.658,
+      "debut": 8.392,
+      "fin": 8.98,
       "texte": "l'IA."
     },
     {
-      "debut": 10.291,
-      "fin": 11.072,
+      "debut": 9.33,
+      "fin": 10.139,
       "texte": "Étape 2 :"
     },
     {
-      "debut": 11.072,
-      "fin": 11.885,
+      "debut": 10.139,
+      "fin": 10.98,
       "texte": "colle un prompt"
     },
     {
-      "debut": 11.885,
-      "fin": 12.61,
+      "debut": 10.98,
+      "fin": 11.719,
       "texte": "précis."
     },
     {
-      "debut": 12.635,
-      "fin": 13.354,
+      "debut": 11.757,
+      "fin": 12.501,
       "texte": "Ton sujet,"
     },
     {
-      "debut": 13.354,
-      "fin": 14.135,
+      "debut": 12.501,
+      "fin": 13.31,
       "texte": "ton public,"
     },
     {
-      "debut": 14.135,
-      "fin": 15.604,
+      "debut": 13.31,
+      "fin": 14.831,
       "texte": "10 diapositives,"
     },
     {
-      "debut": 15.604,
-      "fin": 15.916,
+      "debut": 14.831,
+      "fin": 15.155,
       "texte": "un ton"
     },
     {
-      "debut": 15.916,
-      "fin": 16.948,
+      "debut": 15.155,
+      "fin": 16.223,
       "texte": "professionnel,"
     },
     {
-      "debut": 16.948,
-      "fin": 17.923,
+      "debut": 16.223,
+      "fin": 17.22,
       "texte": "en français."
     },
     {
-      "debut": 18.375,
-      "fin": 19.301,
+      "debut": 17.57,
+      "fin": 18.414,
       "texte": "Étape 3 :"
     },
     {
-      "debut": 19.301,
-      "fin": 20.376,
+      "debut": 18.414,
+      "fin": 19.393,
       "texte": "relis le plan,"
     },
     {
-      "debut": 20.376,
-      "fin": 21.672,
+      "debut": 19.393,
+      "fin": 20.575,
       "texte": "choisis un thème,"
     },
     {
-      "debut": 21.672,
-      "fin": 22.487,
+      "debut": 20.575,
+      "fin": 21.317,
       "texte": "et clique sur"
     },
     {
-      "debut": 22.487,
-      "fin": 23.356,
+      "debut": 21.317,
+      "fin": 22.14,
       "texte": "Générer."
     },
     {
-      "debut": 23.858,
-      "fin": 24.701,
+      "debut": 22.49,
+      "fin": 23.296,
       "texte": "Résultat :"
     },
     {
-      "debut": 24.701,
-      "fin": 26.168,
+      "debut": 23.296,
+      "fin": 24.698,
       "texte": "10 diapos prêtes"
     },
     {
-      "debut": 26.168,
-      "fin": 26.975,
+      "debut": 24.698,
+      "fin": 25.469,
       "texte": "en une minute"
     },
     {
-      "debut": 26.975,
-      "fin": 27.838,
+      "debut": 25.469,
+      "fin": 26.31,
       "texte": "environ."
     },
     {
-      "debut": 27.929,
-      "fin": 28.809,
+      "debut": 26.38,
+      "fin": 27.221,
       "texte": "Tu ajustes tes"
     },
     {
-      "debut": 28.809,
-      "fin": 29.652,
+      "debut": 27.221,
+      "fin": 28.027,
       "texte": "chiffres,"
     },
     {
-      "debut": 29.652,
-      "fin": 30.532,
+      "debut": 28.027,
+      "fin": 28.868,
       "texte": "et tu exportes"
     },
     {
-      "debut": 30.532,
-      "fin": 31.559,
+      "debut": 28.868,
+      "fin": 29.85,
       "texte": "en PowerPoint ou"
     },
     {
-      "debut": 31.559,
-      "fin": 32.276,
+      "debut": 29.85,
+      "fin": 30.55,
       "texte": "en PDF."
     },
     {
-      "debut": 32.931,
-      "fin": 33.912,
+      "debut": 31.1,
+      "fin": 32.03,
       "texte": "Commente DIAPO et"
     },
     {
-      "debut": 33.912,
-      "fin": 34.696,
+      "debut": 32.03,
+      "fin": 32.773,
       "texte": "je t'envoie mon"
     },
     {
-      "debut": 34.696,
-      "fin": 35.896,
+      "debut": 32.773,
+      "fin": 33.929,
       "texte": "prompt complet."
     },
     {
-      "debut": 35.939,
-      "fin": 36.919,
+      "debut": 33.951,
+      "fin": 34.88,
       "texte": "Abonne-toi pour la"
     },
     {
-      "debut": 36.919,
-      "fin": 38.25,
+      "debut": 34.88,
+      "fin": 36.16,
       "texte": "prochaine astuce."
     }
   ],

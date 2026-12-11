@@ -51,8 +51,8 @@
   .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
   .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
-<div id="root" data-composition-id="scene-05" data-start="0" data-duration="9.073" data-width="1080" data-height="1920">
-  <div id="s05-scene" class="clip" data-start="0" data-duration="9.073" data-track-index="0">
+<div id="root" data-composition-id="scene-05" data-start="0" data-duration="8.61" data-width="1080" data-height="1920">
+  <div id="s05-scene" class="clip" data-start="0" data-duration="8.61" data-track-index="0">
     <div class="scene-int" id="s05-int"><div class="cam" id="s05-cam"><div class="coup" id="s05-coup">
     <div class="badge badge-succes" id="s05-badge">Résultat</div><div class="titre" id="s05-titre">10 diapos <span class="accent">prêtes</span></div><div class="carte" id="s05-carte"><div class="carte-img" id="s05-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/resultat.png" alt="" /></div></div><div class="gain" id="s05-gain">✓ <span id="s05-gain-n">110</span> min gagnées</div><div class="emoji" id="s05-emoji">✅</div>
     </div></div></div>
@@ -71,12 +71,11 @@
   tl.fromTo("#s05-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 1.9);
   tl.fromTo("#s05-cam", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 4);
   tl.fromTo("#s05-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 6.1);
-  tl.fromTo("#s05-cam", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 8.2);
   tl.fromTo("#s05-gain", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2.2)" }, 2);
   tl.fromTo("#s05-gain-n", { innerText: 0 }, { innerText: 110, snap: { innerText: 1 }, duration: 0.6, ease: "power2.out" }, 2);
   tl.fromTo("#s05-coup", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: false }, 2.1);
   tl.fromTo("#s05-coup", { scale: 1.07 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 2.2);
-  tl.to({}, { duration: 9.073 }, 0);
+  tl.to({}, { duration: 8.61 }, 0);
   window.__timelines["scene-05"] = tl;
 })();
 </script>

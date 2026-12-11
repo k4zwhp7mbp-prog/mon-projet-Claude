@@ -14,10 +14,11 @@
 // Ensuite : npm run check, puis npm run render.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as A from "./animations.mjs";
+import { nettoyerVoix } from "./nettoyage-voix.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -66,7 +67,7 @@ const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
 const VOIX = Object.assign({ moteur: "elevenlabs", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
 // Moteur ElevenLabs (ta voix clonée) : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
 const ELEVEN = Object.assign(
-  { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.45, similarite: 0.85, style: 0.15, remplacements: {} },
+  { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.6, similarite: 0.8, style: 0, remplacements: {} },
   VOIX.elevenlabs || {},
 );
 
@@ -206,18 +207,20 @@ if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
 
 for (const s of scenes) {
   const wav = join(ICI, `assets/voix/${s.n}.wav`);
+  // ElevenLabs : la prise brute est gardée à part (NN.brut.wav) pour pouvoir renettoyer sans repayer.
+  const brut = VOIX.moteur === "elevenlabs" ? join(ICI, `assets/voix/${s.n}.brut.wav`) : wav;
   const meta = join(ICI, `assets/voix/${s.n}.json`);
   const signature = VOIX.moteur === "elevenlabs"
     ? { texte: texteTTS(s), moteur: "elevenlabs", voix: ELEVEN.voice_id, modele: ELEVEN.modele, vitesse: VOIX.vitesse, reglages: [ELEVEN.stabilite, ELEVEN.similarite, ELEVEN.style] }
     : { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
-  const deja = existsSync(wav) && existsSync(meta) && readFileSync(meta, "utf8") === JSON.stringify(signature);
+  const deja = existsSync(brut) && existsSync(meta) && readFileSync(meta, "utf8") === JSON.stringify(signature);
   if (VOIX.fournie) {
     // Voix enregistrée par toi : assets/voix/NN.wav doit exister, rien n'est synthétisé.
     if (!existsSync(wav)) throw new Error(`voix.fournie = true mais assets/voix/${s.n}.wav est absent`);
   } else if ((!deja || opt("--force-voix")) && VOIX.moteur === "elevenlabs") {
     console.log(`🎙  Voix ${s.n} (ElevenLabs, ${ELEVEN.voice_id}) : ${signature.texte}`);
     const i = scenes.indexOf(s);
-    await voixElevenLabs(signature.texte, wav, i > 0 ? texteTTS(scenes[i - 1]) : "", i < scenes.length - 1 ? texteTTS(scenes[i + 1]) : "");
+    await voixElevenLabs(signature.texte, brut, i > 0 ? texteTTS(scenes[i - 1]) : "", i < scenes.length - 1 ? texteTTS(scenes[i + 1]) : "");
     writeFileSync(meta, JSON.stringify(signature));
   } else if (!deja || opt("--force-voix")) {
     console.log(`🎙  Voix ${s.n} : ${signature.texte}`);
@@ -227,6 +230,14 @@ for (const s of scenes) {
       { stdio: ["ignore", "ignore", "inherit"] },
     );
     writeFileSync(meta, JSON.stringify(signature));
+  }
+  if (VOIX.moteur === "elevenlabs" && !VOIX.fournie) {
+    // Nettoyage automatique : souffles retirés, pauses régulières, volume normalisé.
+    if (VOIX.nettoyage === false) copyFileSync(brut, wav);
+    else {
+      const r = nettoyerVoix(brut, wav, { ...(typeof VOIX.nettoyage === "object" ? VOIX.nettoyage : {}), texte: s.voix });
+      console.log(`🧹 Voix ${s.n} : ${r.souffles_retires} souffle(s) retiré(s), ${r.pauses} pause(s) régularisée(s), ${r.duree_avant_s} → ${r.duree_apres_s} s`);
+    }
   }
   s.voixDuree = duree(wav);
   s.parole = zoneParole(wav, s.voixDuree);
