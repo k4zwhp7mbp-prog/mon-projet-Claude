@@ -1,0 +1,127 @@
+{
+  "titre": "Exemple fictif - Résumer un rapport de 40 pages avec un assistant IA",
+  "marque": {
+    "pseudo": "@ton.compte",
+    "couleurs": {
+      "fond": "#14123A",
+      "fond_2": "#211E5C",
+      "texte": "#FFF4E2",
+      "accent": "#FF8A1F",
+      "succes": "#3DDC97"
+    }
+  },
+  "voix": {
+    "moteur": "elevenlabs",
+    "id": "ff_siwis",
+    "vitesse": 1.0,
+    "remplacements": {
+      "IA": "I A",
+      "PDF": "P D F",
+      "prompt": "prommpte"
+    },
+    "elevenlabs": {
+      "modele": "eleven_multilingual_v2",
+      "stabilite": 0.45,
+      "similarite": 0.85,
+      "style": 0.15,
+      "remplacements": {}
+    }
+  },
+  "musique": {
+    "fichier": "assets/musique/fond.mp3",
+    "volume": 0.1
+  },
+  "animations": {
+    "style": "viral",
+    "transition": "glisse",
+    "sous_titres": "surligne"
+  },
+  "scenes": [
+    {
+      "type": "accroche",
+      "voix": "Un rapport de 40 pages ? Résumé en 2 minutes.",
+      "ecran": [
+        "Rapport de *40 pages*",
+        "résumé en"
+      ],
+      "avant": "120 min",
+      "apres": "2 min",
+      "emoji": "⏱️"
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 1 : ouvre ton assistant IA, touche le plus, puis joins ton fichier PDF.",
+      "ecran": "Joins ton *fichier*",
+      "capture": "assets/captures/etape-1.png",
+      "zoom": {
+        "x": 0.3,
+        "y": 0.84,
+        "echelle": 1.7
+      },
+      "clic": {
+        "x": 0.2,
+        "y": 0.865,
+        "a": 2.2
+      }
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 2 : colle ce prompt. Résume en 5 points : chiffres clés, risques et décisions à prendre.",
+      "ecran": "Colle ce *prompt*",
+      "capture": "assets/captures/etape-2.png",
+      "zoom": {
+        "x": 0.55,
+        "y": 0.88,
+        "echelle": 1.15
+      },
+      "clic": {
+        "x": 0.92,
+        "y": 0.94,
+        "a": 4.6
+      },
+      "frappe": "Résume en 5 points : chiffres clés, risques et décisions à prendre.",
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 3 : demande-lui un tableau d'actions, avec un responsable et une échéance pour chaque ligne.",
+      "ecran": "Demande un *tableau*",
+      "capture": "assets/captures/etape-3.png",
+      "zoom": {
+        "x": 0.55,
+        "y": 0.9,
+        "echelle": 1.15,
+        "depart": {
+          "y": 0.38
+        }
+      },
+      "clic": {
+        "x": 0.92,
+        "y": 0.94,
+        "a": 3.6
+      }
+    },
+    {
+      "type": "resultat",
+      "voix": "Résultat : un plan d'actions clair, prêt à envoyer à ton équipe. Deux heures de lecture gagnées.",
+      "ecran": "Prêt à *envoyer*",
+      "capture": "assets/captures/resultat.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 0.3,
+        "echelle": 1.08
+      },
+      "gain": "120 min gagnées",
+      "emoji": "✅"
+    },
+    {
+      "type": "cta",
+      "voix": "Commente RÉSUMÉ et je t'envoie le prompt complet. Abonne-toi pour un tuto IA par jour.",
+      "mot_cle": "RÉSUMÉ",
+      "ecran": "et reçois le prompt complet",
+      "abonnement": "Un tuto IA par jour"
+    }
+  ]
+}

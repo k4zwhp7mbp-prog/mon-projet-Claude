@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Maquette FICTIVE d'une application d'assistant IA, utilisée uniquement pour
+  fabriquer les captures d'écran de l'exemple. Aucune donnée réelle :
+  l'entreprise, les chiffres et les noms sont inventés.
+  L'état affiché se choisit avec le fragment d'URL : #etape-1, #etape-2, #etape-3, #resultat
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "DM Sans"; src: url("../../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f6f9; font-family: "DM Sans", sans-serif; color: #1c1b29; }
+  .status { height: 90px; display: flex; justify-content: space-between; align-items: center; padding: 0 56px; font-size: 34px; font-weight: 600; }
+  .header { height: 130px; display: flex; align-items: center; gap: 28px; padding: 0 48px; border-bottom: 2px solid #e4e4ee; background: #fff; }
+  .logo { width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(135deg,#5b4bff,#9a7bff); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 38px; }
+  .header h1 { font-size: 44px; font-weight: 700; }
+  .header small { display: block; font-size: 28px; color: #7a7990; font-weight: 500; }
+  .chat { padding: 40px 44px; display: flex; flex-direction: column; gap: 32px; }
+  .msg { max-width: 860px; padding: 30px 36px; border-radius: 34px; font-size: 36px; line-height: 1.38; }
+  .me { align-self: flex-end; background: #5b4bff; color: #fff; border-bottom-right-radius: 10px; }
+  .ia { align-self: flex-start; background: #fff; border: 2px solid #e4e4ee; border-bottom-left-radius: 10px; }
+  .file { display: flex; align-items: center; gap: 24px; background: #fff; color: #1c1b29; border-radius: 24px; padding: 22px 26px; margin-bottom: 18px; }
+  .file .ico { width: 70px; height: 86px; border-radius: 12px; background: #ff5a4e; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 24px; }
+  .file b { font-size: 32px; display: block; }
+  .file span { font-size: 26px; color: #7a7990; }
+  ol { padding-left: 44px; } li { margin: 8px 0; }
+  .composer { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 40px 70px; background: #fff; border-top: 2px solid #e4e4ee; }
+  .input { display: flex; align-items: flex-end; gap: 22px; }
+  .plus, .send { flex: none; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 56px; font-weight: 500; }
+  .plus { background: #ececf4; color: #1c1b29; }
+  .send { background: #5b4bff; color: #fff; font-size: 46px; }
+  .field { flex: 1; min-height: 96px; border-radius: 48px; background: #f1f1f7; padding: 24px 36px; font-size: 36px; line-height: 1.35; color: #1c1b29; }
+  .field.vide { color: #9a99ad; }
+  .menu { position: absolute; left: 40px; bottom: 230px; width: 640px; background: #fff; border-radius: 34px; box-shadow: 0 18px 60px rgba(30,20,90,.18); padding: 18px; }
+  .menu div { padding: 30px 30px; font-size: 38px; border-radius: 22px; display: flex; gap: 26px; align-items: center; }
+  .menu .on { background: #ecebff; color: #3b2fd1; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: 30px; margin-top: 18px; }
+  th, td { text-align: left; padding: 16px 12px; border-bottom: 2px solid #ececf4; vertical-align: top; }
+  th { color: #7a7990; font-weight: 600; font-size: 26px; text-transform: uppercase; letter-spacing: .04em; }
+  .tag { display: inline-block; padding: 6px 16px; border-radius: 999px; background: #e7f9ef; color: #137a4a; font-weight: 700; font-size: 26px; }
+  .etat { display: none; }
+</style>
+</head>
+<body>
+  <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+  <div class="header"><div class="logo">IA</div><div><h1>Mon assistant IA</h1><small>Exemple fictif</small></div></div>
+
+  <!-- ÉTAPE 1 : joindre le fichier -->
+  <section class="etat" id="etape-1">
+    <div class="chat">
+      <div class="msg ia">Bonjour ! Envoie-moi un document et dis-moi ce que tu veux en faire.</div>
+    </div>
+    <div class="menu">
+      <div>📷 Prendre une photo</div>
+      <div>🖼️ Galerie</div>
+      <div class="on">📎 Joindre un fichier</div>
+    </div>
+    <div class="composer"><div class="input"><div class="plus">+</div><div class="field vide">Écris ton message…</div><div class="send">↑</div></div></div>
+  </section>
+
+  <!-- ÉTAPE 2 : coller le prompt -->
+  <section class="etat" id="etape-2">
+    <div class="chat">
+      <div class="msg ia">Bonjour ! Envoie-moi un document et dis-moi ce que tu veux en faire.</div>
+    </div>
+    <div class="composer">
+      <div class="file"><div class="ico">PDF</div><div><b>Rapport_annuel_Soleil_Vert.pdf</b><span>40 pages · document fictif</span></div></div>
+      <div class="input"><div class="plus">+</div><div class="field">Résume ce rapport en 5 points : chiffres clés, risques et décisions à prendre. 150 mots maximum.</div><div class="send">↑</div></div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 : demander le tableau d'actions -->
+  <section class="etat" id="etape-3">
+    <div class="chat">
+      <div class="msg me"><div class="file"><div class="ico">PDF</div><div><b>Rapport_annuel_Soleil_Vert.pdf</b><span>40 pages</span></div></div>Résume ce rapport en 5 points : chiffres clés, risques et décisions à prendre.</div>
+      <div class="msg ia"><b>Résumé en 5 points</b><ol><li>Chiffre d'affaires : +12 % sur l'année.</li><li>Coûts de transport : +18 %, premier risque.</li><li>3 nouveaux clients grossistes signés.</li><li>Stock de saison sèche insuffisant.</li><li>Décision : renégocier le contrat logistique.</li></ol></div>
+    </div>
+    <div class="composer"><div class="input"><div class="plus">+</div><div class="field">Transforme ça en tableau d'actions : action, responsable, échéance.</div><div class="send">↑</div></div></div>
+  </section>
+
+  <!-- RÉSULTAT : le tableau prêt à envoyer -->
+  <section class="etat" id="resultat">
+    <div class="chat">
+      <div class="msg me">Transforme ça en tableau d'actions : action, responsable, échéance.</div>
+      <div class="msg ia" style="max-width: 980px"><b>Plan d'actions</b>
+        <table>
+          <tr><th>Action</th><th>Responsable</th><th>Échéance</th></tr>
+          <tr><td>Renégocier le contrat logistique</td><td>Resp. achats</td><td>15 janv.</td></tr>
+          <tr><td>Constituer le stock de saison sèche</td><td>Resp. production</td><td>31 janv.</td></tr>
+          <tr><td>Onboarder les 3 grossistes</td><td>Resp. commercial</td><td>15 févr.</td></tr>
+          <tr><td>Suivi mensuel des coûts de transport</td><td>Contrôle de gestion</td><td>Chaque mois</td></tr>
+        </table>
+        <p style="margin-top:22px"><span class="tag">✓ Prêt à envoyer</span></p>
+      </div>
+    </div>
+    <div class="composer"><div class="input"><div class="plus">+</div><div class="field vide">Écris ton message…</div><div class="send">↑</div></div></div>
+  </section>
+
+  <script>
+    var id = (location.hash || "#etape-1").slice(1);
+    var el = document.getElementById(id);
+    if (el) el.style.display = "block";
+  </script>
+</body>
+</html>
