@@ -20,6 +20,16 @@ import { fileURLToPath } from "node:url";
 import * as A from "./animations.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Derrière un proxy HTTP (sessions cloud), fetch de Node ne l'utilise qu'avec NODE_USE_ENV_PROXY=1 :
+// on relance le script avec cette variable pour joindre api.elevenlabs.io.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: "inherit",
+    env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" },
+  });
+  process.exit(r.status ?? 1);
+}
 const HF_VERSION = "0.8.74";
 const W = 1080;
 const H = 1920;

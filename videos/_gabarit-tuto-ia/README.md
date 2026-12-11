@@ -156,7 +156,7 @@ refais la veille : procédure dans [`docs/veille-animations/README.md`](../../do
 clonée du studio, sans réenregistrement. Il suffit que l'environnement fournisse :
 - `ELEVENLABS_API_KEY` : la clé (ou `ELEVENLABS_SECRET_RESEAU=1` si un secret réseau l'ajoute) ;
 - `ELEVENLABS_VOICE_ID` : l'identifiant de la voix (non secret, mais gardé hors du dépôt) ;
-- `NODE_USE_ENV_PROXY=1` derrière un proxy HTTP (sessions cloud).
+Derrière un proxy HTTP (sessions cloud), les scripts se relancent seuls avec `NODE_USE_ENV_PROXY=1`.
 
 Si la clé ou l'identifiant manque, le générateur bascule sur Kokoro `ff_siwis` et l'affiche en
 avertissement : vérifie la voix avant de publier. Pour forcer Kokoro, mets `"moteur": "kokoro"`.
