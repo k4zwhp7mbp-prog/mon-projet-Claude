@@ -52,7 +52,8 @@ const C = Object.assign(
   cfg.marque?.couleurs || {},
 );
 const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
-const VOIX = Object.assign({ moteur: "kokoro", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+// Voix par défaut : la voix clonée du studio (ElevenLabs). Kokoro sert de secours.
+const VOIX = Object.assign({ moteur: "elevenlabs", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
 // Moteur ElevenLabs (ta voix clonée) : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
 const ELEVEN = Object.assign(
   { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.45, similarite: 0.85, style: 0.15, remplacements: {} },
@@ -138,6 +139,15 @@ if (VOIX.moteur === "elevenlabs") {
   chargerEnvLocal();
   // Le voice_id peut rester hors du dépôt : variable ELEVENLABS_VOICE_ID si tuto.json n'en a pas.
   ELEVEN.voice_id = ELEVEN.voice_id || process.env.ELEVENLABS_VOICE_ID || "";
+  // Secours : sans voice_id ou sans clé, on bascule sur Kokoro plutôt que d'échouer.
+  // ELEVENLABS_SECRET_RESEAU=1 indique que la clé est ajoutée par le proxy (secret réseau).
+  const cleDispo = process.env.ELEVENLABS_API_KEY || process.env.ELEVENLABS_SECRET_RESEAU === "1";
+  if (!ELEVEN.voice_id || !cleDispo) {
+    avertir(
+      `Voix clonée indisponible (${!ELEVEN.voice_id ? "ELEVENLABS_VOICE_ID absent" : "ELEVENLABS_API_KEY absente"}) : voix de secours Kokoro ${VOIX.id}. Ne publie pas sans vérifier.`,
+    );
+    VOIX.moteur = "kokoro";
+  }
 }
 
 // precedent / suivant : texte des scènes voisines, pour une intonation continue d'une scène à l'autre.

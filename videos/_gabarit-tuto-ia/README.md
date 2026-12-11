@@ -55,7 +55,7 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
     "couleurs": { "fond": "#14123A", "fond_2": "#211E5C", "texte": "#FFF4E2", "accent": "#FF8A1F", "succes": "#3DDC97" }
   },
   "voix": {
-    "moteur": "kokoro",        // "kokoro" (locale, gratuite) ou "elevenlabs" (ta voix clonée)
+    "moteur": "elevenlabs",    // défaut : la voix clonée du studio ; "kokoro" = voix locale gratuite
     "id": "ff_siwis",          // voix française Kokoro
     "vitesse": 1.0,            // 1.1 pour un rythme plus nerveux
     "remplacements": { "IA": "I A", "PDF": "P D F", "prompt": "prommpte" },   // Kokoro uniquement
@@ -151,6 +151,17 @@ refais la veille : procédure dans [`docs/veille-animations/README.md`](../../do
   `"fournie": true`.
 
 ### Voix clonée (ElevenLabs)
+
+**C'est la voix par défaut de toutes les vidéos.** Le texte de chaque scène est lu par la voix
+clonée du studio, sans réenregistrement. Il suffit que l'environnement fournisse :
+- `ELEVENLABS_API_KEY` : la clé (ou `ELEVENLABS_SECRET_RESEAU=1` si un secret réseau l'ajoute) ;
+- `ELEVENLABS_VOICE_ID` : l'identifiant de la voix (non secret, mais gardé hors du dépôt) ;
+- `NODE_USE_ENV_PROXY=1` derrière un proxy HTTP (sessions cloud).
+
+Si la clé ou l'identifiant manque, le générateur bascule sur Kokoro `ff_siwis` et l'affiche en
+avertissement : vérifie la voix avant de publier. Pour forcer Kokoro, mets `"moteur": "kokoro"`.
+
+Mise en place (une seule fois) :
 
 Ta voix, générée à partir du texte de chaque scène : plus naturelle que Kokoro, et tu n'as plus à
 enregistrer chaque vidéo.
