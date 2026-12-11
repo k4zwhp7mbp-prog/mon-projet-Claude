@@ -22,11 +22,16 @@ const nom = iNom >= 0 ? args[iNom + 1] : "Voix studio";
 const sansEcrire = args.includes("--sans-ecrire");
 const fichiers = args.filter((a, i) => !a.startsWith("--") && i !== iNom + 1);
 
-const cle = process.env.ELEVENLABS_API_KEY;
-if (!cle) {
-  console.error("Définis d'abord ELEVENLABS_API_KEY (ElevenLabs > Developers > API Keys).");
-  process.exit(1);
+// Clé lue dans l'environnement ou dans .env.local (non versionné).
+const envLocal = join(ICI, ".env.local");
+if (existsSync(envLocal)) {
+  for (const ligne of readFileSync(envLocal, "utf8").split(/\r?\n/)) {
+    const m = ligne.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
 }
+const cle = process.env.ELEVENLABS_API_KEY;
+if (!cle) console.log("ELEVENLABS_API_KEY absente : la requête part sans clé (un secret réseau de l'environnement peut l'ajouter).");
 if (!fichiers.length) {
   console.error('Donne au moins un enregistrement : node scripts/cloner-voix.mjs --nom "Voix studio" voix-1.m4a');
   process.exit(1);
@@ -48,7 +53,7 @@ for (const f of fichiers) {
 }
 
 console.log(`Envoi de ${fichiers.length} enregistrement(s) à ElevenLabs...`);
-const rep = await fetch("https://api.elevenlabs.io/v1/voices/add", { method: "POST", headers: { "xi-api-key": cle }, body: form });
+const rep = await fetch("https://api.elevenlabs.io/v1/voices/add", { method: "POST", headers: cle ? { "xi-api-key": cle } : {}, body: form });
 const corps = await rep.text();
 if (!rep.ok) {
   console.error(`Refus d'ElevenLabs (HTTP ${rep.status}) : ${corps.slice(0, 400)}`);
