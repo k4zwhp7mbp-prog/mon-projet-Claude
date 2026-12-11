@@ -1,0 +1,132 @@
+{
+  "titre": "02 - Un mois de posts Facebook en 10 minutes (Claude + Meta Business Suite)",
+  "marque": {
+    "pseudo": "Les astuces de Kol",
+    "couleurs": {
+      "fond": "#14123A",
+      "fond_2": "#211E5C",
+      "texte": "#FFF4E2",
+      "accent": "#FF8A1F",
+      "succes": "#3DDC97"
+    }
+  },
+  "voix": {
+    "moteur": "elevenlabs",
+    "id": "ff_siwis",
+    "vitesse": 1.0,
+    "remplacements": {
+      "IA": "I A",
+      "PDF": "P D F",
+      "prompt": "prommpte"
+    },
+    "elevenlabs": {
+      "modele": "eleven_multilingual_v2",
+      "stabilite": 0.6,
+      "similarite": 0.8,
+      "style": 0,
+      "remplacements": {}
+    },
+    "nettoyage": true
+  },
+  "musique": {
+    "fichier": "assets/musique/fond.mp3",
+    "volume": 0.1
+  },
+  "animations": {
+    "style": "viral",
+    "transition": "zoom",
+    "sous_titres": "karaoke"
+  },
+  "scenes": [
+    {
+      "type": "accroche",
+      "voix": "Un mois de posts Facebook, prêt en 10 minutes.",
+      "ecran": [
+        "Un mois de *posts*",
+        "prêt en"
+      ],
+      "avant": "8 h",
+      "apres": "10 min",
+      "emoji": "⏱️"
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 1 : sur Claude, en version gratuite, demande un calendrier de 30 jours. Donne ton activité, ta ville et tes clients.",
+      "ecran": "Ton *calendrier*",
+      "capture": "assets/captures/etape-1.png",
+      "zoom": {
+        "x": 0.55,
+        "y": 0.88,
+        "echelle": 1.15
+      },
+      "clic": {
+        "x": 0.92,
+        "y": 0.94,
+        "a": 5.2
+      },
+      "frappe": "Fais-moi un calendrier Facebook de 30 jours pour mon café à Lomé.",
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 2 : demande-lui de rédiger chaque post, avec le texte, trois hashtags et une idée de photo.",
+      "ecran": "Fais rédiger les *posts*",
+      "capture": "assets/captures/etape-2.png",
+      "zoom": {
+        "x": 0.55,
+        "y": 0.9,
+        "echelle": 1.15,
+        "depart": {
+          "y": 0.25
+        }
+      },
+      "clic": {
+        "x": 0.92,
+        "y": 0.94,
+        "a": 4.0
+      }
+    },
+    {
+      "type": "etape",
+      "voix": "Étape 3 : dans Meta Business Suite, ouvre le Planificateur. Colle le texte, choisis la date, puis programme.",
+      "ecran": "Programme dans *Meta*",
+      "capture": "assets/captures/etape-3.png",
+      "zoom": {
+        "x": 0.6,
+        "y": 0.66,
+        "echelle": 1.2,
+        "depart": {
+          "y": 0.35
+        }
+      },
+      "clic": {
+        "x": 0.8,
+        "y": 0.762,
+        "a": 6.0
+      }
+    },
+    {
+      "type": "resultat",
+      "voix": "Résultat : ton mois est programmé, sans payer d'outil. Relis juste chaque post avant de valider.",
+      "ecran": "Mois *programmé*",
+      "capture": "assets/captures/resultat.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 0.4,
+        "echelle": 1.08
+      },
+      "gain": "8 h gagnées",
+      "emoji": "✅"
+    },
+    {
+      "type": "cta",
+      "voix": "Commente CALENDRIER et je t'envoie le prompt complet. Suis la page pour d'autres astuces IA.",
+      "mot_cle": "CALENDRIER",
+      "ecran": "et reçois le prompt complet",
+      "abonnement": "Des astuces IA chaque semaine",
+      "bouton": "+ Suis la page"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  Maquettes FICTIVES servant uniquement à fabriquer les captures de la vidéo.
+  Commerce, chiffres et textes inventés. Interfaces illustrées, simplifiées,
+  sans logo officiel. États : #etape-1, #etape-2, #etape-3, #resultat
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; font-family: "DM Sans", sans-serif; color: #2b2622; }
+  .etat { display: none; position: absolute; inset: 0; }
+  .status { height: 90px; display: flex; justify-content: space-between; align-items: center; padding: 0 56px; font-size: 34px; font-weight: 600; }
+  /* --- Assistant (Claude, illustré) --- */
+  .chatapp { background: #f7f3ec; }
+  .header { height: 130px; display: flex; align-items: center; gap: 26px; padding: 0 48px; border-bottom: 2px solid #e8e1d4; background: #fbf8f3; }
+  .logo { width: 76px; height: 76px; border-radius: 22px; background: #d9774b; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 40px; }
+  .header h1 { font-size: 44px; font-weight: 700; }
+  .header small { display: block; font-size: 28px; color: #8a8176; font-weight: 500; }
+  .chat { padding: 40px 44px; display: flex; flex-direction: column; gap: 30px; }
+  .msg { max-width: 900px; padding: 28px 34px; border-radius: 32px; font-size: 34px; line-height: 1.38; }
+  .me { align-self: flex-end; background: #ece3d3; border-bottom-right-radius: 10px; }
+  .ia { align-self: flex-start; background: #fff; border: 2px solid #ece5d8; border-bottom-left-radius: 10px; }
+  .composer { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 40px 70px; background: #fbf8f3; border-top: 2px solid #e8e1d4; }
+  .input { display: flex; align-items: flex-end; gap: 22px; }
+  .plus, .send { flex: none; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 54px; }
+  .plus { background: #ece5d8; }
+  .send { background: #d9774b; color: #fff; font-size: 46px; }
+  .field { flex: 1; min-height: 96px; border-radius: 40px; background: #fff; border: 2px solid #e8e1d4; padding: 24px 34px; font-size: 34px; line-height: 1.35; }
+  .field.vide { color: #a89f93; }
+  table { border-collapse: collapse; width: 100%; font-size: 28px; margin-top: 16px; }
+  th, td { text-align: left; padding: 13px 10px; border-bottom: 2px solid #f0eadf; vertical-align: top; }
+  th { color: #8a8176; font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .04em; }
+  .post { border: 2px solid #f0eadf; border-radius: 22px; padding: 20px 24px; margin-top: 18px; font-size: 30px; }
+  .post b { color: #d9774b; }
+  .hash { color: #3b6fd1; }
+  .idee { font-size: 26px; color: #8a8176; margin-top: 8px; }
+  /* --- Planificateur (Meta Business Suite, illustré) --- */
+  .mbs { background: #f0f2f5; color: #1c1e21; }
+  .mbs .top { height: 130px; background: #fff; display: flex; align-items: center; gap: 24px; padding: 0 44px; border-bottom: 2px solid #dadde1; }
+  .page { width: 76px; height: 76px; border-radius: 50%; background: #6b4226; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 30px; }
+  .mbs h1 { font-size: 40px; } .mbs small { display: block; font-size: 26px; color: #65676b; }
+  .tabs { display: flex; gap: 14px; padding: 26px 44px; }
+  .tab { padding: 16px 28px; border-radius: 999px; background: #e4e6eb; font-size: 30px; font-weight: 600; }
+  .tab.on { background: #e7f0fd; color: #1b66d6; }
+  .mois { margin: 0 44px; background: #fff; border-radius: 26px; padding: 28px; }
+  .mois h2 { font-size: 38px; margin-bottom: 18px; display: flex; justify-content: space-between; }
+  .grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .jn { font-size: 22px; color: #65676b; text-align: center; font-weight: 700; padding-bottom: 6px; }
+  .j { height: 150px; border-radius: 14px; background: #f7f8fa; padding: 8px; font-size: 22px; color: #65676b; position: relative; }
+  .pill { margin-top: 6px; border-radius: 8px; background: #1b66d6; color: #fff; font-size: 18px; font-weight: 700; padding: 6px 6px; line-height: 1.15; }
+  .pill.ig { background: #c13584; }
+  .modal { position: absolute; left: 44px; right: 44px; top: 380px; background: #fff; border-radius: 30px; box-shadow: 0 24px 80px rgba(0,0,0,.25); padding: 40px; }
+  .modal h3 { font-size: 40px; margin-bottom: 24px; }
+  .lab { font-size: 26px; color: #65676b; font-weight: 700; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: .03em; }
+  .cases { display: flex; gap: 18px; }
+  .case { flex: 1; border: 2px solid #1b66d6; background: #e7f0fd; border-radius: 18px; padding: 20px; font-size: 30px; font-weight: 700; color: #1b66d6; }
+  .texte { border: 2px solid #dadde1; border-radius: 18px; padding: 22px; font-size: 30px; line-height: 1.4; }
+  .photo { height: 300px; border-radius: 18px; background: linear-gradient(135deg,#8a5a3b,#d9a06b); display: grid; place-items: center; color: #fff; font-size: 30px; font-weight: 700; }
+  .date { display: flex; gap: 18px; } .date div { flex: 1; border: 2px solid #dadde1; border-radius: 18px; padding: 22px; font-size: 32px; font-weight: 600; }
+  .btns { display: flex; justify-content: flex-end; gap: 18px; margin-top: 34px; }
+  .btn { padding: 24px 40px; border-radius: 16px; font-size: 32px; font-weight: 700; background: #e4e6eb; }
+  .btn.bleu { background: #1b66d6; color: #fff; }
+  .voile { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .toast { margin: 30px 44px 0; background: #e7f9ef; color: #137a4a; border-radius: 22px; padding: 26px 32px; font-size: 32px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ÉTAPE 1 : demander le calendrier -->
+<section class="etat chatapp" id="etape-1">
+  <div class="status"><span>9:41</span><span>●●● 4G ▮</span></div>
+  <div class="header"><div class="logo">C</div><div><h1>Claude</h1><small>Illustration · exemple fictif</small></div></div>
+  <div class="chat">
+    <div class="msg ia">Bonjour ! Comment puis-je t'aider aujourd'hui ?</div>
+  </div>
+  <div class="composer"><div class="input"><div class="plus">+</div><div class="field">Tu es mon community manager. J'ai un petit café à Lomé (Café Akwaba). Clients : étudiants et employés de bureau. Fais-moi un calendrier Facebook de 30 jours, 3 posts par semaine.</div><div class="send">↑</div></div></div>
+</section>
+
+<!-- ÉTAPE 2 : faire rédiger les posts -->
+<section class="etat chatapp" id="etape-2">
+  <div class="status"><span>9:43</span><span>●●● 4G ▮</span></div>
+  <div class="header"><div class="logo">C</div><div><h1>Claude</h1><small>Illustration · exemple fictif</small></div></div>
+  <div class="chat">
+    <div class="msg ia" style="max-width:990px"><b>Calendrier Facebook · 30 jours · Café Akwaba</b>
+      <table>
+        <tr><th>Jour</th><th>Thème</th><th>Format</th></tr>
+        <tr><td>Lun. 4</td><td>Le café du matin avant le bureau</td><td>Photo</td></tr>
+        <tr><td>Mer. 6</td><td>Coin révision pour étudiants</td><td>Reel</td></tr>
+        <tr><td>Ven. 8</td><td>Recette : bissap glacé maison</td><td>Carrousel</td></tr>
+        <tr><td>Lun. 11</td><td>Les coulisses : torréfaction</td><td>Reel</td></tr>
+        <tr><td>Mer. 13</td><td>Sondage : café ou thé ?</td><td>Texte</td></tr>
+        <tr><td colspan="3" style="color:#8a8176">… 7 autres publications jusqu'au 1er du mois suivant</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="composer"><div class="input"><div class="plus">+</div><div class="field">Rédige les 12 posts : texte court, 3 hashtags et une idée de photo pour chacun.</div><div class="send">↑</div></div></div>
+</section>
+
+<!-- ÉTAPE 3 : programmer dans le planificateur -->
+<section class="etat mbs" id="etape-3">
+  <div class="status"><span>9:52</span><span>●●● 4G ▮</span></div>
+  <div class="top"><div class="page">CA</div><div><h1>Meta Business Suite</h1><small>Planificateur · illustration</small></div></div>
+  <div class="tabs"><div class="tab">Accueil</div><div class="tab on">Planificateur</div><div class="tab">Contenu</div></div>
+  <div class="voile"></div>
+  <div class="modal">
+    <h3>Créer une publication</h3>
+    <div class="lab">Publier sur</div>
+    <div class="cases"><div class="case">✓ Page Facebook</div><div class="case">✓ Instagram</div></div>
+    <div class="lab">Texte</div>
+    <div class="texte">☕ 7 h 30, la ville se réveille et ton café est déjà prêt. Passe nous voir avant le bureau !<br><span class="hash">#Lomé #CaféAkwaba #BonMatin</span></div>
+    <div class="lab">Média</div>
+    <div class="photo">Photo : tasse fumante au comptoir</div>
+    <div class="lab">Date et heure</div>
+    <div class="date"><div>📅 Lun. 4</div><div>🕖 07:00</div></div>
+    <div class="btns"><div class="btn">Brouillon</div><div class="btn bleu">Programmer</div></div>
+  </div>
+</section>
+
+<!-- RÉSULTAT : le mois programmé -->
+<section class="etat mbs" id="resultat">
+  <div class="status"><span>10:04</span><span>●●● 4G ▮</span></div>
+  <div class="top"><div class="page">CA</div><div><h1>Meta Business Suite</h1><small>Planificateur · illustration</small></div></div>
+  <div class="tabs"><div class="tab">Accueil</div><div class="tab on">Planificateur</div><div class="tab">Contenu</div></div>
+  <div class="mois">
+    <h2><span>Mois en cours</span><span style="color:#65676b;font-size:30px">Vue mois</span></h2>
+    <div class="grille" id="g"></div>
+  </div>
+  <div class="toast">✓ 12 publications programmées</div>
+</section>
+
+<script>
+  var noms = ["L","M","M","J","V","S","D"], g = document.getElementById("g");
+  noms.forEach(function (n) { var d = document.createElement("div"); d.className = "jn"; d.textContent = n; g.appendChild(d); });
+  var posts = { 4:"Café du matin", 6:"Coin révision", 8:"Bissap glacé", 11:"Coulisses", 13:"Sondage", 15:"Offre étudiants", 18:"Avis client", 20:"Playlist du café", 22:"Recette", 25:"Équipe", 27:"Quiz", 29:"Merci !" };
+  for (var i = 1; i <= 35; i++) {
+    var j = document.createElement("div"); j.className = "j";
+    var n = i - 4; if (n >= 1 && n <= 31) { j.textContent = n; if (posts[n]) { var p = document.createElement("div"); p.className = "pill" + (n % 2 ? " ig" : ""); p.textContent = posts[n]; j.appendChild(p); } } else j.style.background = "transparent";
+    g.appendChild(j);
+  }
+  var el = document.getElementById((location.hash || "#etape-1").slice(1));
+  if (el) el.style.display = "block";
+</script>
+</body>
+</html>

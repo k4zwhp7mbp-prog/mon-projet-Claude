@@ -84,6 +84,7 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
 | `gain`         | resultat                     | Texte du tampon vert, ex. `"2 h gagnées"`                                                |
 | `mot_cle`      | cta                          | Mot à commenter, ex. `"RÉSUMÉ"`                                                          |
 | `abonnement`   | cta                          | Promesse sous le bouton, ex. `"Un tuto IA par jour"`                                     |
+| `bouton`       | cta (facultatif)             | Texte du bouton, `"+ Abonne-toi"` par défaut (ex. `"+ Suis la page"` sur Facebook)       |
 | `frappe`       | etape (facultatif)           | Prompt qui s'écrit lettre à lettre dans une bulle, puis s'efface avant le clic           |
 | `frappe_debut` | etape (facultatif)           | Seconde où la frappe commence (1,0 par défaut)                                           |
 | `emoji`        | toutes (facultatif)          | Autocollant qui apparaît en « pop », ex. `"⏱️"`, `"✅"`                                    |
