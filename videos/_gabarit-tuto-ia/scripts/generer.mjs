@@ -17,6 +17,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as A from "./animations.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HF_VERSION = "0.8.74";
@@ -51,7 +52,12 @@ const C = Object.assign(
   cfg.marque?.couleurs || {},
 );
 const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
-const VOIX = Object.assign({ id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+const VOIX = Object.assign({ moteur: "kokoro", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+// Moteur ElevenLabs (ta voix clonée) : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
+const ELEVEN = Object.assign(
+  { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.45, similarite: 0.85, style: 0.15, remplacements: {} },
+  VOIX.elevenlabs || {},
+);
 
 const avertissements = [];
 const avertir = (m) => {
@@ -63,7 +69,8 @@ const avertir = (m) => {
 function texteTTS(s) {
   let t = s.voix;
   if (s.prononciation) return s.prononciation;
-  for (const [mot, dit] of Object.entries(VOIX.remplacements || {})) {
+  const remplacements = VOIX.moteur === "elevenlabs" ? ELEVEN.remplacements : VOIX.remplacements;
+  for (const [mot, dit] of Object.entries(remplacements || {})) {
     const re = new RegExp(`(^|[^\\p{L}\\p{N}])${mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`, "gu");
     t = t.replace(re, `$1${dit}`);
   }
@@ -116,6 +123,40 @@ for p in json.loads(sys.argv[1]):
 }
 
 // ── 1. Voix off ───────────────────────────────────────────────────────────
+// ElevenLabs : clé dans la variable d'environnement ELEVENLABS_API_KEY (jamais dans tuto.json ni
+// dans le dépôt). Le MP3 reçu est converti en WAV pour le calage des sous-titres.
+async function voixElevenLabs(texte, wav) {
+  const cle = process.env.ELEVENLABS_API_KEY;
+  if (!cle) throw new Error("voix.moteur = elevenlabs : définis la variable ELEVENLABS_API_KEY (voir README, section Voix clonée).");
+  if (!ELEVEN.voice_id) throw new Error("voix.moteur = elevenlabs : renseigne voix.elevenlabs.voice_id (donné par npm run cloner-voix).");
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(ELEVEN.voice_id)}?output_format=mp3_44100_128`;
+  let rep;
+  try {
+    rep = await fetch(url, {
+      method: "POST",
+      headers: { "xi-api-key": cle, "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({
+        text: texte,
+        model_id: ELEVEN.modele,
+        language_code: ELEVEN.modele.startsWith("eleven_multilingual") ? undefined : "fr",
+        voice_settings: {
+          stability: ELEVEN.stabilite,
+          similarity_boost: ELEVEN.similarite,
+          style: ELEVEN.style,
+          use_speaker_boost: true,
+          speed: Math.min(1.2, Math.max(0.7, VOIX.vitesse)),
+        },
+      }),
+    });
+  } catch (e) {
+    throw new Error(`ElevenLabs injoignable (${e.cause?.code || e.message}). Réseau bloqué ? Lance la génération sur ton ordinateur ou autorise api.elevenlabs.io.`);
+  }
+  if (!rep.ok) throw new Error(`ElevenLabs a refusé la synthèse (HTTP ${rep.status}) : ${(await rep.text()).slice(0, 300)}`);
+  const mp3 = wav.replace(/\.wav$/, ".mp3");
+  writeFileSync(mp3, Buffer.from(await rep.arrayBuffer()));
+  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", wav]);
+}
+
 mkdirSync(join(ICI, "assets/voix"), { recursive: true });
 const scenes = cfg.scenes.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
@@ -123,11 +164,17 @@ if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
 for (const s of scenes) {
   const wav = join(ICI, `assets/voix/${s.n}.wav`);
   const meta = join(ICI, `assets/voix/${s.n}.json`);
-  const signature = { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
+  const signature = VOIX.moteur === "elevenlabs"
+    ? { texte: texteTTS(s), moteur: "elevenlabs", voix: ELEVEN.voice_id, modele: ELEVEN.modele, vitesse: VOIX.vitesse, reglages: [ELEVEN.stabilite, ELEVEN.similarite, ELEVEN.style] }
+    : { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
   const deja = existsSync(wav) && existsSync(meta) && readFileSync(meta, "utf8") === JSON.stringify(signature);
   if (VOIX.fournie) {
     // Voix enregistrée par toi : assets/voix/NN.wav doit exister, rien n'est synthétisé.
     if (!existsSync(wav)) throw new Error(`voix.fournie = true mais assets/voix/${s.n}.wav est absent`);
+  } else if ((!deja || opt("--force-voix")) && VOIX.moteur === "elevenlabs") {
+    console.log(`🎙  Voix ${s.n} (ElevenLabs, ${ELEVEN.voice_id}) : ${signature.texte}`);
+    await voixElevenLabs(signature.texte, wav);
+    writeFileSync(meta, JSON.stringify(signature));
   } else if (!deja || opt("--force-voix")) {
     console.log(`🎙  Voix ${s.n} : ${signature.texte}`);
     execFileSync(
@@ -313,7 +360,8 @@ const CSS_SCENES = `
   .cta-abonne { margin-top: 70px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .cta-bouton { padding: 18px 52px; border-radius: 999px; border: 5px solid var(--texte); font-family: var(--titre); font-weight: 800; font-size: 56px; }
   .cta-sous { font-size: 42px; font-weight: 600; color: color-mix(in srgb, var(--texte) 85%, var(--fond)); }
-  .cta-pseudo { font-size: 38px; font-weight: 700; color: var(--accent); }`;
+  .cta-pseudo { font-size: 38px; font-weight: 700; color: var(--accent); }
+  ${A.CSS_ANIMATIONS(L)}`;
 
 function sousComposition(id, duree, css, corps, anims) {
   return `<!doctype html>
@@ -349,63 +397,96 @@ let piste = 20;
 const audio = (id, src, debut, dureeA, volume) =>
   audios.push(`      <audio id="${id}" src="${src}" data-start="${r3(debut)}" data-duration="${r3(dureeA)}" data-track-index="${piste++}" data-volume="${volume}"></audio>`);
 
-function carteHTML(s) {
+function carteHTML(s, R) {
   const g = s.geo;
+  const id = `s${s.n}`;
   const clic = g.clic
-    ? `<div class="clic" id="s${s.n}-clic" style="left:${g.clic.x}px;top:${g.clic.y}px"><div class="clic-onde" id="s${s.n}-onde"></div><div class="clic-point" id="s${s.n}-point"></div></div>`
+    ? `<div class="clic" id="${id}-clic" style="left:${g.clic.x}px;top:${g.clic.y}px"><div class="clic-onde" id="${id}-onde"></div>${R.curseur ? "" : `<div class="clic-point" id="${id}-point"></div>`}</div>`
     : "";
-  return `<div class="carte" id="s${s.n}-carte"><div class="carte-img" id="s${s.n}-img" data-layout-allow-overflow style="height:${g.BH}px"><img src="${echapper(g.src)}" alt="" /></div>${clic}</div>`;
+  const taille = R.projecteur_taille || {};
+  const proj = g.clic && R.projecteur ? A.projecteurHTML(id, g.clic.x, g.clic.y, taille.l, taille.h) : "";
+  const cur = g.clic && R.curseur ? A.curseurHTML(id, g.clic.x, g.clic.y) : "";
+  return `<div class="carte" id="${id}-carte"><div class="carte-img" id="${id}-img" data-layout-allow-overflow style="height:${g.BH}px"><img src="${echapper(g.src)}" alt="" /></div>${proj}${clic}${cur}</div>`;
 }
 // Temps relatifs au début de la scène (chaque scène a sa propre timeline).
-function animCarte(s, anims) {
+function animCarte(s, anims, R) {
   const g = s.geo;
   anims.push(`tl.fromTo("#s${s.n}-img", { x: ${g.depart.x}, y: ${g.depart.y}, scale: 1 }, { x: ${g.arrivee.x}, y: ${g.arrivee.y}, scale: ${g.arrivee.s}, duration: 1.1, ease: "power2.inOut" }, 0.55);`);
   if (g.clic) {
     const a = g.clic.a;
     anims.push(`tl.fromTo("#s${s.n}-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, ${r3(a - 0.12)});`);
-    anims.push(`tl.fromTo("#s${s.n}-point", { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, ${r3(a)});`);
+    if (!R.curseur) anims.push(`tl.fromTo("#s${s.n}-point", { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, ${r3(a)});`);
     anims.push(`tl.fromTo("#s${s.n}-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, ${r3(a)});`);
     anims.push(`tl.to("#s${s.n}-clic", { opacity: 0, duration: 0.25 }, ${r3(Math.min(a + 0.9, s.duree - 0.3))});`);
+    const id = `s${s.n}`;
+    if (R.curseur) {
+      anims.push(...A.curseur(id, g.clic, { l: L.carteL, h: L.carteH }));
+      anims.push(A.finCurseur(id, Math.min(a + 1.0, s.duree - 0.3)));
+    }
+    if (R.projecteur) anims.push(...A.projecteur(id, a, s.duree));
+    if (R.coup_zoom) anims.push(...A.coupZoom(`#${id}-coup`, a, 1.04));
     audio(`sfx-clic-${s.n}`, "assets/sfx/click-soft.mp3", s.debut + a, 0.4, 0.6);
   }
 }
 
 const hotes = [];
-for (const s of scenes) {
+const R_GLOBAL = A.reglages(cfg.animations || {}, {}, avertir);
+for (const [index, s] of scenes.entries()) {
   const T = s.debut;
   const id = `scene-${s.n}`;
   const anims = [];
   let contenu = "";
+  const R = A.reglages(cfg.animations || {}, s.animations || {}, avertir);
+  const premiereImage = index === 0 && s.type === "accroche" && R.accroche_image_1;
+  const emojiHTML = s.emoji ? A.emojiHTML(`s${s.n}`, s.emoji, echapper) : "";
+  if (s.emoji) anims.push(...A.emoji(`s${s.n}`, 0.35));
   if (s.type === "accroche") {
     const lignesTxt = Array.isArray(s.ecran) ? s.ecran : [s.ecran || ""];
     const lignes = lignesTxt.map((l, i) => `<div class="accroche-ligne" id="s${s.n}-l${i}">${marquer(l)}</div>`).join("");
+    const nbApres = R.compteur && s.apres ? A.decouperNombre(s.apres) : null;
+    const apresHTML = nbApres ? `${echapper(nbApres.avant)}<span id="s${s.n}-apres-n">${nbApres.n}</span>${echapper(nbApres.apres)}` : echapper(s.apres || "");
     const chrono = s.avant || s.apres
-      ? `<div class="chrono">${s.avant ? `<div class="chrono-avant" id="s${s.n}-avant">${echapper(s.avant)}<div class="barre" id="s${s.n}-barre"></div></div>` : ""}${s.avant && s.apres ? `<div class="chrono-fleche" id="s${s.n}-fleche">→</div>` : ""}${s.apres ? `<div class="chrono-apres" id="s${s.n}-apres">${echapper(s.apres)}</div>` : ""}</div>`
+      ? `<div class="chrono" id="s${s.n}-chrono">${s.avant ? `<div class="chrono-avant" id="s${s.n}-avant">${echapper(s.avant)}<div class="barre" id="s${s.n}-barre"></div></div>` : ""}${s.avant && s.apres ? `<div class="chrono-fleche" id="s${s.n}-fleche">→</div>` : ""}${s.apres ? `<div class="chrono-apres" id="s${s.n}-apres">${apresHTML}</div>` : ""}</div>`
       : "";
-    contenu = `<div class="accroche">${lignes}${chrono}</div>`;
+    contenu = `<div class="accroche">${s.emoji ? `<div class="accroche-emoji" id="s${s.n}-emoji">${echapper(s.emoji)}</div>` : ""}${lignes}${chrono}</div>`;
     lignesTxt.forEach((_, i) =>
-      anims.push(`tl.fromTo("#s${s.n}-l${i}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${r3(0.02 + i * 0.12)});`));
+      anims.push(premiereImage
+        // Accroche lisible dès la 1re image (miniature, lecture sans le son) : pas de fondu, un léger recul.
+        ? `tl.fromTo("#s${s.n}-l${i}", { opacity: 1, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);`
+        : `tl.fromTo("#s${s.n}-l${i}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${r3(0.02 + i * 0.12)});`));
     if (s.avant) {
       anims.push(`tl.fromTo("#s${s.n}-avant", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35);`);
-      anims.push(`tl.fromTo("#s${s.n}-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, ${r3(Math.min(1.1, s.duree * 0.4))});`);
+      const tb = Math.min(1.1, s.duree * 0.4);
+      anims.push(`tl.fromTo("#s${s.n}-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, ${r3(tb)});`);
+      if (R.secousse) anims.push(...A.secousse(`#s${s.n}-chrono`, tb + 0.25));
     }
     if (s.avant && s.apres) anims.push(`tl.fromTo("#s${s.n}-fleche", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, ${r3(Math.min(1.3, s.duree * 0.45))});`);
     if (s.apres) {
       const a = Math.min(1.45, s.duree * 0.5);
       anims.push(`tl.fromTo("#s${s.n}-apres", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, ${r3(a)});`);
+      if (nbApres) anims.push(...A.compteur(`#s${s.n}-apres-n`, nbApres.n, a, 0.45));
+      if (R.coup_zoom) anims.push(...A.coupZoom(`#s${s.n}-coup`, a + 0.05));
       audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
     }
   } else if (s.type === "etape" || s.type === "resultat") {
     const badge = s.type === "etape" ? `Étape ${s.numero}/${nbEtapes}` : "Résultat";
-    const gain = s.type === "resultat" && s.gain ? `<div class="gain" id="s${s.n}-gain">✓ ${echapper(s.gain)}</div>` : "";
-    contenu = `<div class="badge ${s.type === "resultat" ? "badge-succes" : ""}" id="s${s.n}-badge">${badge}</div><div class="titre" id="s${s.n}-titre">${marquer(s.ecran || "")}</div>${carteHTML(s)}${gain}`;
+    const nbGain = R.compteur && s.gain ? A.decouperNombre(s.gain) : null;
+    const gainTexte = nbGain ? `${echapper(nbGain.avant)}<span id="s${s.n}-gain-n">${nbGain.n}</span>${echapper(nbGain.apres)}` : echapper(s.gain || "");
+    const gain = s.type === "resultat" && s.gain ? `<div class="gain" id="s${s.n}-gain">✓ ${gainTexte}</div>` : "";
+    const frappe = s.frappe ? A.frappeHTML(`s${s.n}`, s.frappe, echapper) : "";
+    contenu = `<div class="badge ${s.type === "resultat" ? "badge-succes" : ""}" id="s${s.n}-badge">${badge}</div><div class="titre" id="s${s.n}-titre">${marquer(s.ecran || "")}</div>${carteHTML(s, R)}${frappe}${gain}${emojiHTML}`;
     anims.push(`tl.fromTo("#s${s.n}-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);`);
     anims.push(`tl.fromTo("#s${s.n}-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);`);
     anims.push(`tl.fromTo("#s${s.n}-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);`);
-    animCarte(s, anims);
+    animCarte(s, anims, R);
+    if (s.frappe) anims.push(...A.frappe(`s${s.n}`, s.frappe, s.frappe_debut ?? 1.0, s.clic?.a ?? s.duree, s.geo?.clic?.a));
+    // Relances : la caméra bouge dès que la capture a fini de zoomer (1,7 s), jusqu'à la fin.
+    if (R.relances) anims.push(...A.relances(`#s${s.n}-cam`, 1.9, s.duree - 0.3));
     if (gain) {
       const a = Math.min(2.0, s.duree * 0.55);
       anims.push(`tl.fromTo("#s${s.n}-gain", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2.2)" }, ${r3(a)});`);
+      if (nbGain) anims.push(...A.compteur(`#s${s.n}-gain-n`, nbGain.n, a, 0.6));
+      if (R.coup_zoom) anims.push(...A.coupZoom(`#s${s.n}-coup`, a + 0.1));
       audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
     }
   } else if (s.type === "cta") {
@@ -414,7 +495,7 @@ for (const s of scenes) {
     <div class="cta-mot" id="s${s.n}-mot">${echapper(s.mot_cle || "IA")}</div>
     <div class="cta-texte" id="s${s.n}-texte">${marquer(s.ecran || "")}</div>
     <div class="cta-abonne" id="s${s.n}-abonne"><div class="cta-bouton">+ Abonne-toi</div><div class="cta-sous">${echapper(s.abonnement || "")}</div><div class="cta-pseudo">${echapper(PSEUDO)}</div></div>
-  </div>`;
+  </div>${emojiHTML}`;
     anims.push(`tl.fromTo("#s${s.n}-commente", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);`);
     anims.push(`tl.fromTo("#s${s.n}-mot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.3);`);
     anims.push(`tl.to("#s${s.n}-mot", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.2);`);
@@ -422,15 +503,16 @@ for (const s of scenes) {
     const ab = Math.min(s.duree * 0.55, s.duree - 1.2);
     anims.push(`tl.fromTo("#s${s.n}-abonne", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, ${r3(ab)});`);
     audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + 0.3, 0.5, 0.5);
+    if (R.coup_zoom) anims.push(...A.coupZoom(`#s${s.n}-coup`, 0.35, 1.06));
   }
-  anims.unshift(`tl.fromTo("#s${s.n}-int", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);`);
+  if (!premiereImage) anims.unshift(...A.entreeScene(`#s${s.n}-int`, R.transition, index));
   if (T > 0) audio(`sfx-whoosh-${s.n}`, "assets/sfx/whoosh-short.mp3", Math.max(0, T - 0.12), 0.6, 0.3);
   audio(`voix-${s.n}`, `assets/voix/${s.n}.wav`, T + DECALAGE_VOIX, s.voixDuree, 1);
 
   const corps = `  <div id="s${s.n}-scene" class="clip" data-start="0" data-duration="${s.duree}" data-track-index="0">
-    <div class="scene-int" id="s${s.n}-int">
+    <div class="scene-int" id="s${s.n}-int"><div class="cam" id="s${s.n}-cam"><div class="coup" id="s${s.n}-coup">
     ${contenu}
-    </div>
+    </div></div>${R.transition === "flash" && !premiereImage ? A.flashHTML(`#s${s.n}-int`.slice(1)) : ""}</div>
   </div>`;
   writeFileSync(join(ICI, `compositions/${id}.html`), sousComposition(id, s.duree, CSS_SCENES, corps, anims));
   hotes.push(`      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-track-kind="graphics" data-start="${T}" data-duration="${s.duree}" data-track-index="${Number(s.n) % 2 === 0 ? 2 : 1}" data-width="${W}" data-height="${H}"></div>`);
@@ -472,6 +554,7 @@ groupes.forEach((g, i) => {
     stAnims.push(`tl.set("#st-${i}-${j}", { className: "st-mot actif" }, ${w.debut});`);
     const fin = j + 1 < g.mots.length ? g.mots[j + 1].debut : Math.min(g.fin, w.fin + 0.1);
     stAnims.push(`tl.set("#st-${i}-${j}", { className: "st-mot dit" }, ${r3(fin)});`);
+    if (R_GLOBAL.sous_titres === "pop") stAnims.push(...A.popMot(`#st-${i}-${j}`, w.debut, fin));
   });
 });
 writeFileSync(
@@ -483,8 +566,9 @@ writeFileSync(
   .st-groupe { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
   .st-ligne { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; max-width: 940px; font-family: var(--corps); font-weight: 900; font-size: 70px; line-height: 1.15; text-align: center; }
   .st-mot { display: inline-block; color: var(--texte); text-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.35); border-radius: 16px; }
-  .st-mot.actif { color: var(--fond); background: var(--accent); box-shadow: 0 0 0 10px var(--accent); text-shadow: none; }
-  .st-mot.dit { color: var(--texte); }`,
+  .st-mot.dit { color: var(--texte); }
+  ${A.CSS_SOUS_TITRES[R_GLOBAL.sous_titres]}
+  ${R_GLOBAL.majuscules ? ".st-ligne { text-transform: uppercase; }" : ""}`,
     `  <div id="st-piste" class="clip st-zone" data-start="0" data-duration="${TOTAL}" data-track-index="0">
 ${stHTML}
   </div>`,
