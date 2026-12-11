@@ -1,0 +1,58 @@
+<template>
+<style>
+
+  @font-face { font-family: "Archivo Black"; src: url("assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; container-type: size; font-family: "Space Grotesk", sans-serif; color: #0F0F0F; }
+  #root .f01-bg { position: absolute; inset: 0; background: #EFE9D9; }
+  #root .f01-stage { position: absolute; inset: 0; }
+  #root .f01-top { position: absolute; left: 10cqw; right: 10cqw; top: 160px; display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+  #root .f01-pill { border: 3px solid #0F0F0F; border-radius: 999px; padding: 6px 22px; }
+  #root .f01-disp { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; }
+  #root .f01-mono { font-family: "JetBrains Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+  #root .f01-kicker { display: inline-block; background: #0F0F0F; color: #EFE9D9; padding: 10px 22px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; }
+  #root .f01-card { background: #EFE9D9; border: 5px solid #0F0F0F; box-shadow: 16px 16px 0 #E85A1F, 16px 16px 0 5px #0F0F0F; }
+
+
+
+  #root .f01-k { position: absolute; left: 10cqw; top: 330px; }
+  #root .f01-clockwrap { position: absolute; left: 0; right: 0; top: 430px; display: flex; justify-content: center; }
+  #root .f01-clock { position: relative; font-family: "Archivo Black", sans-serif; font-size: 190px; line-height: 1; letter-spacing: -0.02em; }
+  #root .f01-strike { position: absolute; left: -3%; right: -3%; top: 46%; height: 26px; background: #E85A1F; border: 4px solid #0F0F0F; transform-origin: left center; transform: rotate(-6deg); }
+  #root .f01-sub { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 34px; letter-spacing: 0.12em; text-transform: uppercase; }
+  #root .f01-bigwrap { position: absolute; left: 0; right: 0; top: 790px; display: flex; justify-content: center; }
+  #root .f01-big { background: #E85A1F; color: #0F0F0F; border: 6px solid #0F0F0F; box-shadow: 18px 18px 0 #0F0F0F; font-family: "Archivo Black", sans-serif; font-size: 200px; line-height: 0.92; padding: 34px 50px 26px; text-transform: uppercase; }
+  #root .f01-badge { position: absolute; right: 12cqw; top: 1080px; background: #F5C518; border: 5px solid #0F0F0F; font-family: "Archivo Black", sans-serif; font-size: 60px; padding: 14px 30px; transform: rotate(-4deg); text-transform: uppercase; }
+
+</style>
+<div id="root" data-composition-id="01-accroche" data-start="0" data-duration="5.707" data-width="1080" data-height="1920">
+  <div class="f01-bg clip" id="f01-bg" data-start="0" data-duration="5.707" data-track-index="0"></div>
+  <div class="f01-stage clip" id="f01-stage" data-start="0" data-duration="5.707" data-track-index="1">
+    <div class="f01-top" id="f01-top"><span>IA · PRODUCTIVITÉ</span><span class="f01-pill">01 / 06</span></div>
+    <div class="f01-k" id="f01-k"><span class="f01-kicker">PowerPoint · 10 diapos</span></div>
+    <div class="f01-clockwrap"><div class="f01-clock" id="f01-clock">2:00:00<div class="f01-strike" id="f01-strike"></div></div></div>
+    <div class="f01-sub" id="f01-sub">Avant : 2 heures de mise en page</div>
+    <div class="f01-bigwrap"><div class="f01-big" id="f01-big">10 min</div></div>
+    <div class="f01-badge" id="f01-badge">avec l'IA</div>
+  </div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#f01-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0);
+  tl.fromTo("#f01-k", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 0.05);
+  tl.fromTo("#f01-clock", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+  tl.fromTo("#f01-clock", { x: 0 }, { x: 8, duration: 0.06, repeat: 9, yoyo: true, ease: "none", immediateRender: false }, 0.7);
+  tl.fromTo("#f01-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.9);
+  tl.fromTo("#f01-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 2.15);
+  tl.to("#f01-clock", { opacity: 0.35, scale: 0.82, duration: 0.5, ease: "power2.inOut" }, 2.75);
+  tl.fromTo("#f01-big", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.8)" }, 3.0);
+  tl.fromTo("#f01-badge", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 4.15);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["01-accroche"] = tl;
+})();
+</script>
+</template>

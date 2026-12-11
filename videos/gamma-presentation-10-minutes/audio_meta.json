@@ -1,0 +1,514 @@
+{
+  "bgm": null,
+  "bgm_pending": false,
+  "voices": [
+    {
+      "frame": 1,
+      "path": "assets/voice/01.wav",
+      "duration_s": 4.757,
+      "words": [
+        {
+          "text": "Deux",
+          "start": 0.0,
+          "end": 0.289
+        },
+        {
+          "text": "heures",
+          "start": 0.289,
+          "end": 0.683
+        },
+        {
+          "text": "sur",
+          "start": 0.683,
+          "end": 0.92
+        },
+        {
+          "text": "PowerPoint",
+          "start": 0.92,
+          "end": 1.524
+        },
+        {
+          "text": "pour",
+          "start": 1.524,
+          "end": 1.813
+        },
+        {
+          "text": "une",
+          "start": 1.813,
+          "end": 2.05
+        },
+        {
+          "text": "présentation?",
+          "start": 2.05,
+          "end": 2.76
+        },
+        {
+          "text": "Fais-la",
+          "start": 2.97,
+          "end": 3.364
+        },
+        {
+          "text": "en",
+          "start": 3.364,
+          "end": 3.548
+        },
+        {
+          "text": "dix",
+          "start": 3.548,
+          "end": 3.785
+        },
+        {
+          "text": "minutes",
+          "start": 3.785,
+          "end": 4.231
+        },
+        {
+          "text": "avec",
+          "start": 4.231,
+          "end": 4.52
+        },
+        {
+          "text": "l'IA.",
+          "start": 4.52,
+          "end": 4.757
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "path": "assets/voice/02.wav",
+      "duration_s": 4.885,
+      "words": [
+        {
+          "text": "Étape",
+          "start": 0.058,
+          "end": 0.374
+        },
+        {
+          "text": "un:",
+          "start": 0.374,
+          "end": 0.544
+        },
+        {
+          "text": "va",
+          "start": 0.671,
+          "end": 0.841
+        },
+        {
+          "text": "sur",
+          "start": 0.841,
+          "end": 1.059
+        },
+        {
+          "text": "gamma",
+          "start": 1.059,
+          "end": 1.375
+        },
+        {
+          "text": "point",
+          "start": 1.375,
+          "end": 1.691
+        },
+        {
+          "text": "app,",
+          "start": 1.691,
+          "end": 1.91
+        },
+        {
+          "text": "crée",
+          "start": 2.017,
+          "end": 2.284
+        },
+        {
+          "text": "un",
+          "start": 2.284,
+          "end": 2.455
+        },
+        {
+          "text": "compte",
+          "start": 2.455,
+          "end": 2.819
+        },
+        {
+          "text": "gratuit",
+          "start": 2.819,
+          "end": 3.232
+        },
+        {
+          "text": "et",
+          "start": 3.232,
+          "end": 3.402
+        },
+        {
+          "text": "lance",
+          "start": 3.402,
+          "end": 3.718
+        },
+        {
+          "text": "une",
+          "start": 3.718,
+          "end": 3.937
+        },
+        {
+          "text": "création",
+          "start": 3.937,
+          "end": 4.399
+        },
+        {
+          "text": "avec",
+          "start": 4.399,
+          "end": 4.666
+        },
+        {
+          "text": "l'IA.",
+          "start": 4.666,
+          "end": 4.885
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "path": "assets/voice/03.wav",
+      "duration_s": 6.4,
+      "words": [
+        {
+          "text": "Étape",
+          "start": 0.058,
+          "end": 0.378
+        },
+        {
+          "text": "deux:",
+          "start": 0.378,
+          "end": 0.648
+        },
+        {
+          "text": "colle",
+          "start": 0.776,
+          "end": 1.096
+        },
+        {
+          "text": "un",
+          "start": 1.096,
+          "end": 1.268
+        },
+        {
+          "text": "prompt",
+          "start": 1.268,
+          "end": 1.637
+        },
+        {
+          "text": "précis.",
+          "start": 1.637,
+          "end": 2.006
+        },
+        {
+          "text": "Ton",
+          "start": 2.203,
+          "end": 2.425
+        },
+        {
+          "text": "sujet,",
+          "start": 2.425,
+          "end": 2.744
+        },
+        {
+          "text": "ton",
+          "start": 2.853,
+          "end": 3.074
+        },
+        {
+          "text": "public,",
+          "start": 3.074,
+          "end": 3.443
+        },
+        {
+          "text": "dix",
+          "start": 3.551,
+          "end": 3.773
+        },
+        {
+          "text": "diapositives,",
+          "start": 3.773,
+          "end": 4.437
+        },
+        {
+          "text": "un",
+          "start": 4.545,
+          "end": 4.717
+        },
+        {
+          "text": "ton",
+          "start": 4.717,
+          "end": 4.939
+        },
+        {
+          "text": "professionnel,",
+          "start": 4.939,
+          "end": 5.652
+        },
+        {
+          "text": "en",
+          "start": 5.76,
+          "end": 5.933
+        },
+        {
+          "text": "français.",
+          "start": 5.933,
+          "end": 6.4
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "path": "assets/voice/04.wav",
+      "duration_s": 3.435,
+      "words": [
+        {
+          "text": "Étape",
+          "start": 0.0,
+          "end": 0.286
+        },
+        {
+          "text": "trois:",
+          "start": 0.286,
+          "end": 0.573
+        },
+        {
+          "text": "relis",
+          "start": 0.687,
+          "end": 0.973
+        },
+        {
+          "text": "le",
+          "start": 0.973,
+          "end": 1.127
+        },
+        {
+          "text": "plan,",
+          "start": 1.127,
+          "end": 1.37
+        },
+        {
+          "text": "choisis",
+          "start": 1.466,
+          "end": 1.841
+        },
+        {
+          "text": "un",
+          "start": 1.841,
+          "end": 1.995
+        },
+        {
+          "text": "thème,",
+          "start": 1.995,
+          "end": 2.281
+        },
+        {
+          "text": "et",
+          "start": 2.378,
+          "end": 2.532
+        },
+        {
+          "text": "clique",
+          "start": 2.532,
+          "end": 2.863
+        },
+        {
+          "text": "sur",
+          "start": 2.863,
+          "end": 3.061
+        },
+        {
+          "text": "générer.",
+          "start": 3.061,
+          "end": 3.435
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "path": "assets/voice/05.wav",
+      "duration_s": 7.232,
+      "words": [
+        {
+          "text": "En",
+          "start": 0.101,
+          "end": 0.289
+        },
+        {
+          "text": "une",
+          "start": 0.289,
+          "end": 0.531
+        },
+        {
+          "text": "minute",
+          "start": 0.531,
+          "end": 0.933
+        },
+        {
+          "text": "environ,",
+          "start": 0.933,
+          "end": 1.389
+        },
+        {
+          "text": "tes",
+          "start": 1.507,
+          "end": 1.748
+        },
+        {
+          "text": "dix",
+          "start": 1.748,
+          "end": 1.99
+        },
+        {
+          "text": "diapos",
+          "start": 1.99,
+          "end": 2.392
+        },
+        {
+          "text": "sont",
+          "start": 2.392,
+          "end": 2.687
+        },
+        {
+          "text": "prêtes.",
+          "start": 2.687,
+          "end": 3.09
+        },
+        {
+          "text": "Tu",
+          "start": 3.304,
+          "end": 3.492
+        },
+        {
+          "text": "ajustes",
+          "start": 3.492,
+          "end": 3.948
+        },
+        {
+          "text": "tes",
+          "start": 3.948,
+          "end": 4.19
+        },
+        {
+          "text": "chiffres,",
+          "start": 4.19,
+          "end": 4.699
+        },
+        {
+          "text": "puis",
+          "start": 4.818,
+          "end": 5.113
+        },
+        {
+          "text": "tu",
+          "start": 5.113,
+          "end": 5.3
+        },
+        {
+          "text": "exportes",
+          "start": 5.3,
+          "end": 5.81
+        },
+        {
+          "text": "en",
+          "start": 5.81,
+          "end": 5.998
+        },
+        {
+          "text": "PowerPoint",
+          "start": 5.998,
+          "end": 6.615
+        },
+        {
+          "text": "ou",
+          "start": 6.615,
+          "end": 6.803
+        },
+        {
+          "text": "en",
+          "start": 6.803,
+          "end": 6.991
+        },
+        {
+          "text": "PDF.",
+          "start": 6.991,
+          "end": 7.232
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "path": "assets/voice/06.wav",
+      "duration_s": 4.672,
+      "words": [
+        {
+          "text": "Commente",
+          "start": 0.0,
+          "end": 0.464
+        },
+        {
+          "text": "«diapo»,",
+          "start": 0.464,
+          "end": 0.781
+        },
+        {
+          "text": "et",
+          "start": 0.889,
+          "end": 1.059
+        },
+        {
+          "text": "je",
+          "start": 1.059,
+          "end": 1.23
+        },
+        {
+          "text": "t'envoie",
+          "start": 1.23,
+          "end": 1.645
+        },
+        {
+          "text": "mon",
+          "start": 1.645,
+          "end": 1.865
+        },
+        {
+          "text": "prompt",
+          "start": 1.865,
+          "end": 2.231
+        },
+        {
+          "text": "complet.",
+          "start": 2.231,
+          "end": 2.646
+        },
+        {
+          "text": "Abonne-toi",
+          "start": 2.841,
+          "end": 3.354
+        },
+        {
+          "text": "pour",
+          "start": 3.354,
+          "end": 3.622
+        },
+        {
+          "text": "la",
+          "start": 3.622,
+          "end": 3.793
+        },
+        {
+          "text": "prochaine",
+          "start": 3.793,
+          "end": 4.306
+        },
+        {
+          "text": "astuce.",
+          "start": 4.306,
+          "end": 4.672
+        }
+      ]
+    }
+  ],
+  "sfx": []
+}

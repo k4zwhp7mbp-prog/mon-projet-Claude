@@ -1,0 +1,66 @@
+<template>
+<style>
+
+  @font-face { font-family: "Archivo Black"; src: url("assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; container-type: size; font-family: "Space Grotesk", sans-serif; color: #0F0F0F; }
+  #root .f05-bg { position: absolute; inset: 0; background: #EFE9D9; }
+  #root .f05-stage { position: absolute; inset: 0; }
+  #root .f05-top { position: absolute; left: 10cqw; right: 10cqw; top: 160px; display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+  #root .f05-pill { border: 3px solid #0F0F0F; border-radius: 999px; padding: 6px 22px; }
+  #root .f05-disp { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; }
+  #root .f05-mono { font-family: "JetBrains Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+  #root .f05-kicker { display: inline-block; background: #0F0F0F; color: #EFE9D9; padding: 10px 22px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; }
+  #root .f05-card { background: #EFE9D9; border: 5px solid #0F0F0F; box-shadow: 16px 16px 0 #E85A1F, 16px 16px 0 5px #0F0F0F; }
+
+
+
+  #root .f05-head { position: absolute; left: 10cqw; right: 10cqw; top: 250px; display: flex; align-items: center; justify-content: space-between; }
+  #root .f05-h { font-family: "Archivo Black", sans-serif; text-transform: uppercase; font-size: 64px; line-height: 0.92; }
+  #root .f05-ct { background: #1F8A4C; color: #EFE9D9; border: 5px solid #0F0F0F; font-family: "Archivo Black", sans-serif; font-size: 70px; padding: 10px 24px; }
+  #root .f05-grid { position: absolute; left: 10cqw; right: 10cqw; top: 480px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  #root .f05-s { height: 146px; border: 4px solid #0F0F0F; background: #EFE9D9; padding: 12px; box-shadow: 6px 6px 0 #0F0F0F; overflow: hidden; }
+  #root .f05-st { height: 14px; width: 70%; background: #0F0F0F; margin-bottom: 10px; }
+  #root .f05-sb { height: 52px; width: 46%; border: 3px solid #0F0F0F; float: right; }
+  #root .f05-sl { height: 8px; width: 44%; background: #2A2A2A; margin-bottom: 8px; opacity: 0.6; }
+  #root .f05-ready { grid-column: span 2; height: 146px; background: #1F8A4C; color: #EFE9D9; border: 4px solid #0F0F0F; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 64px; text-transform: uppercase; box-shadow: 6px 6px 0 #0F0F0F; }
+  #root .f05-ex { position: absolute; left: 10cqw; right: 10cqw; top: 1160px; display: flex; gap: 30px; }
+  #root .f05-b { flex: 1; text-align: center; border: 5px solid #0F0F0F; font-family: "Archivo Black", sans-serif; font-size: 60px; padding: 14px 0; box-shadow: 10px 10px 0 #0F0F0F; }
+
+</style>
+<div id="root" data-composition-id="05-resultat" data-start="0" data-duration="8.182" data-width="1080" data-height="1920">
+  <div class="f05-bg clip" id="f05-bg" data-start="0" data-duration="8.182" data-track-index="0"></div>
+  <div class="f05-stage clip" id="f05-stage" data-start="0" data-duration="8.182" data-track-index="1">
+    <div class="f05-top" id="f05-top"><span>IA · PRODUCTIVITÉ</span><span class="f05-pill">05 / 06</span></div>
+    <div class="f05-head"><div class="f05-h" id="f05-h">Tes diapos<br>sont prêtes</div><div class="f05-ct" id="f05-ct">10/10</div></div>
+    <div class="f05-grid"><div class="f05-s" id="f05-s0"><div class="f05-sb" style="background:#E85A1F"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s1"><div class="f05-sb" style="background:#1F8A4C"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s2"><div class="f05-sb" style="background:#F06CA8"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s3"><div class="f05-sb" style="background:#F5C518"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s4"><div class="f05-sb" style="background:#E85A1F"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s5"><div class="f05-sb" style="background:#1F8A4C"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s6"><div class="f05-sb" style="background:#F06CA8"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s7"><div class="f05-sb" style="background:#F5C518"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s8"><div class="f05-sb" style="background:#E85A1F"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-s" id="f05-s9"><div class="f05-sb" style="background:#1F8A4C"></div><div class="f05-st"></div><div class="f05-sl"></div><div class="f05-sl"></div><div class="f05-sl" style="width:30%"></div></div><div class="f05-ready" id="f05-ready">Prêt ✓</div></div>
+    <div class="f05-ex"><div class="f05-b" id="f05-b1" style="background:#E85A1F;color:#0F0F0F">.PPTX</div><div class="f05-b" id="f05-b2" style="background:#F5C518">.PDF</div></div>
+  </div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#f05-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0);
+  tl.fromTo("#f05-h", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+  tl.fromTo("#f05-s0", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.40);
+  tl.fromTo("#f05-s1", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.57);
+  tl.fromTo("#f05-s2", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.74);
+  tl.fromTo("#f05-s3", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.91);
+  tl.fromTo("#f05-s4", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.08);
+  tl.fromTo("#f05-s5", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.25);
+  tl.fromTo("#f05-s6", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.42);
+  tl.fromTo("#f05-s7", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.59);
+  tl.fromTo("#f05-s8", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.76);
+  tl.fromTo("#f05-s9", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 1.93);
+  tl.fromTo("#f05-ct", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 2.1);
+  tl.fromTo("#f05-ready", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out" }, 2.7);
+  tl.fromTo("#f05-b1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 5.9);
+  tl.fromTo("#f05-b2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 6.85);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["05-resultat"] = tl;
+})();
+</script>
+</template>

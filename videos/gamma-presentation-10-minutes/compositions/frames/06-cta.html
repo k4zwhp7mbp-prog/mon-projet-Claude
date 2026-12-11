@@ -1,0 +1,61 @@
+<template>
+<style>
+
+  @font-face { font-family: "Archivo Black"; src: url("assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; container-type: size; font-family: "Space Grotesk", sans-serif; color: #0F0F0F; }
+  #root .f06-bg { position: absolute; inset: 0; background: #EFE9D9; }
+  #root .f06-stage { position: absolute; inset: 0; }
+  #root .f06-top { position: absolute; left: 10cqw; right: 10cqw; top: 160px; display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+  #root .f06-pill { border: 3px solid #0F0F0F; border-radius: 999px; padding: 6px 22px; }
+  #root .f06-disp { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; }
+  #root .f06-mono { font-family: "JetBrains Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+  #root .f06-kicker { display: inline-block; background: #0F0F0F; color: #EFE9D9; padding: 10px 22px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; }
+  #root .f06-card { background: #EFE9D9; border: 5px solid #0F0F0F; box-shadow: 16px 16px 0 #E85A1F, 16px 16px 0 5px #0F0F0F; }
+
+#root .f06-bg { background: #1F8A4C; }
+
+  #root .f06-top { color: #EFE9D9; }
+  #root .f06-pill { border-color: #EFE9D9; }
+  #root .f06-lab { position: absolute; left: 10cqw; top: 300px; font-family: "Archivo Black", sans-serif; text-transform: uppercase; font-size: 96px; line-height: 0.92; color: #EFE9D9; }
+  #root .f06-bub { position: absolute; left: 10cqw; right: 10cqw; top: 560px; padding: 36px 40px; display: flex; align-items: center; gap: 30px; }
+  #root .f06-av { width: 110px; height: 110px; border-radius: 50%; border: 5px solid #0F0F0F; background: #F5C518; flex: none; }
+  #root .f06-word { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 0.9; text-transform: uppercase; }
+  #root .f06-ch { display: inline-block; }
+  #root .f06-gift { position: absolute; left: 10cqw; right: 10cqw; top: 860px; color: #EFE9D9; font-size: 44px; font-weight: 700; line-height: 1.2; }
+  #root .f06-subwrap { position: absolute; left: 0; right: 0; top: 1020px; display: flex; justify-content: center; }
+  #root .f06-sub { background: #F5C518; border: 6px solid #0F0F0F; box-shadow: 14px 14px 0 #0F0F0F; font-family: "Archivo Black", sans-serif; font-size: 76px; text-transform: uppercase; padding: 22px 50px; }
+
+</style>
+<div id="root" data-composition-id="06-cta" data-start="0" data-duration="5.872" data-width="1080" data-height="1920">
+  <div class="f06-bg clip" id="f06-bg" data-start="0" data-duration="5.872" data-track-index="0"></div>
+  <div class="f06-stage clip" id="f06-stage" data-start="0" data-duration="5.872" data-track-index="1">
+    <div class="f06-top f06-top" id="f06-top"><span>IA · PRODUCTIVITÉ</span><span class="f06-pill f06-pill">06 / 06</span></div>
+    <div class="f06-lab" id="f06-lab">Commente</div>
+    <div class="f06-bub" id="f06-bub" style="background:#EFE9D9;border:5px solid #0F0F0F;box-shadow:16px 16px 0 #E85A1F,16px 16px 0 5px #0F0F0F;"><div class="f06-av"></div><div class="f06-word"><span class="f06-ch" id="f06-c0">D</span><span class="f06-ch" id="f06-c1">I</span><span class="f06-ch" id="f06-c2">A</span><span class="f06-ch" id="f06-c3">P</span><span class="f06-ch" id="f06-c4">O</span></div></div>
+    <div class="f06-gift" id="f06-gift">→ je t'envoie mon prompt complet</div>
+    <div class="f06-subwrap"><div class="f06-sub" id="f06-sub">S'abonner +</div></div>
+  </div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#f06-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0);
+  tl.fromTo("#f06-lab", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.0);
+  tl.fromTo("#f06-bub", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.2);
+  tl.fromTo("#f06-c0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.45);
+  tl.fromTo("#f06-c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.53);
+  tl.fromTo("#f06-c2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.61);
+  tl.fromTo("#f06-c3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.69);
+  tl.fromTo("#f06-c4", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.77);
+  tl.fromTo("#f06-gift", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 1.2);
+  tl.fromTo("#f06-sub", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 2.8);
+  tl.to("#f06-sub", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.3);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["06-cta"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,970 @@
+{
+  "total_duration_s": 34.731,
+  "width": 1080,
+  "height": 1920,
+  "groups": [
+    {
+      "id": "caption-group-0",
+      "frame": 1,
+      "start": 0,
+      "end": 0.683,
+      "text": "Deux heures",
+      "words": [
+        {
+          "id": "caption-word-0-0",
+          "text": "Deux",
+          "start": 0,
+          "end": 0.289
+        },
+        {
+          "id": "caption-word-0-1",
+          "text": "heures",
+          "start": 0.289,
+          "end": 0.683
+        }
+      ]
+    },
+    {
+      "id": "caption-group-1",
+      "frame": 1,
+      "start": 0.683,
+      "end": 1.813,
+      "text": "sur PowerPoint pour",
+      "words": [
+        {
+          "id": "caption-word-1-0",
+          "text": "sur",
+          "start": 0.683,
+          "end": 0.92
+        },
+        {
+          "id": "caption-word-1-1",
+          "text": "PowerPoint",
+          "start": 0.92,
+          "end": 1.524
+        },
+        {
+          "id": "caption-word-1-2",
+          "text": "pour",
+          "start": 1.524,
+          "end": 1.813
+        }
+      ]
+    },
+    {
+      "id": "caption-group-2",
+      "frame": 1,
+      "start": 1.813,
+      "end": 2.88,
+      "text": "une présentation?",
+      "words": [
+        {
+          "id": "caption-word-2-0",
+          "text": "une",
+          "start": 1.813,
+          "end": 2.05
+        },
+        {
+          "id": "caption-word-2-1",
+          "text": "présentation?",
+          "start": 2.05,
+          "end": 2.76
+        }
+      ]
+    },
+    {
+      "id": "caption-group-3",
+      "frame": 1,
+      "start": 2.97,
+      "end": 3.548,
+      "text": "Fais-la en",
+      "words": [
+        {
+          "id": "caption-word-3-0",
+          "text": "Fais-la",
+          "start": 2.97,
+          "end": 3.364
+        },
+        {
+          "id": "caption-word-3-1",
+          "text": "en",
+          "start": 3.364,
+          "end": 3.548
+        }
+      ]
+    },
+    {
+      "id": "caption-group-4",
+      "frame": 1,
+      "start": 3.548,
+      "end": 4.231,
+      "text": "dix minutes",
+      "words": [
+        {
+          "id": "caption-word-4-0",
+          "text": "dix",
+          "start": 3.548,
+          "end": 3.785
+        },
+        {
+          "id": "caption-word-4-1",
+          "text": "minutes",
+          "start": 3.785,
+          "end": 4.231
+        }
+      ]
+    },
+    {
+      "id": "caption-group-5",
+      "frame": 1,
+      "start": 4.231,
+      "end": 4.877,
+      "text": "avec l'IA.",
+      "words": [
+        {
+          "id": "caption-word-5-0",
+          "text": "avec",
+          "start": 4.231,
+          "end": 4.52
+        },
+        {
+          "id": "caption-word-5-1",
+          "text": "l'IA.",
+          "start": 4.52,
+          "end": 4.757
+        }
+      ]
+    },
+    {
+      "id": "caption-group-6",
+      "frame": 2,
+      "start": 5.265,
+      "end": 5.871,
+      "text": "Étape un:",
+      "words": [
+        {
+          "id": "caption-word-6-0",
+          "text": "Étape",
+          "start": 5.265,
+          "end": 5.581
+        },
+        {
+          "id": "caption-word-6-1",
+          "text": "un:",
+          "start": 5.581,
+          "end": 5.751
+        }
+      ]
+    },
+    {
+      "id": "caption-group-7",
+      "frame": 2,
+      "start": 5.878,
+      "end": 6.266,
+      "text": "va sur",
+      "words": [
+        {
+          "id": "caption-word-7-0",
+          "text": "va",
+          "start": 5.878,
+          "end": 6.048
+        },
+        {
+          "id": "caption-word-7-1",
+          "text": "sur",
+          "start": 6.048,
+          "end": 6.266
+        }
+      ]
+    },
+    {
+      "id": "caption-group-8",
+      "frame": 2,
+      "start": 6.266,
+      "end": 6.898,
+      "text": "gamma point",
+      "words": [
+        {
+          "id": "caption-word-8-0",
+          "text": "gamma",
+          "start": 6.266,
+          "end": 6.582
+        },
+        {
+          "id": "caption-word-8-1",
+          "text": "point",
+          "start": 6.582,
+          "end": 6.898
+        }
+      ]
+    },
+    {
+      "id": "caption-group-9",
+      "frame": 2,
+      "start": 6.898,
+      "end": 7.224,
+      "text": "app,",
+      "words": [
+        {
+          "id": "caption-word-9-0",
+          "text": "app,",
+          "start": 6.898,
+          "end": 7.117
+        }
+      ]
+    },
+    {
+      "id": "caption-group-10",
+      "frame": 2,
+      "start": 7.224,
+      "end": 7.662,
+      "text": "crée un",
+      "words": [
+        {
+          "id": "caption-word-10-0",
+          "text": "crée",
+          "start": 7.224,
+          "end": 7.491
+        },
+        {
+          "id": "caption-word-10-1",
+          "text": "un",
+          "start": 7.491,
+          "end": 7.662
+        }
+      ]
+    },
+    {
+      "id": "caption-group-11",
+      "frame": 2,
+      "start": 7.662,
+      "end": 8.439,
+      "text": "compte gratuit",
+      "words": [
+        {
+          "id": "caption-word-11-0",
+          "text": "compte",
+          "start": 7.662,
+          "end": 8.026
+        },
+        {
+          "id": "caption-word-11-1",
+          "text": "gratuit",
+          "start": 8.026,
+          "end": 8.439
+        }
+      ]
+    },
+    {
+      "id": "caption-group-12",
+      "frame": 2,
+      "start": 8.439,
+      "end": 8.925,
+      "text": "et lance",
+      "words": [
+        {
+          "id": "caption-word-12-0",
+          "text": "et",
+          "start": 8.439,
+          "end": 8.609
+        },
+        {
+          "id": "caption-word-12-1",
+          "text": "lance",
+          "start": 8.609,
+          "end": 8.925
+        }
+      ]
+    },
+    {
+      "id": "caption-group-13",
+      "frame": 2,
+      "start": 8.925,
+      "end": 9.606,
+      "text": "une création",
+      "words": [
+        {
+          "id": "caption-word-13-0",
+          "text": "une",
+          "start": 8.925,
+          "end": 9.144
+        },
+        {
+          "id": "caption-word-13-1",
+          "text": "création",
+          "start": 9.144,
+          "end": 9.606
+        }
+      ]
+    },
+    {
+      "id": "caption-group-14",
+      "frame": 2,
+      "start": 9.606,
+      "end": 10.212,
+      "text": "avec l'IA.",
+      "words": [
+        {
+          "id": "caption-word-14-0",
+          "text": "avec",
+          "start": 9.606,
+          "end": 9.873
+        },
+        {
+          "id": "caption-word-14-1",
+          "text": "l'IA.",
+          "start": 9.873,
+          "end": 10.092
+        }
+      ]
+    },
+    {
+      "id": "caption-group-15",
+      "frame": 3,
+      "start": 10.55,
+      "end": 11.26,
+      "text": "Étape deux:",
+      "words": [
+        {
+          "id": "caption-word-15-0",
+          "text": "Étape",
+          "start": 10.55,
+          "end": 10.87
+        },
+        {
+          "id": "caption-word-15-1",
+          "text": "deux:",
+          "start": 10.87,
+          "end": 11.14
+        }
+      ]
+    },
+    {
+      "id": "caption-group-16",
+      "frame": 3,
+      "start": 11.268,
+      "end": 11.76,
+      "text": "colle un",
+      "words": [
+        {
+          "id": "caption-word-16-0",
+          "text": "colle",
+          "start": 11.268,
+          "end": 11.588
+        },
+        {
+          "id": "caption-word-16-1",
+          "text": "un",
+          "start": 11.588,
+          "end": 11.76
+        }
+      ]
+    },
+    {
+      "id": "caption-group-17",
+      "frame": 3,
+      "start": 11.76,
+      "end": 12.618,
+      "text": "prompt précis.",
+      "words": [
+        {
+          "id": "caption-word-17-0",
+          "text": "prompt",
+          "start": 11.76,
+          "end": 12.129
+        },
+        {
+          "id": "caption-word-17-1",
+          "text": "précis.",
+          "start": 12.129,
+          "end": 12.498
+        }
+      ]
+    },
+    {
+      "id": "caption-group-18",
+      "frame": 3,
+      "start": 12.695,
+      "end": 13.345,
+      "text": "Ton sujet,",
+      "words": [
+        {
+          "id": "caption-word-18-0",
+          "text": "Ton",
+          "start": 12.695,
+          "end": 12.917
+        },
+        {
+          "id": "caption-word-18-1",
+          "text": "sujet,",
+          "start": 12.917,
+          "end": 13.236
+        }
+      ]
+    },
+    {
+      "id": "caption-group-19",
+      "frame": 3,
+      "start": 13.345,
+      "end": 14.043,
+      "text": "ton public,",
+      "words": [
+        {
+          "id": "caption-word-19-0",
+          "text": "ton",
+          "start": 13.345,
+          "end": 13.566
+        },
+        {
+          "id": "caption-word-19-1",
+          "text": "public,",
+          "start": 13.566,
+          "end": 13.935
+        }
+      ]
+    },
+    {
+      "id": "caption-group-20",
+      "frame": 3,
+      "start": 14.043,
+      "end": 15.037,
+      "text": "dix diapositives,",
+      "words": [
+        {
+          "id": "caption-word-20-0",
+          "text": "dix",
+          "start": 14.043,
+          "end": 14.265
+        },
+        {
+          "id": "caption-word-20-1",
+          "text": "diapositives,",
+          "start": 14.265,
+          "end": 14.929
+        }
+      ]
+    },
+    {
+      "id": "caption-group-21",
+      "frame": 3,
+      "start": 15.037,
+      "end": 16.252,
+      "text": "un ton professionnel,",
+      "words": [
+        {
+          "id": "caption-word-21-0",
+          "text": "un",
+          "start": 15.037,
+          "end": 15.209
+        },
+        {
+          "id": "caption-word-21-1",
+          "text": "ton",
+          "start": 15.209,
+          "end": 15.431
+        },
+        {
+          "id": "caption-word-21-2",
+          "text": "professionnel,",
+          "start": 15.431,
+          "end": 16.144
+        }
+      ]
+    },
+    {
+      "id": "caption-group-22",
+      "frame": 3,
+      "start": 16.252,
+      "end": 17.012,
+      "text": "en français.",
+      "words": [
+        {
+          "id": "caption-word-22-0",
+          "text": "en",
+          "start": 16.252,
+          "end": 16.425
+        },
+        {
+          "id": "caption-word-22-1",
+          "text": "français.",
+          "start": 16.425,
+          "end": 16.892
+        }
+      ]
+    },
+    {
+      "id": "caption-group-23",
+      "frame": 4,
+      "start": 17.292,
+      "end": 17.979,
+      "text": "Étape trois:",
+      "words": [
+        {
+          "id": "caption-word-23-0",
+          "text": "Étape",
+          "start": 17.292,
+          "end": 17.578
+        },
+        {
+          "id": "caption-word-23-1",
+          "text": "trois:",
+          "start": 17.578,
+          "end": 17.865
+        }
+      ]
+    },
+    {
+      "id": "caption-group-24",
+      "frame": 4,
+      "start": 17.979,
+      "end": 18.419,
+      "text": "relis le",
+      "words": [
+        {
+          "id": "caption-word-24-0",
+          "text": "relis",
+          "start": 17.979,
+          "end": 18.265
+        },
+        {
+          "id": "caption-word-24-1",
+          "text": "le",
+          "start": 18.265,
+          "end": 18.419
+        }
+      ]
+    },
+    {
+      "id": "caption-group-25",
+      "frame": 4,
+      "start": 18.419,
+      "end": 18.758,
+      "text": "plan,",
+      "words": [
+        {
+          "id": "caption-word-25-0",
+          "text": "plan,",
+          "start": 18.419,
+          "end": 18.662
+        }
+      ]
+    },
+    {
+      "id": "caption-group-26",
+      "frame": 4,
+      "start": 18.758,
+      "end": 19.287,
+      "text": "choisis un",
+      "words": [
+        {
+          "id": "caption-word-26-0",
+          "text": "choisis",
+          "start": 18.758,
+          "end": 19.133
+        },
+        {
+          "id": "caption-word-26-1",
+          "text": "un",
+          "start": 19.133,
+          "end": 19.287
+        }
+      ]
+    },
+    {
+      "id": "caption-group-27",
+      "frame": 4,
+      "start": 19.287,
+      "end": 19.67,
+      "text": "thème,",
+      "words": [
+        {
+          "id": "caption-word-27-0",
+          "text": "thème,",
+          "start": 19.287,
+          "end": 19.573
+        }
+      ]
+    },
+    {
+      "id": "caption-group-28",
+      "frame": 4,
+      "start": 19.67,
+      "end": 20.155,
+      "text": "et clique",
+      "words": [
+        {
+          "id": "caption-word-28-0",
+          "text": "et",
+          "start": 19.67,
+          "end": 19.824
+        },
+        {
+          "id": "caption-word-28-1",
+          "text": "clique",
+          "start": 19.824,
+          "end": 20.155
+        }
+      ]
+    },
+    {
+      "id": "caption-group-29",
+      "frame": 4,
+      "start": 20.155,
+      "end": 20.847,
+      "text": "sur générer.",
+      "words": [
+        {
+          "id": "caption-word-29-0",
+          "text": "sur",
+          "start": 20.155,
+          "end": 20.353
+        },
+        {
+          "id": "caption-word-29-1",
+          "text": "générer.",
+          "start": 20.353,
+          "end": 20.727
+        }
+      ]
+    },
+    {
+      "id": "caption-group-30",
+      "frame": 5,
+      "start": 21.278,
+      "end": 21.708,
+      "text": "En une",
+      "words": [
+        {
+          "id": "caption-word-30-0",
+          "text": "En",
+          "start": 21.278,
+          "end": 21.466
+        },
+        {
+          "id": "caption-word-30-1",
+          "text": "une",
+          "start": 21.466,
+          "end": 21.708
+        }
+      ]
+    },
+    {
+      "id": "caption-group-31",
+      "frame": 5,
+      "start": 21.708,
+      "end": 22.684,
+      "text": "minute environ,",
+      "words": [
+        {
+          "id": "caption-word-31-0",
+          "text": "minute",
+          "start": 21.708,
+          "end": 22.11
+        },
+        {
+          "id": "caption-word-31-1",
+          "text": "environ,",
+          "start": 22.11,
+          "end": 22.566
+        }
+      ]
+    },
+    {
+      "id": "caption-group-32",
+      "frame": 5,
+      "start": 22.684,
+      "end": 23.167,
+      "text": "tes dix",
+      "words": [
+        {
+          "id": "caption-word-32-0",
+          "text": "tes",
+          "start": 22.684,
+          "end": 22.925
+        },
+        {
+          "id": "caption-word-32-1",
+          "text": "dix",
+          "start": 22.925,
+          "end": 23.167
+        }
+      ]
+    },
+    {
+      "id": "caption-group-33",
+      "frame": 5,
+      "start": 23.167,
+      "end": 24.387,
+      "text": "diapos sont prêtes.",
+      "words": [
+        {
+          "id": "caption-word-33-0",
+          "text": "diapos",
+          "start": 23.167,
+          "end": 23.569
+        },
+        {
+          "id": "caption-word-33-1",
+          "text": "sont",
+          "start": 23.569,
+          "end": 23.864
+        },
+        {
+          "id": "caption-word-33-2",
+          "text": "prêtes.",
+          "start": 23.864,
+          "end": 24.267
+        }
+      ]
+    },
+    {
+      "id": "caption-group-34",
+      "frame": 5,
+      "start": 24.481,
+      "end": 25.125,
+      "text": "Tu ajustes",
+      "words": [
+        {
+          "id": "caption-word-34-0",
+          "text": "Tu",
+          "start": 24.481,
+          "end": 24.669
+        },
+        {
+          "id": "caption-word-34-1",
+          "text": "ajustes",
+          "start": 24.669,
+          "end": 25.125
+        }
+      ]
+    },
+    {
+      "id": "caption-group-35",
+      "frame": 5,
+      "start": 25.125,
+      "end": 25.995,
+      "text": "tes chiffres,",
+      "words": [
+        {
+          "id": "caption-word-35-0",
+          "text": "tes",
+          "start": 25.125,
+          "end": 25.367
+        },
+        {
+          "id": "caption-word-35-1",
+          "text": "chiffres,",
+          "start": 25.367,
+          "end": 25.876
+        }
+      ]
+    },
+    {
+      "id": "caption-group-36",
+      "frame": 5,
+      "start": 25.995,
+      "end": 26.477,
+      "text": "puis tu",
+      "words": [
+        {
+          "id": "caption-word-36-0",
+          "text": "puis",
+          "start": 25.995,
+          "end": 26.29
+        },
+        {
+          "id": "caption-word-36-1",
+          "text": "tu",
+          "start": 26.29,
+          "end": 26.477
+        }
+      ]
+    },
+    {
+      "id": "caption-group-37",
+      "frame": 5,
+      "start": 26.477,
+      "end": 27.792,
+      "text": "exportes en PowerPoint",
+      "words": [
+        {
+          "id": "caption-word-37-0",
+          "text": "exportes",
+          "start": 26.477,
+          "end": 26.987
+        },
+        {
+          "id": "caption-word-37-1",
+          "text": "en",
+          "start": 26.987,
+          "end": 27.175
+        },
+        {
+          "id": "caption-word-37-2",
+          "text": "PowerPoint",
+          "start": 27.175,
+          "end": 27.792
+        }
+      ]
+    },
+    {
+      "id": "caption-group-38",
+      "frame": 5,
+      "start": 27.792,
+      "end": 28.529,
+      "text": "ou en PDF.",
+      "words": [
+        {
+          "id": "caption-word-38-0",
+          "text": "ou",
+          "start": 27.792,
+          "end": 27.98
+        },
+        {
+          "id": "caption-word-38-1",
+          "text": "en",
+          "start": 27.98,
+          "end": 28.168
+        },
+        {
+          "id": "caption-word-38-2",
+          "text": "PDF.",
+          "start": 28.168,
+          "end": 28.409
+        }
+      ]
+    },
+    {
+      "id": "caption-group-39",
+      "frame": 6,
+      "start": 28.859,
+      "end": 29.748,
+      "text": "Commente «diapo»,",
+      "words": [
+        {
+          "id": "caption-word-39-0",
+          "text": "Commente",
+          "start": 28.859,
+          "end": 29.323
+        },
+        {
+          "id": "caption-word-39-1",
+          "text": "«diapo»,",
+          "start": 29.323,
+          "end": 29.64
+        }
+      ]
+    },
+    {
+      "id": "caption-group-40",
+      "frame": 6,
+      "start": 29.748,
+      "end": 30.089,
+      "text": "et je",
+      "words": [
+        {
+          "id": "caption-word-40-0",
+          "text": "et",
+          "start": 29.748,
+          "end": 29.918
+        },
+        {
+          "id": "caption-word-40-1",
+          "text": "je",
+          "start": 29.918,
+          "end": 30.089
+        }
+      ]
+    },
+    {
+      "id": "caption-group-41",
+      "frame": 6,
+      "start": 30.089,
+      "end": 31.09,
+      "text": "t'envoie mon prompt",
+      "words": [
+        {
+          "id": "caption-word-41-0",
+          "text": "t'envoie",
+          "start": 30.089,
+          "end": 30.504
+        },
+        {
+          "id": "caption-word-41-1",
+          "text": "mon",
+          "start": 30.504,
+          "end": 30.724
+        },
+        {
+          "id": "caption-word-41-2",
+          "text": "prompt",
+          "start": 30.724,
+          "end": 31.09
+        }
+      ]
+    },
+    {
+      "id": "caption-group-42",
+      "frame": 6,
+      "start": 31.09,
+      "end": 31.625,
+      "text": "complet.",
+      "words": [
+        {
+          "id": "caption-word-42-0",
+          "text": "complet.",
+          "start": 31.09,
+          "end": 31.505
+        }
+      ]
+    },
+    {
+      "id": "caption-group-43",
+      "frame": 6,
+      "start": 31.7,
+      "end": 32.481,
+      "text": "Abonne-toi pour",
+      "words": [
+        {
+          "id": "caption-word-43-0",
+          "text": "Abonne-toi",
+          "start": 31.7,
+          "end": 32.213
+        },
+        {
+          "id": "caption-word-43-1",
+          "text": "pour",
+          "start": 32.213,
+          "end": 32.481
+        }
+      ]
+    },
+    {
+      "id": "caption-group-44",
+      "frame": 6,
+      "start": 32.481,
+      "end": 33.651,
+      "text": "la prochaine astuce.",
+      "words": [
+        {
+          "id": "caption-word-44-0",
+          "text": "la",
+          "start": 32.481,
+          "end": 32.652
+        },
+        {
+          "id": "caption-word-44-1",
+          "text": "prochaine",
+          "start": 32.652,
+          "end": 33.165
+        },
+        {
+          "id": "caption-word-44-2",
+          "text": "astuce.",
+          "start": 33.165,
+          "end": 33.531
+        }
+      ]
+    }
+  ]
+}
