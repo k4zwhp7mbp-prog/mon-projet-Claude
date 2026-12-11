@@ -55,10 +55,16 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
     "couleurs": { "fond": "#14123A", "fond_2": "#211E5C", "texte": "#FFF4E2", "accent": "#FF8A1F", "succes": "#3DDC97" }
   },
   "voix": {
+    "moteur": "kokoro",        // "kokoro" (local, gratuit) ou "elevenlabs" (voix clonée)
     "id": "ff_siwis",          // voix française Kokoro (locale, gratuite)
     "vitesse": 1.0,            // 1.1 pour un rythme plus nerveux
     "remplacements": { "IA": "I A", "PDF": "P D F", "prompt": "prommpte" },
-    "fournie": false           // true = tu enregistres toi-même assets/voix/01.wav, 02.wav...
+    "fournie": false,          // true = tu enregistres toi-même assets/voix/01.wav, 02.wav...
+    "elevenlabs": {            // utilisé seulement si moteur = "elevenlabs"
+      "modele": "eleven_multilingual_v2",
+      "stabilite": 0.5, "similarite": 0.8, "style": 0.15, "vitesse": 1.0,
+      "remplacements": {}
+    }
   },
   "musique": { "fichier": "assets/musique/fond.mp3", "volume": 0.1 },
   "scenes": [ ... ]
@@ -116,6 +122,46 @@ large : `x = 240 / 1080 = 0.22`. Le générateur prévient si un clic sort du ca
   mets `"fournie": true`.
 - Voix de synthèse : active l'étiquette « contenu généré par IA » quand la plateforme l'exige.
 
+## Voix clonée (ElevenLabs)
+
+La voix off peut être lue par un clone de ta voix (clonage instantané ElevenLabs, plan Starter
+minimum pour le clonage et la licence commerciale). Une vidéo de 45 s consomme environ 700 crédits.
+
+1. **Enregistrements** : 1 min 30 à 2 min de parole propre (pièce calme, sans écho, téléphone à
+   15-20 cm), dans le ton des vidéos. Range-les dans `prises/` : ce dossier n'est jamais versionné.
+2. **Clé API** : copie `.env.exemple` en `.env.local` (ignoré par git) et colle ta clé dans
+   `ELEVENLABS_API_KEY`. Dans un environnement cloud, mets-la plutôt en secret d'environnement.
+   Ne commite jamais la clé.
+3. **Créer le clone** :
+   ```bash
+   npm run cloner-voix -- prises/prise-1.m4a prises/prise-2.m4a
+   ```
+   Le script affiche le `voice_id` : ajoute-le dans `.env.local` (`ELEVENLABS_VOICE_ID=...`).
+   La voix s'appelle « Voix studio » par défaut (`--nom` pour changer) : n'y mets jamais ton vrai
+   nom. `--debruiter` active la suppression du bruit de fond d'ElevenLabs.
+   Tu peux aussi créer le clone dans l'interface ElevenLabs (Voices, Add voice, Instant clone) et
+   copier son ID.
+4. **Utiliser la voix** : dans `tuto.json`, mets `"moteur": "elevenlabs"`, puis
+   `npm run generer -- --force-voix`. Le `voice_id` peut aussi aller dans `voix.elevenlabs.voice_id`,
+   mais la variable d'environnement garde le gabarit réutilisable.
+
+Réglages (`voix.elevenlabs`) :
+- `stabilite` (0-1) : plus haut = voix régulière, plus bas = plus expressive. 0,4 à 0,6 conseillé.
+- `similarite` (0-1) : fidélité au timbre d'origine. Trop haut, elle reproduit aussi les défauts
+  d'enregistrement.
+- `style` (0-1) : exagère l'intonation. Reste sous 0,3.
+- `vitesse` (0,7-1,2) : débit.
+- `remplacements` : comme pour Kokoro, mais propres à ElevenLabs (les remplacements Kokoro du type
+  `prommpte` ne sont pas appliqués). `npm run phonemes` affiche les textes envoyés.
+
+Chaque scène est générée avec le texte des scènes voisines (`previous_text` / `next_text`) pour
+garder une intonation continue, et une graine fixe pour des prises reproductibles. Les fichiers
+ne sont régénérés que si le texte, la voix ou les réglages changent.
+
+Derrière un proxy HTTP (environnement cloud), lance Node avec `NODE_USE_ENV_PROXY=1`.
+Ta voix clonée reste reconnaissable par ceux qui te connaissent : c'est un choix d'anonymat à faire
+en connaissance de cause. Signale le contenu généré par IA quand la plateforme l'exige.
+
 ## Sous-titres
 
 Un groupe de 1 à 3 mots à la fois, le mot prononcé surligné en orange, entre 1240 et 1420 px de
@@ -157,6 +203,8 @@ calculés sont écrits dans `timings.json` pour contrôle.
 | `assets/captures/`             | Tes captures d'écran                                        | Oui              |
 | `scripts/generer.mjs`          | Le gabarit (mise en page, animations, calage)               | Pour changer le style |
 | `scripts/musique.py`           | Musique de secours                                          | Non              |
+| `scripts/elevenlabs.mjs`, `scripts/cloner-voix.mjs` | Voix clonée ElevenLabs                 | Non              |
+| `.env.local`, `prises/`        | Clé API et enregistrements bruts (jamais versionnés)        | Oui, en local    |
 | `index.html`, `compositions/`  | Compositions HyperFrames                                    | Non : générées   |
 | `assets/voix/`, `assets/musique/fond-mix.m4a`, `timings.json` | Fichiers produits | Non : générés   |
 | `renders/video.mp4`            | Vidéo finale                                                | Non : rendue     |

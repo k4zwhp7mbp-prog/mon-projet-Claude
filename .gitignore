@@ -8,3 +8,8 @@ snapshots/
 videos/*/renders/*
 !videos/*/renders/video.mp4
 *.log
+
+# Voix clonée : clé API et enregistrements bruts jamais versionnés
+.env.local
+.env
+videos/*/prises/

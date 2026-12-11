@@ -11,12 +11,21 @@
     }
   },
   "voix": {
+    "moteur": "kokoro",
     "id": "ff_siwis",
     "vitesse": 1.0,
     "remplacements": {
       "IA": "I A",
       "PDF": "P D F",
       "prompt": "prommpte"
+    },
+    "elevenlabs": {
+      "modele": "eleven_multilingual_v2",
+      "stabilite": 0.5,
+      "similarite": 0.8,
+      "style": 0.15,
+      "vitesse": 1.0,
+      "remplacements": {}
     }
   },
   "musique": {

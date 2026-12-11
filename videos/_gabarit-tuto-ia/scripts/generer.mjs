@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Générateur du gabarit « tutoriel IA sans visage » (9:16, 1080x1920).
 //
-// Lit tuto.json, fabrique la voix off (Kokoro, voix française locale), mesure
+// Lit tuto.json, fabrique la voix off (Kokoro local, ou voix clonée ElevenLabs), mesure
 // chaque piste, cale les sous-titres mot à mot, prépare la musique de fond,
 // puis écrit index.html (composition HyperFrames) et timings.json.
 //
@@ -14,9 +14,10 @@
 // Ensuite : npm run check, puis npm run render.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chargerEnvLocal, synthetiser } from "./elevenlabs.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HF_VERSION = "0.8.74";
@@ -51,7 +52,26 @@ const C = Object.assign(
   cfg.marque?.couleurs || {},
 );
 const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
-const VOIX = Object.assign({ id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+const VOIX = Object.assign({ moteur: "kokoro", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+// Voix clonée ElevenLabs : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
+const EL = Object.assign(
+  {
+    voice_id: "",
+    modele: "eleven_multilingual_v2",
+    stabilite: 0.5,
+    similarite: 0.8,
+    style: 0.15,
+    vitesse: 1.0,
+    remplacements: {},
+    graine: 42,
+  },
+  VOIX.elevenlabs || {},
+);
+const ELEVEN = VOIX.moteur === "elevenlabs";
+if (ELEVEN) {
+  chargerEnvLocal(ICI);
+  EL.voice_id = EL.voice_id || process.env.ELEVENLABS_VOICE_ID || "";
+}
 
 const avertissements = [];
 const avertir = (m) => {
@@ -63,7 +83,9 @@ const avertir = (m) => {
 function texteTTS(s) {
   let t = s.voix;
   if (s.prononciation) return s.prononciation;
-  for (const [mot, dit] of Object.entries(VOIX.remplacements || {})) {
+  // Les remplacements Kokoro ("prommpte"...) ne conviennent pas à ElevenLabs, qui a les siens.
+  const table = ELEVEN ? EL.remplacements : VOIX.remplacements;
+  for (const [mot, dit] of Object.entries(table || {})) {
     const re = new RegExp(`(^|[^\\p{L}\\p{N}])${mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`, "gu");
     t = t.replace(re, `$1${dit}`);
   }
@@ -103,6 +125,11 @@ const borne = (v, min, max) => Math.min(max, Math.max(min, v));
 
 // ── Mode --phonemes : vérifier la prononciation sans rien générer ─────────
 if (opt("--phonemes")) {
+  if (ELEVEN) {
+    console.log("Moteur ElevenLabs : pas de phonèmes à afficher. Textes envoyés à la voix :");
+    for (const s of cfg.scenes) console.log("•", texteTTS(s));
+    process.exit(0);
+  }
   const phrases = cfg.scenes.map((s) => texteTTS(s));
   const py = `
 import json, sys
@@ -116,6 +143,27 @@ for p in json.loads(sys.argv[1]):
 }
 
 // ── 1. Voix off ───────────────────────────────────────────────────────────
+async function voixElevenLabs(s, wav) {
+  if (!EL.voice_id) {
+    throw new Error("voix.moteur = elevenlabs mais aucun voice_id : renseigne ELEVENLABS_VOICE_ID (voir README, section Voix clonée).");
+  }
+  const i = scenes.indexOf(s);
+  const mp3 = await synthetiser({
+    texte: texteTTS(s),
+    voiceId: EL.voice_id,
+    modele: EL.modele,
+    reglages: { stability: EL.stabilite, similarity_boost: EL.similarite, style: EL.style, use_speaker_boost: true, speed: EL.vitesse },
+    precedent: i > 0 ? texteTTS(scenes[i - 1]) : undefined,
+    suivant: i < scenes.length - 1 ? texteTTS(scenes[i + 1]) : undefined,
+    graine: EL.graine,
+  });
+  const tmp = wav.replace(/\.wav$/, ".mp3");
+  writeFileSync(tmp, mp3);
+  // Même format que Kokoro (WAV mono 24 kHz) pour que la suite du gabarit ne change pas.
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-ar", "24000", wav]);
+  unlinkSync(tmp);
+}
+
 mkdirSync(join(ICI, "assets/voix"), { recursive: true });
 const scenes = cfg.scenes.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
@@ -123,14 +171,18 @@ if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
 for (const s of scenes) {
   const wav = join(ICI, `assets/voix/${s.n}.wav`);
   const meta = join(ICI, `assets/voix/${s.n}.json`);
-  const signature = { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
+  const signature = ELEVEN
+    ? { texte: texteTTS(s), moteur: "elevenlabs", voix: EL.voice_id, modele: EL.modele, reglages: [EL.stabilite, EL.similarite, EL.style, EL.vitesse] }
+    : { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
   const deja = existsSync(wav) && existsSync(meta) && readFileSync(meta, "utf8") === JSON.stringify(signature);
   if (VOIX.fournie) {
     // Voix enregistrée par toi : assets/voix/NN.wav doit exister, rien n'est synthétisé.
     if (!existsSync(wav)) throw new Error(`voix.fournie = true mais assets/voix/${s.n}.wav est absent`);
   } else if (!deja || opt("--force-voix")) {
     console.log(`🎙  Voix ${s.n} : ${signature.texte}`);
-    execFileSync(
+    if (ELEVEN) {
+      await voixElevenLabs(s, wav);
+    } else execFileSync(
       "npx",
       ["--yes", `hyperframes@${HF_VERSION}`, "tts", signature.texte, "-v", VOIX.id, "-s", String(VOIX.vitesse), "-o", wav],
       { stdio: ["ignore", "ignore", "inherit"] },
