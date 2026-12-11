@@ -191,6 +191,23 @@ Chaque scène est générée avec le texte des scènes voisines (`previous_text`
 l'intonation s'enchaîne d'une scène à l'autre, et avec une graine fixe (`voix.elevenlabs.graine`,
 42 par défaut) pour qu'une même phrase donne la même prise.
 
+**Nettoyage automatique** (`voix.nettoyage`, activé par défaut avec ElevenLabs) : chaque prise
+brute est gardée dans `assets/voix/NN.brut.wav` (non versionné), puis `scripts/nettoyage-voix.mjs`
+produit `NN.wav` :
+- souffles et inspirations retirés (zones courtes, faibles et bruitées entre les mots) ;
+- pauses régularisées d'après la ponctuation du texte : 0,32 s après `. ? ! :`, 0,18 s après une
+  virgule, 0,1 s ailleurs ; début et fin coupés net, fondus de 8 ms sans clic ;
+- volume normalisé à -16 LUFS (crête -1,5 dB), identique d'une scène à l'autre.
+
+Changer le nettoyage ne recoûte aucun crédit : `npm run generer` repart des prises brutes. Pour
+ajuster, mets un objet à la place de `true`, par exemple
+`"nettoyage": { "pauseLongue": 0.4, "pauseVirgule": 0.2 }`, ou `false` pour le couper.
+Le script s'utilise aussi seul, par exemple pour nettoyer des enregistrements avant un clonage :
+`node scripts/nettoyage-voix.mjs prise.ogg prise-propre.wav`. Clone toujours à partir de prises
+nettoyées : le clone reproduit les souffles de ses échantillons.
+
+Réglages par défaut : `stabilite` 0,6 et `style` 0 pour un débit régulier.
+
 Réglages : `stabilite` plus basse = voix plus expressive ; `similarite` haute = plus proche de toi ;
 `vitesse` (0,7 à 1,2) agit aussi sur ElevenLabs. Les `remplacements` Kokoro ne s'appliquent pas :
 ElevenLabs prononce « IA » et « prompt » correctement ; ajoute des corrections dans

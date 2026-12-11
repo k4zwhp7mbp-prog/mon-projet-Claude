@@ -21,11 +21,12 @@
     },
     "elevenlabs": {
       "modele": "eleven_multilingual_v2",
-      "stabilite": 0.45,
-      "similarite": 0.85,
-      "style": 0.15,
+      "stabilite": 0.6,
+      "similarite": 0.8,
+      "style": 0,
       "remplacements": {}
-    }
+    },
+    "nettoyage": true
   },
   "musique": {
     "fichier": "assets/musique/fond.mp3",

@@ -15,3 +15,6 @@ videos/*/echantillons/
 # Clé API ElevenLabs : jamais dans le dépôt
 .env.local
 .env
+
+# Prises brutes ElevenLabs (avant nettoyage)
+videos/*/assets/voix/*.brut.wav
