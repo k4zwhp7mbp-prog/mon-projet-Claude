@@ -55,7 +55,7 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
     "couleurs": { "fond": "#14123A", "fond_2": "#211E5C", "texte": "#FFF4E2", "accent": "#FF8A1F", "succes": "#3DDC97" }
   },
   "voix": {
-    "moteur": "kokoro",        // "kokoro" (locale, gratuite) ou "elevenlabs" (ta voix clonée)
+    "moteur": "elevenlabs",    // défaut : la voix clonée du studio ; "kokoro" = voix locale gratuite
     "id": "ff_siwis",          // voix française Kokoro
     "vitesse": 1.0,            // 1.1 pour un rythme plus nerveux
     "remplacements": { "IA": "I A", "PDF": "P D F", "prompt": "prommpte" },   // Kokoro uniquement
@@ -152,6 +152,17 @@ refais la veille : procédure dans [`docs/veille-animations/README.md`](../../do
 
 ### Voix clonée (ElevenLabs)
 
+**C'est la voix par défaut de toutes les vidéos.** Le texte de chaque scène est lu par la voix
+clonée du studio, sans réenregistrement. Il suffit que l'environnement fournisse :
+- `ELEVENLABS_API_KEY` : la clé (ou `ELEVENLABS_SECRET_RESEAU=1` si un secret réseau l'ajoute) ;
+- `ELEVENLABS_VOICE_ID` : l'identifiant de la voix (non secret, mais gardé hors du dépôt) ;
+Derrière un proxy HTTP (sessions cloud), les scripts se relancent seuls avec `NODE_USE_ENV_PROXY=1`.
+
+Si la clé ou l'identifiant manque, le générateur bascule sur Kokoro `ff_siwis` et l'affiche en
+avertissement : vérifie la voix avant de publier. Pour forcer Kokoro, mets `"moteur": "kokoro"`.
+
+Mise en place (une seule fois) :
+
 Ta voix, générée à partir du texte de chaque scène : plus naturelle que Kokoro, et tu n'as plus à
 enregistrer chaque vidéo.
 
@@ -160,14 +171,25 @@ enregistrer chaque vidéo.
 2. **Enregistrer 1 à 3 minutes** de ta voix : pièce calme, téléphone à 20 cm, ton naturel de
    tutoriel, sans musique ni bruit. Lis par exemple un de tes scripts. Plusieurs fichiers possibles
    (m4a, mp3, wav). Range-les dans `echantillons/` (ignoré par git, jamais dans le dépôt).
-3. **Clé API** : ElevenLabs > Developers > API Keys, puis dans le terminal
-   `export ELEVENLABS_API_KEY=...` (ne l'écris jamais dans un fichier du dépôt).
+3. **Clé API** : ElevenLabs > Developers > API Keys. Copie `.env.exemple` en `.env.local`
+   (ignoré par git) et colle la clé dans `ELEVENLABS_API_KEY`, ou fais
+   `export ELEVENLABS_API_KEY=...` dans le terminal. Ne la mets jamais dans un fichier versionné.
+   Dans les sessions Claude, mets-la plutôt en secret réseau de l'environnement cloud (hôte
+   `api.elevenlabs.io`, en-tête `xi-api-key`) ou en variable `ELEVENLABS_API_KEY`. Derrière le proxy
+   de ces sessions, lance Node avec `NODE_USE_ENV_PROXY=1`.
 4. **Cloner** : `npm run cloner-voix -- --nom "Voix studio" echantillons/*.m4a`. Le script crée la
    voix et écrit son `voice_id` dans `tuto.json` (`voix.moteur` passe à `elevenlabs`).
    Le clonage se fait aussi sur elevenlabs.io (Voices > Add a new voice > Instant Voice Clone) :
    copie alors l'ID de la voix dans `voix.elevenlabs.voice_id`.
 5. **Générer** : `npm run generer -- --force-voix`, puis `npm run check` et `npm run render`.
    Une phrase coûte ~1 crédit par caractère : une vidéo de 40 s ≈ 600 crédits.
+
+Le `voice_id` peut aussi rester hors du dépôt : laisse `voix.elevenlabs.voice_id` vide et mets
+`ELEVENLABS_VOICE_ID=...` dans `.env.local`.
+
+Chaque scène est générée avec le texte des scènes voisines (`previous_text` / `next_text`) pour que
+l'intonation s'enchaîne d'une scène à l'autre, et avec une graine fixe (`voix.elevenlabs.graine`,
+42 par défaut) pour qu'une même phrase donne la même prise.
 
 Réglages : `stabilite` plus basse = voix plus expressive ; `similarite` haute = plus proche de toi ;
 `vitesse` (0,7 à 1,2) agit aussi sur ElevenLabs. Les `remplacements` Kokoro ne s'appliquent pas :

@@ -11,3 +11,7 @@ videos/*/renders/*
 
 # Enregistrements de voix pour le clonage : jamais dans le dépôt
 videos/*/echantillons/
+
+# Clé API ElevenLabs : jamais dans le dépôt
+.env.local
+.env

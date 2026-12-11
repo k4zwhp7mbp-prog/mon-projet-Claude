@@ -11,7 +11,7 @@
     }
   },
   "voix": {
-    "moteur": "kokoro",
+    "moteur": "elevenlabs",
     "id": "ff_siwis",
     "vitesse": 1.0,
     "remplacements": {
@@ -20,7 +20,6 @@
       "prompt": "prommpte"
     },
     "elevenlabs": {
-      "voice_id": "",
       "modele": "eleven_multilingual_v2",
       "stabilite": 0.45,
       "similarite": 0.85,

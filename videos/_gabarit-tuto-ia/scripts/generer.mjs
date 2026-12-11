@@ -14,12 +14,22 @@
 // Ensuite : npm run check, puis npm run render.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as A from "./animations.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Derrière un proxy HTTP (sessions cloud), fetch de Node ne l'utilise qu'avec NODE_USE_ENV_PROXY=1 :
+// on relance le script avec cette variable pour joindre api.elevenlabs.io.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: "inherit",
+    env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" },
+  });
+  process.exit(r.status ?? 1);
+}
 const HF_VERSION = "0.8.74";
 const W = 1080;
 const H = 1920;
@@ -52,7 +62,8 @@ const C = Object.assign(
   cfg.marque?.couleurs || {},
 );
 const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
-const VOIX = Object.assign({ moteur: "kokoro", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+// Voix par défaut : la voix clonée du studio (ElevenLabs). Kokoro sert de secours.
+const VOIX = Object.assign({ moteur: "elevenlabs", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
 // Moteur ElevenLabs (ta voix clonée) : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
 const ELEVEN = Object.assign(
   { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.45, similarite: 0.85, style: 0.15, remplacements: {} },
@@ -125,19 +136,47 @@ for p in json.loads(sys.argv[1]):
 // ── 1. Voix off ───────────────────────────────────────────────────────────
 // ElevenLabs : clé dans la variable d'environnement ELEVENLABS_API_KEY (jamais dans tuto.json ni
 // dans le dépôt). Le MP3 reçu est converti en WAV pour le calage des sous-titres.
-async function voixElevenLabs(texte, wav) {
+// .env.local (non versionné) : ELEVENLABS_API_KEY et ELEVENLABS_VOICE_ID, sans écraser l'environnement.
+function chargerEnvLocal() {
+  const f = join(ICI, ".env.local");
+  if (!existsSync(f)) return;
+  for (const ligne of readFileSync(f, "utf8").split(/\r?\n/)) {
+    const m = ligne.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+}
+if (VOIX.moteur === "elevenlabs") {
+  chargerEnvLocal();
+  // Le voice_id peut rester hors du dépôt : variable ELEVENLABS_VOICE_ID si tuto.json n'en a pas.
+  ELEVEN.voice_id = ELEVEN.voice_id || process.env.ELEVENLABS_VOICE_ID || "";
+  // Secours : sans voice_id ou sans clé, on bascule sur Kokoro plutôt que d'échouer.
+  // ELEVENLABS_SECRET_RESEAU=1 indique que la clé est ajoutée par le proxy (secret réseau).
+  const cleDispo = process.env.ELEVENLABS_API_KEY || process.env.ELEVENLABS_SECRET_RESEAU === "1";
+  if (!ELEVEN.voice_id || !cleDispo) {
+    avertir(
+      `Voix clonée indisponible (${!ELEVEN.voice_id ? "ELEVENLABS_VOICE_ID absent" : "ELEVENLABS_API_KEY absente"}) : voix de secours Kokoro ${VOIX.id}. Ne publie pas sans vérifier.`,
+    );
+    VOIX.moteur = "kokoro";
+  }
+}
+
+// precedent / suivant : texte des scènes voisines, pour une intonation continue d'une scène à l'autre.
+async function voixElevenLabs(texte, wav, precedent, suivant) {
   const cle = process.env.ELEVENLABS_API_KEY;
-  if (!cle) throw new Error("voix.moteur = elevenlabs : définis la variable ELEVENLABS_API_KEY (voir README, section Voix clonée).");
-  if (!ELEVEN.voice_id) throw new Error("voix.moteur = elevenlabs : renseigne voix.elevenlabs.voice_id (donné par npm run cloner-voix).");
+  // Sans variable, la requête part sans clé : un secret réseau de l'environnement peut l'ajouter.
+  if (!ELEVEN.voice_id) throw new Error("voix.moteur = elevenlabs : renseigne voix.elevenlabs.voice_id ou ELEVENLABS_VOICE_ID (donné par npm run cloner-voix).");
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(ELEVEN.voice_id)}?output_format=mp3_44100_128`;
   let rep;
   try {
     rep = await fetch(url, {
       method: "POST",
-      headers: { "xi-api-key": cle, "Content-Type": "application/json", Accept: "audio/mpeg" },
+      headers: { ...(cle ? { "xi-api-key": cle } : {}), "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify({
         text: texte,
         model_id: ELEVEN.modele,
+        previous_text: precedent || undefined,
+        next_text: suivant || undefined,
+        seed: Number.isInteger(ELEVEN.graine) ? ELEVEN.graine : 42, // prises reproductibles
         language_code: ELEVEN.modele.startsWith("eleven_multilingual") ? undefined : "fr",
         voice_settings: {
           stability: ELEVEN.stabilite,
@@ -151,10 +190,14 @@ async function voixElevenLabs(texte, wav) {
   } catch (e) {
     throw new Error(`ElevenLabs injoignable (${e.cause?.code || e.message}). Réseau bloqué ? Lance la génération sur ton ordinateur ou autorise api.elevenlabs.io.`);
   }
-  if (!rep.ok) throw new Error(`ElevenLabs a refusé la synthèse (HTTP ${rep.status}) : ${(await rep.text()).slice(0, 300)}`);
+  if (!rep.ok) {
+    const aide = rep.status === 401 ? " Clé absente ou invalide : ELEVENLABS_API_KEY ou secret réseau (voir README, section Voix clonée)." : "";
+    throw new Error(`ElevenLabs a refusé la synthèse (HTTP ${rep.status}) : ${(await rep.text()).slice(0, 300)}${aide}`);
+  }
   const mp3 = wav.replace(/\.wav$/, ".mp3");
   writeFileSync(mp3, Buffer.from(await rep.arrayBuffer()));
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", wav]);
+  unlinkSync(mp3);
 }
 
 mkdirSync(join(ICI, "assets/voix"), { recursive: true });
@@ -173,7 +216,8 @@ for (const s of scenes) {
     if (!existsSync(wav)) throw new Error(`voix.fournie = true mais assets/voix/${s.n}.wav est absent`);
   } else if ((!deja || opt("--force-voix")) && VOIX.moteur === "elevenlabs") {
     console.log(`🎙  Voix ${s.n} (ElevenLabs, ${ELEVEN.voice_id}) : ${signature.texte}`);
-    await voixElevenLabs(signature.texte, wav);
+    const i = scenes.indexOf(s);
+    await voixElevenLabs(signature.texte, wav, i > 0 ? texteTTS(scenes[i - 1]) : "", i < scenes.length - 1 ? texteTTS(scenes[i + 1]) : "");
     writeFileSync(meta, JSON.stringify(signature));
   } else if (!deja || opt("--force-voix")) {
     console.log(`🎙  Voix ${s.n} : ${signature.texte}`);
