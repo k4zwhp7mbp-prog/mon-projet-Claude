@@ -28,6 +28,13 @@
   .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
   .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
   .gain { position: absolute; right: 70px; top: 1120px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .intro { position: absolute; left: 90px; right: 90px; top: 240px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .intro-logo { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 170px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent), 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .intro-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-sur { margin-top: 64px; font-size: 46px; font-weight: 600; color: color-mix(in srgb, var(--texte) 80%, var(--fond)); }
+  .intro-nom { margin-top: 10px; font-family: var(--titre); font-weight: 800; font-size: 112px; line-height: 1.0; letter-spacing: -0.03em; }
+  .intro-promesse { margin-top: 40px; font-size: 54px; font-weight: 700; line-height: 1.2; max-width: 860px; }
+  .intro-etiquette { margin-top: 48px; padding: 14px 40px; border-radius: 999px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; }
   .cta { position: absolute; left: 90px; right: 90px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
   .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
@@ -51,10 +58,10 @@
   .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
   .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
-<div id="root" data-composition-id="scene-04" data-start="0" data-duration="8.061" data-width="1080" data-height="1920">
-  <div id="s04-scene" class="clip" data-start="0" data-duration="8.061" data-track-index="0">
+<div id="root" data-composition-id="scene-04" data-start="0" data-duration="6.55" data-width="1080" data-height="1920">
+  <div id="s04-scene" class="clip" data-start="0" data-duration="6.55" data-track-index="0">
     <div class="scene-int" id="s04-int"><div class="cam" id="s04-cam"><div class="coup" id="s04-coup">
-    <div class="badge " id="s04-badge">Étape 3/3</div><div class="titre" id="s04-titre">Programme dans <span class="accent">Meta</span></div><div class="carte" id="s04-carte"><div class="carte-img" id="s04-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/etape-3.png" alt="" /></div><div class="projecteur" id="s04-projecteur" style="left:544px;top:480.84px;width:280px;height:150px"></div><div class="clic" id="s04-clic" style="left:684px;top:555.84px"><div class="clic-onde" id="s04-onde"></div></div><div class="curseur" id="s04-curseur" style="left:684px;top:555.84px"><svg viewBox="0 0 40 52" width="64" height="83"><path d="M3 3 L3 43 L13 33 L20 49 L28 45 L21 30 L35 30 Z" fill="#FFFFFF" stroke="#0B0A1F" stroke-width="3.5" stroke-linejoin="round"/></svg></div></div>
+    <div class="badge " id="s04-badge">Étape 2/3</div><div class="titre" id="s04-titre">Fais rédiger les <span class="accent">posts</span></div><div class="carte" id="s04-carte"><div class="carte-img" id="s04-img" data-layout-allow-overflow style="height:1600px"><img src="assets/captures/etape-2.png" alt="" /></div><div class="projecteur" id="s04-projecteur" style="left:692.95px;top:534.6px;width:280px;height:150px"></div><div class="clic" id="s04-clic" style="left:832.95px;top:609.6px"><div class="clic-onde" id="s04-onde"></div></div><div class="curseur" id="s04-curseur" style="left:832.95px;top:609.6px"><svg viewBox="0 0 40 52" width="64" height="83"><path d="M3 3 L3 43 L13 33 L20 49 L28 45 L21 30 L35 30 Z" fill="#FFFFFF" stroke="#0B0A1F" stroke-width="3.5" stroke-linejoin="round"/></svg></div></div>
     </div></div></div>
   </div>
 </div>
@@ -65,23 +72,22 @@
   tl.fromTo("#s04-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
   tl.fromTo("#s04-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
   tl.fromTo("#s04-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);
-  tl.fromTo("#s04-img", { x: 0, y: -200, scale: 1 }, { x: -180, y: -907.2, scale: 1.2, duration: 1.1, ease: "power2.inOut" }, 0.55);
-  tl.fromTo("#s04-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 5.88);
-  tl.fromTo("#s04-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 6);
-  tl.to("#s04-clic", { opacity: 0, duration: 0.25 }, 6.9);
-  tl.fromTo("#s04-curseur", { opacity: 0, x: 72, y: 120.96 }, { opacity: 1, duration: 0.15 }, 5.15);
-  tl.fromTo("#s04-curseur", { x: 72, y: 120.96 }, { x: 0, y: 0, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 5.15);
-  tl.fromTo("#s04-curseur", { scale: 1 }, { scale: 0.8, duration: 0.08, ease: "power1.in", immediateRender: false }, 6);
-  tl.fromTo("#s04-curseur", { scale: 0.8 }, { scale: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, 6.08);
-  tl.fromTo("#s04-curseur", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 7);
-  tl.fromTo("#s04-projecteur", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 5.6);
-  tl.fromTo("#s04-projecteur", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 7.2);
-  tl.fromTo("#s04-coup", { scale: 1 }, { scale: 1.04, duration: 0.1, ease: "power2.out", immediateRender: false }, 6);
-  tl.fromTo("#s04-coup", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 6.1);
+  tl.fromTo("#s04-img", { x: 0, y: -40, scale: 1 }, { x: -119.25, y: -1120, scale: 1.15, duration: 1.1, ease: "power2.inOut" }, 0.55);
+  tl.fromTo("#s04-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 3.88);
+  tl.fromTo("#s04-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 4);
+  tl.to("#s04-clic", { opacity: 0, duration: 0.25 }, 4.9);
+  tl.fromTo("#s04-curseur", { opacity: 0, x: -76.95, y: 67.2 }, { opacity: 1, duration: 0.15 }, 3.15);
+  tl.fromTo("#s04-curseur", { x: -76.95, y: 67.2 }, { x: 0, y: 0, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 3.15);
+  tl.fromTo("#s04-curseur", { scale: 1 }, { scale: 0.8, duration: 0.08, ease: "power1.in", immediateRender: false }, 4);
+  tl.fromTo("#s04-curseur", { scale: 0.8 }, { scale: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, 4.08);
+  tl.fromTo("#s04-curseur", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5);
+  tl.fromTo("#s04-projecteur", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 3.6);
+  tl.fromTo("#s04-projecteur", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 5.2);
+  tl.fromTo("#s04-coup", { scale: 1 }, { scale: 1.04, duration: 0.1, ease: "power2.out", immediateRender: false }, 4);
+  tl.fromTo("#s04-coup", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 4.1);
   tl.fromTo("#s04-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 1.9);
   tl.fromTo("#s04-cam", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 4);
-  tl.fromTo("#s04-cam", { scale: 1 }, { scale: 1.035, duration: 0.22, ease: "power2.out", immediateRender: false }, 6.1);
-  tl.to({}, { duration: 8.061 }, 0);
+  tl.to({}, { duration: 6.55 }, 0);
   window.__timelines["scene-04"] = tl;
 })();
 </script>

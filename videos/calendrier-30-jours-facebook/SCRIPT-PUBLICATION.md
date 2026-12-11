@@ -2,7 +2,9 @@
 
 Première publication de la Page « Les astuces de Kol » (facebook.com/dixminutes.chrono).
 
-- Format : Reel Facebook vertical 9:16 (1080 x 1920), 38,7 s. Moins de 90 s, donc Reel.
+- Format : Reel Facebook vertical 9:16 (1080 x 1920), 45,2 s. Moins de 90 s, donc Reel.
+- Version 2 (11/12) : intro de présentation de la Page, « programme-euh » traîné supprimé (étape 3 reformulée),
+  appel à l'action reformulé (« Commente » était compris « Commande »), sous-titres calés sur les temps réels des mots.
 - Sujet inspiré de « Simple Social Media System for Beginners » (Sabrina Ramonov, 11/12/2026) :
   on reprend l'idée (l'IA prépare un mois de publications), pas son script ni ses images. Notre
   angle : version gratuite et locale (un café fictif à Lomé), sans l'outil payant Blotato.
@@ -23,12 +25,22 @@ Blotato n'est pas recommandé pour l'instant : trop cher pour notre audience, co
 
 | # | Scène | Voix off | Texte à l'écran |
 | - | ----- | -------- | --------------- |
-| 1 | Accroche (2,4 s) | Un mois de posts Facebook, prêt en 10 minutes. | Un mois de posts prêt en ~~8 h~~ → 10 min |
-| 2 | Étape 1/3 | Sur Claude, en version gratuite, demande un calendrier de 30 jours. Donne ton activité, ta ville et tes clients. | Ton calendrier + prompt tapé |
-| 3 | Étape 2/3 | Demande-lui de rédiger chaque post, avec le texte, trois hashtags et une idée de photo. | Fais rédiger les posts |
-| 4 | Étape 3/3 | Dans Meta Business Suite, ouvre le Planificateur. Colle le texte, choisis la date, puis programme. | Programme dans Meta |
-| 5 | Résultat | Ton mois est programmé, sans payer d'outil. Relis juste chaque post avant de valider. | Mois programmé, ✓ 8 h gagnées |
-| 6 | Appel à l'action | Commente CALENDRIER et je t'envoie le prompt complet. Suis la page pour d'autres astuces IA. | Commente CALENDRIER, + Suis la page |
+| 1 | Accroche (2,6 s) | Un mois de posts Facebook, prêt en 10 minutes. | Un mois de posts prêt en ~~8 h~~ → 10 min |
+| 2 | Intro (5,6 s) | Moi, c'est Kol. Chaque semaine, une astuce IA pour gagner des heures. C'est parti ! | Logo K, Bienvenue sur Les astuces de Kol, L'IA qui te fait gagner des heures, 1 astuce IA chaque semaine |
+| 3 | Étape 1/3 | Sur Claude, en version gratuite, demande un calendrier de 30 jours. Donne ton activité, ta ville et tes clients. | Ton calendrier + prompt tapé |
+| 4 | Étape 2/3 | Demande-lui de rédiger chaque post, avec le texte, trois hashtags et une idée de photo. | Fais rédiger les posts |
+| 5 | Étape 3/3 | Dans Meta Business Suite, ouvre le Planificateur. Colle le texte, choisis la date, puis valide l'envoi. | Programme dans Meta, clic sur Programmer |
+| 6 | Résultat | Ton mois est programmé, sans payer d'outil. Relis juste chaque post avant de valider. | Mois programmé, ✓ 8 h gagnées |
+| 7 | Appel à l'action | Écris CALENDRIER en commentaire, et je t'envoie le prompt complet. Suis la page pour d'autres astuces IA. | Commente CALENDRIER, + Suis la page |
+
+## Vignettes
+
+Dans `vignettes/` (source : `vignette.html`, rendu Chrome headless) :
+- `vignette-1080x1920.png` : couverture du Reel (texte dans la zone 4:5 centrale, que le fil recadre) ;
+- `vignette-1080x1350.png` : version fil ; `vignette-1080x1080.png` : carré (partage, groupes) ;
+- `mockup-fil-facebook.jpg`, `mockup-reel-smartphone.jpg` : mises en situation.
+
+Concept : le calendrier qui se remplit tout seul, le chrono « 8 h » barré remplacé par « 10 min ».
 
 ## Légende Facebook (à coller)
 
@@ -55,7 +67,7 @@ Conseil : relis chaque post avant de le programmer, c'est toi qui gardes la main
   compte gère d'autres Pages).
 - Activer l'étiquette **« Infos sur l'IA » / contenu généré par IA** : la voix off est une voix
   clonée réaliste, Meta demande de le signaler.
-- Miniature : image de l'accroche (≈ 2 s, « 8 h → 10 min »).
+- Couverture : téléverser `vignette-1080x1920.png` comme miniature personnalisée du Reel.
 - Meilleur créneau de départ : 12 h - 13 h ou 19 h - 21 h (heure de Lomé), puis ajuster avec les
   statistiques après 7 jours.
 

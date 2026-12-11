@@ -50,6 +50,15 @@
       "emoji": "⏱️"
     },
     {
+      "type": "intro",
+      "voix": "Moi, c'est Kol. Chaque semaine, une astuce IA pour gagner des heures. C'est parti !",
+      "sur": "Bienvenue sur",
+      "ecran": "Les astuces de *Kol*",
+      "promesse": "L'IA qui te fait gagner *des heures*",
+      "etiquette": "1 astuce IA chaque semaine",
+      "initiale": "K"
+    },
+    {
       "type": "etape",
       "voix": "Étape 1 : sur Claude, en version gratuite, demande un calendrier de 30 jours. Donne ton activité, ta ville et tes clients.",
       "ecran": "Ton *calendrier*",
@@ -90,13 +99,13 @@
     },
     {
       "type": "etape",
-      "voix": "Étape 3 : dans Meta Business Suite, ouvre le Planificateur. Colle le texte, choisis la date, puis programme.",
+      "voix": "Étape 3 : dans Meta Business Suite, ouvre le Planificateur. Colle le texte, choisis la date, puis valide l'envoi.",
       "ecran": "Programme dans *Meta*",
       "capture": "assets/captures/etape-3.png",
       "zoom": {
-        "x": 0.6,
-        "y": 0.66,
-        "echelle": 1.2,
+        "x": 0.5,
+        "y": 0.68,
+        "echelle": 1.1,
         "depart": {
           "y": 0.35
         }
@@ -104,7 +113,7 @@
       "clic": {
         "x": 0.8,
         "y": 0.762,
-        "a": 6.0
+        "a": 6.7
       }
     },
     {
@@ -118,11 +127,13 @@
         "echelle": 1.08
       },
       "gain": "8 h gagnées",
-      "emoji": "✅"
+      "animations": {
+        "coup_zoom": false
+      }
     },
     {
       "type": "cta",
-      "voix": "Commente CALENDRIER et je t'envoie le prompt complet. Suis la page pour d'autres astuces IA.",
+      "voix": "Écris CALENDRIER en commentaire, et je t'envoie le prompt complet. Suis la page pour d'autres astuces IA.",
       "mot_cle": "CALENDRIER",
       "ecran": "et reçois le prompt complet",
       "abonnement": "Des astuces IA chaque semaine",

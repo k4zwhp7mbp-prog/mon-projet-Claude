@@ -10,6 +10,8 @@
 //    Si le texte est fourni, ses signes de ponctuation donnent le nombre de pauses
 //    longues (. ? ! : ;) et moyennes (,) : elles vont aux plus grands silences.
 //    Début et fin coupés net. Fondus de 8 ms à chaque coupe (aucun clic).
+//    Les bouts de son isolés de moins de 80 ms en début ou en fin (attaque coupée) sont retirés.
+//    Option coupes : zones rendues silencieuses avant tout (hésitations repérées par verifier-voix.mjs).
 // 4. Normalise le volume (loudnorm, -16 LUFS, crête -1,5 dB).
 //
 // Utilisable seul : node scripts/nettoyage-voix.mjs entree.(wav|mp3|ogg) sortie.wav [--rapport]
@@ -31,12 +33,13 @@ export const REGLAGES_NETTOYAGE = {
   pauseVirgule: 0.18, // s : virgule
   pauseLongue: 0.32, // s : point, deux-points, point d'interrogation
   seuilPauseLongue: 0.38, // s : silence d'origine au-delà duquel la pause est « longue »
+  parasiteMax: 0.08, // s : un bout de son isolé en début ou fin de prise (attaque coupée, clic) est retiré
   marge: 0.03, // s gardées autour de la parole pour ne pas couper les attaques et finales
   fondu: 0.008, // s
   lufs: -16,
 };
 
-function lire(fichier, taux) {
+export function lire(fichier, taux) {
   const buf = execFileSync("ffmpeg", ["-v", "error", "-i", fichier, "-ac", "1", "-ar", String(taux), "-f", "f32le", "-"], {
     maxBuffer: 1 << 30,
   });
@@ -134,7 +137,14 @@ export function nettoyerVoix(entree, sortie, reglages = {}) {
   const R = { ...REGLAGES_NETTOYAGE, ...reglages };
   const x = lire(entree, R.taux);
   const dureeAvant = x.length / R.taux;
-  const { segments, souffles } = segmentsParole(x, R.taux, R);
+  // Zones à taire avant tout (hésitations, « e » muet traîné : voir verifier-voix.mjs).
+  for (const [a, b] of R.coupes || []) x.fill(0, Math.max(0, Math.round(a * R.taux)), Math.min(x.length, Math.round(b * R.taux)));
+  const { segments: bruts, souffles } = segmentsParole(x, R.taux, R);
+  // Bouts isolés très courts en début ou en fin de prise : attaque coupée par la synthèse, clic.
+  const segments = [...bruts];
+  let parasites = 0;
+  while (segments.length > 1 && segments[segments.length - 1][1] - segments[segments.length - 1][0] < R.parasiteMax) { segments.pop(); parasites++; }
+  while (segments.length > 1 && segments[0][1] - segments[0][0] < R.parasiteMax) { segments.shift(); parasites++; }
   if (!segments.length) throw new Error(`Aucune parole détectée dans ${entree}`);
 
   // Durée cible de chaque silence intérieur.
@@ -186,6 +196,7 @@ export function nettoyerVoix(entree, sortie, reglages = {}) {
     duree_avant_s: +dureeAvant.toFixed(2),
     duree_apres_s: +(total / R.taux).toFixed(2),
     souffles_retires: souffles,
+    parasites_retires: parasites,
     pauses: pauses.length,
     pause_min_avant_s: ecarts.length ? +Math.min(...ecarts).toFixed(2) : 0,
     pause_max_avant_s: ecarts.length ? +Math.max(...ecarts).toFixed(2) : 0,
