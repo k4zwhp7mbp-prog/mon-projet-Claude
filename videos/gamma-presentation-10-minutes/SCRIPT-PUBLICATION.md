@@ -1,8 +1,9 @@
 # Vidéo 01 - Ta présentation de 10 diapos en 10 minutes avec Gamma
 
-Format : vertical 9:16 (1080 x 1920), 34,7 s. TikTok, Reels, Shorts.
+Format : vertical 9:16 (1080 x 1920), 39,1 s. TikTok, Reels, Shorts.
+Voix : ta voix clonée (« Voix studio v2 », ElevenLabs). Construit avec le gabarit `videos/_gabarit-tuto-ia` (contenu dans `tuto.json`).
 Promesse : « Fais en 10 minutes ce qui te prenait 2 heures, grâce à l'IA. »
-Fichier rendu (animatique avec voix IA et sous-titres) : `renders/video.mp4`.
+Fichier rendu : `renders/video.mp4`, hors du dépôt public car il contient ta voix (`npm run generer` puis `npm run render` pour le refaire). Copie livrée dans les fichiers du projet.
 
 ## 1. Vérification de l'outil (faite le 11/12/2026)
 
@@ -17,18 +18,18 @@ Fichier rendu (animatique avec voix IA et sous-titres) : `renders/video.mp4`.
 
 Conséquence : l'appel à l'action ne pousse pas de lien d'affiliation. Il collecte des commentaires (mot-clé « DIAPO ») pour construire l'audience et la future liste de contacts.
 
-## 2. Script voix off (environ 105 mots)
+## 2. Script voix off (environ 110 mots)
 
-| # | Temps | Voix off | Texte à l'écran |
-|---|---|---|---|
-| Accroche | 0 - 4,5 s | Deux heures sur PowerPoint pour une présentation ? Fais-la en dix minutes avec l'IA. | « 2:00:00 » barré, puis « 10 MIN » / « AVEC L'IA » |
-| Étape 1 | 4,5 - 10,5 s | Étape un : va sur gamma point app, crée un compte gratuit et lance une création avec l'IA. | « 01 OUVRE GAMMA » / « gamma.app » / « COMPTE GRATUIT » |
-| Étape 2 | 10,5 - 19 s | Étape deux : colle un prompt précis. Ton sujet, ton public, dix diapositives, un ton professionnel, en français. | « 02 COLLE TON PROMPT » + 5 cases cochées : sujet, public, 10 diapos, ton pro, français |
-| Étape 3 | 19 - 25 s | Étape trois : relis le plan, choisis un thème, et clique sur générer. | « 03 PLAN · THÈME · GÉNÉRER » |
-| Résultat | 25 - 33 s | En une minute environ, tes dix diapos sont prêtes. Tu ajustes tes chiffres, puis tu exportes en PowerPoint ou en PDF. | « 10/10 PRÊT » / « .PPTX » « .PDF » |
-| Appel à l'action | 33 - 39 s | Commente « diapo », et je t'envoie mon prompt complet. Abonne-toi pour la prochaine astuce. | « COMMENTE DIAPO » / « S'ABONNER » / « 2 H → 10 MIN » |
+| # | Voix off | Texte à l'écran |
+|---|---|---|
+| Accroche | Ta présentation en 10 minutes, au lieu de 2 heures. | « Ta présentation PowerPoint en » + compteur 120 min barré → 10 min |
+| Étape 1 | Étape 1 : va sur gamma.app, crée un compte gratuit et clique sur Créer avec l'IA. | « Ouvre Gamma » + clic sur le bouton de création |
+| Étape 2 | Étape 2 : colle un prompt précis. Ton sujet, ton public, 10 diapositives, un ton professionnel, en français. | « Colle ton prompt » + prompt qui s'écrit |
+| Étape 3 | Étape 3 : relis le plan, choisis un thème, et clique sur Générer. | « Plan, thème, générer » + panoramique sur le plan, clic sur Générer |
+| Résultat | Résultat : 10 diapos prêtes en une minute environ. Tu ajustes tes chiffres, et tu exportes en PowerPoint ou en PDF. | « 10 diapos prêtes » + tampon « 110 min gagnées » |
+| Appel à l'action | Commente DIAPO et je t'envoie mon prompt complet. Abonne-toi pour la prochaine astuce. | « Commente DIAPO » / « + Abonne-toi » / « Une astuce IA à chaque vidéo » |
 
-Les temps ci-dessus sont indicatifs : la vidéo rendue dure 34,7 s, avec les durées réelles de la voix générée (voir `audio_meta.json`).
+Durées réelles : 3,1 / 7,1 / 8,1 / 5,5 / 9,1 / 6,3 s (voir `timings.json`). Sous-titres en style karaoké, transition « zoom ».
 
 ## 3. Prompt montré à l'écran (exemple fictif)
 
@@ -71,6 +72,6 @@ Garder 5 à 8 hashtags par plateforme : TikTok les 6 premiers + #Togo #Lome ; In
 
 ## 7. Conformité
 
-- Voix IA : activer l'étiquette « contenu généré par IA » sur TikTok, et la mention de contenu modifié ou synthétique sur YouTube si elle est demandée pour une voix réaliste.
-- Écrans illustrés : la version rendue montre des interfaces génériques dessinées, sans logo ni capture de Gamma. Publier de préférence la version montée avec les vraies captures de la section 4.
+- Voix clonée (générée par IA) : activer l'étiquette « contenu généré par IA » sur TikTok, et la mention de contenu modifié ou synthétique sur YouTube si elle est demandée pour une voix réaliste.
+- Écrans illustrés : les captures viennent de la maquette `exemple/maquettes/generateur-presentations.html` (marquée « Illustration », sans logo ni interface réelle de Gamma). Pour la version finale, remplace les 4 fichiers de `assets/captures/` par tes vraies captures (section 4), ajuste les zooms dans `tuto.json`, puis `npm run generer` et `npm run render`.
 - Aucune promesse de gain, aucun chiffre de résultat inventé.
