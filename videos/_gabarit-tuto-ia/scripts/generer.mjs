@@ -1,0 +1,539 @@
+#!/usr/bin/env node
+// Générateur du gabarit « tutoriel IA sans visage » (9:16, 1080x1920).
+//
+// Lit tuto.json, fabrique la voix off (Kokoro, voix française locale), mesure
+// chaque piste, cale les sous-titres mot à mot, prépare la musique de fond,
+// puis écrit index.html (composition HyperFrames) et timings.json.
+//
+// Usage (depuis le dossier de la vidéo) :
+//   node scripts/generer.mjs                 # tout générer
+//   node scripts/generer.mjs --phonemes      # afficher la prononciation de chaque phrase, sans rien générer
+//   node scripts/generer.mjs --config autre.json
+//   node scripts/generer.mjs --force-voix    # régénérer toutes les voix même si le texte n'a pas changé
+//
+// Ensuite : npm run check, puis npm run render.
+
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const HF_VERSION = "0.8.74";
+const W = 1080;
+const H = 1920;
+
+// ── Mise en page (pixels, canevas 1080x1920) ──────────────────────────────
+// Zones de sécurité TikTok / Reels / Shorts : ~150 px en haut, ~380 px en bas,
+// ~130 px à droite sont couverts par l'interface des applications. Le contenu reste
+// entre 140 et 1200 px, les sous-titres entre 1240 et 1420 px.
+const L = {
+  marge: 90,
+  enteteY: 140,
+  badgeY: 250,
+  titreY: 330,
+  carteY: 470,
+  carteL: 900,
+  carteH: 720,
+  sousTitresY: 1240,
+  sousTitresH: 180,
+};
+
+// ── Arguments ─────────────────────────────────────────────────────────────
+const args = process.argv.slice(2);
+const opt = (nom) => args.includes(nom);
+const iConfig = args.indexOf("--config");
+const configChemin = resolve(ICI, iConfig >= 0 && args[iConfig + 1] ? args[iConfig + 1] : "tuto.json");
+
+const cfg = JSON.parse(readFileSync(configChemin, "utf8"));
+const C = Object.assign(
+  { fond: "#14123A", fond_2: "#211E5C", texte: "#FFF4E2", accent: "#FF8A1F", succes: "#3DDC97" },
+  cfg.marque?.couleurs || {},
+);
+const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
+const VOIX = Object.assign({ id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+
+const avertissements = [];
+const avertir = (m) => {
+  avertissements.push(m);
+  console.warn("⚠ " + m);
+};
+
+// ── Outils ────────────────────────────────────────────────────────────────
+function texteTTS(s) {
+  let t = s.voix;
+  if (s.prononciation) return s.prononciation;
+  for (const [mot, dit] of Object.entries(VOIX.remplacements || {})) {
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])${mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`, "gu");
+    t = t.replace(re, `$1${dit}`);
+  }
+  return t;
+}
+
+function duree(fichier) {
+  const out = execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fichier]);
+  return parseFloat(String(out).trim());
+}
+
+function dimensions(fichier) {
+  const out = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", fichier]);
+  const [w, h] = String(out).trim().split("x").map(Number);
+  return { w, h };
+}
+
+// Début et fin de la parole dans un fichier (silences retirés).
+function zoneParole(fichier, total) {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-i", fichier, "-af", "silencedetect=noise=-40dB:d=0.08", "-f", "null", "-"], { encoding: "utf8" });
+  const log = r.stderr || "";
+  const debuts = [...log.matchAll(/silence_start: ([\d.]+)/g)].map((m) => +m[1]);
+  const fins = [...log.matchAll(/silence_end: ([\d.]+)/g)].map((m) => +m[1]);
+  let debut = 0;
+  let fin = total;
+  if (debuts.length && debuts[0] <= 0.02 && fins.length) debut = fins[0];
+  const dernier = debuts[debuts.length - 1];
+  if (dernier !== undefined && dernier > debut && (fins.length < debuts.length || fins[fins.length - 1] >= total - 0.02)) fin = dernier;
+  return { debut, fin };
+}
+
+const echapper = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// *mot* → mot en couleur d'accent
+const marquer = (s) => echapper(s).replace(/\*(.+?)\*/g, '<span class="accent">$1</span>');
+const r3 = (n) => Math.round(n * 1000) / 1000;
+const borne = (v, min, max) => Math.min(max, Math.max(min, v));
+
+// ── Mode --phonemes : vérifier la prononciation sans rien générer ─────────
+if (opt("--phonemes")) {
+  const phrases = cfg.scenes.map((s) => texteTTS(s));
+  const py = `
+import json, sys
+from kokoro_onnx.tokenizer import Tokenizer
+t = Tokenizer()
+for p in json.loads(sys.argv[1]):
+    print("•", p); print("  ", t.phonemize(p, "fr-fr"))
+`;
+  const r = spawnSync("python3", ["-c", py, JSON.stringify(phrases)], { stdio: "inherit" });
+  process.exit(r.status ?? 0);
+}
+
+// ── 1. Voix off ───────────────────────────────────────────────────────────
+mkdirSync(join(ICI, "assets/voix"), { recursive: true });
+const scenes = cfg.scenes.map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
+if (!scenes.length) throw new Error("tuto.json ne contient aucune scène");
+
+for (const s of scenes) {
+  const wav = join(ICI, `assets/voix/${s.n}.wav`);
+  const meta = join(ICI, `assets/voix/${s.n}.json`);
+  const signature = { texte: texteTTS(s), voix: VOIX.id, vitesse: VOIX.vitesse };
+  const deja = existsSync(wav) && existsSync(meta) && readFileSync(meta, "utf8") === JSON.stringify(signature);
+  if (VOIX.fournie) {
+    // Voix enregistrée par toi : assets/voix/NN.wav doit exister, rien n'est synthétisé.
+    if (!existsSync(wav)) throw new Error(`voix.fournie = true mais assets/voix/${s.n}.wav est absent`);
+  } else if (!deja || opt("--force-voix")) {
+    console.log(`🎙  Voix ${s.n} : ${signature.texte}`);
+    execFileSync(
+      "npx",
+      ["--yes", `hyperframes@${HF_VERSION}`, "tts", signature.texte, "-v", VOIX.id, "-s", String(VOIX.vitesse), "-o", wav],
+      { stdio: ["ignore", "ignore", "inherit"] },
+    );
+    writeFileSync(meta, JSON.stringify(signature));
+  }
+  s.voixDuree = duree(wav);
+  s.parole = zoneParole(wav, s.voixDuree);
+}
+
+// ── 2. Durées et positions des scènes ─────────────────────────────────────
+const DECALAGE_VOIX = 0.1; // la voix démarre 0,1 s après le début de la scène
+const PAUSE = { accroche: 0.15, etape: 0.6, resultat: 0.8, cta: 1.2 };
+let t = 0;
+const nbEtapes = scenes.filter((s) => s.type === "etape").length;
+let numEtape = 0;
+for (const s of scenes) {
+  if (!["accroche", "etape", "resultat", "cta"].includes(s.type)) throw new Error(`Scène ${s.n} : type inconnu « ${s.type} »`);
+  if (s.type === "etape") s.numero = ++numEtape;
+  s.debut = r3(t);
+  s.duree = r3(DECALAGE_VOIX + s.voixDuree + (PAUSE[s.type] ?? 0.3));
+  t += s.duree;
+}
+const TOTAL = r3(t);
+const accroche = scenes.find((s) => s.type === "accroche");
+if (accroche && accroche.duree > 3.3) avertir(`L'accroche dure ${accroche.duree.toFixed(1)} s : vise 3 s maximum (raccourcis la phrase ou augmente voix.vitesse).`);
+if (nbEtapes > 3) avertir(`${nbEtapes} étapes : le format en prévoit 3 au maximum.`);
+if (TOTAL < 30 || TOTAL > 60) avertir(`Durée totale ${TOTAL.toFixed(1)} s : le format vise 30 à 60 s.`);
+
+// ── 3. Sous-titres mot à mot ──────────────────────────────────────────────
+// Sans modèle de transcription, chaque mot reçoit une part de la zone de parole
+// proportionnelle à sa longueur ; la ponctuation ajoute une pause.
+function decouperMots(texte) {
+  const bruts = texte.split(/\s+/).filter(Boolean);
+  const mots = [];
+  for (const b of bruts) {
+    if (/^[?!:;»]+$/.test(b) && mots.length) mots[mots.length - 1] += " " + b; // « pages ? » reste groupé
+    else mots.push(b);
+  }
+  return mots;
+}
+function poidsMot(m) {
+  const lettres = (m.match(/\p{L}/gu) || []).length;
+  const chiffres = (m.match(/\p{N}/gu) || []).length;
+  return Math.max(2, lettres + chiffres * 4);
+}
+function pauseApres(m) {
+  if (/[.?!…]$/.test(m)) return 6;
+  if (/[,:;]$/.test(m)) return 3.5;
+  return 0;
+}
+const groupes = [];
+for (const s of scenes) {
+  const mots = decouperMots(s.voix);
+  const unites = mots.map((m, i) => ({ m, p: poidsMot(m), g: i < mots.length - 1 ? pauseApres(m) : 0 }));
+  const total = unites.reduce((a, u) => a + u.p + u.g, 0);
+  const debutParole = s.debut + DECALAGE_VOIX + s.parole.debut;
+  const finParole = s.debut + DECALAGE_VOIX + s.parole.fin;
+  const k = (finParole - debutParole) / total;
+  let c = debutParole;
+  const timed = unites.map((u) => {
+    const w = { texte: u.m, debut: r3(c), fin: r3(c + u.p * k) };
+    c += (u.p + u.g) * k;
+    return w;
+  });
+  // Groupes de 3 mots / 18 caractères maximum, coupés après la ponctuation.
+  let g = [];
+  const pousser = () => {
+    if (g.length) groupes.push({ scene: s.n, mots: g });
+    g = [];
+  };
+  for (const w of timed) {
+    const longueur = g.map((x) => x.texte).join(" ").length + w.texte.length;
+    if (g.length >= 3 || (g.length && longueur > 18)) pousser();
+    g.push(w);
+    if (/[.?!…,:;]$/.test(w.texte)) pousser();
+  }
+  pousser();
+}
+for (const g of groupes) g.debut = g.mots[0].debut;
+groupes.forEach((g, i) => {
+  const suivant = groupes[i + 1];
+  const scene = scenes.find((s) => s.n === g.scene);
+  const finScene = scene.debut + scene.duree;
+  g.fin = r3(Math.min(suivant ? suivant.debut : TOTAL, g.mots[g.mots.length - 1].fin + 0.35, finScene));
+});
+
+// ── 4. Musique de fond (facultative) ──────────────────────────────────────
+let musique = null;
+if (cfg.musique?.fichier) {
+  const src = join(ICI, cfg.musique.fichier);
+  if (existsSync(src)) {
+    const sortie = join(ICI, "assets/musique/fond-mix.m4a");
+    mkdirSync(dirname(sortie), { recursive: true });
+    const srcDuree = duree(src);
+    const boucles = Math.max(0, Math.ceil(TOTAL / srcDuree) - 1);
+    execFileSync("ffmpeg", [
+      "-loglevel", "error", "-y", "-stream_loop", String(boucles), "-i", src,
+      "-af", `atrim=0:${TOTAL},afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, TOTAL - 1.5)}:d=1.5`,
+      "-ar", "44100", "-c:a", "aac", "-b:a", "160k", sortie,
+    ]);
+    musique = { src: "assets/musique/fond-mix.m4a", volume: cfg.musique.volume ?? 0.1 };
+  } else {
+    avertir(`Musique introuvable (${cfg.musique.fichier}) : vidéo rendue sans musique. Voir README, section Musique.`);
+  }
+}
+
+// ── 5. Géométrie des captures (zoom + clic) ───────────────────────────────
+function preparerCapture(s) {
+  const fichier = join(ICI, s.capture);
+  if (!existsSync(fichier)) throw new Error(`Scène ${s.n} : capture introuvable (${s.capture})`);
+  const { w, h } = dimensions(fichier);
+  const CW = L.carteL;
+  const CH = L.carteH;
+  const BH = (CW * h) / w; // hauteur de l'image affichée à l'échelle 1
+  const z = Object.assign({ x: 0.5, y: 0.5, echelle: 1.5 }, s.zoom || {});
+  const cadreDe = (sc, cible) => {
+    const larg = CW * sc;
+    const haut = BH * sc;
+    const x = borne(CW / 2 - (cible.x ?? z.x) * larg, CW - larg, 0);
+    const y = haut <= CH ? (CH - haut) / 2 : borne(CH / 2 - (cible.y ?? z.y) * haut, CH - haut, 0);
+    return { s: sc, x: r3(x), y: r3(y) };
+  };
+  const cadre = (sc) => {
+    const larg = CW * sc;
+    const haut = BH * sc;
+    const x = borne(CW / 2 - z.x * larg, CW - larg, 0);
+    const y = haut <= CH ? (CH - haut) / 2 : borne(CH / 2 - z.y * haut, CH - haut, 0);
+    return { s: sc, x: r3(x), y: r3(y) };
+  };
+  // Vue de départ : la même zone que la cible, ou zoom.depart = { x, y } pour un panoramique.
+  const depart = s.zoom?.depart ? cadreDe(1, s.zoom.depart) : cadre(1);
+  const arrivee = cadre(Math.max(1, z.echelle));
+  let clic = null;
+  if (s.clic) {
+    const cx = arrivee.x + s.clic.x * CW * arrivee.s;
+    const cy = arrivee.y + s.clic.y * BH * arrivee.s;
+    if (cx < 0 || cx > CW || cy < 0 || cy > CH) avertir(`Scène ${s.n} : le clic (${s.clic.x}, ${s.clic.y}) sort du cadre après le zoom. Rapproche zoom.x / zoom.y du clic.`);
+    const a = borne(s.clic.a ?? 2.0, 0.8, s.duree - 0.3);
+    clic = { x: r3(borne(cx, 30, CW - 30)), y: r3(borne(cy, 30, CH - 30)), a: r3(a) };
+  }
+  return { src: s.capture, BH: r3(BH), depart, arrivee, clic };
+}
+for (const s of scenes) if (s.capture) s.geo = preparerCapture(s);
+
+// ── 6. Écriture des compositions ──────────────────────────────────────────
+// index.html monte : habillage (fond, pseudo, barre de progression), une
+// sous-composition par scène, la piste de sous-titres, puis les pistes audio.
+mkdirSync(join(ICI, "compositions"), { recursive: true });
+
+const POLICES = `@font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: block; }`;
+const VARIABLES = `--fond: ${C.fond}; --fond-2: ${C.fond_2}; --texte: ${C.texte}; --accent: ${C.accent}; --succes: ${C.succes}; --titre: "Bricolage Grotesque", "DM Sans", sans-serif; --corps: "DM Sans", sans-serif;`;
+const ROOT_CSS = `#root { ${VARIABLES} position: absolute; inset: 0; overflow: hidden; font-family: var(--corps); color: var(--texte); }`;
+
+const CSS_SCENES = `
+  .scene-int { position: absolute; inset: 0; }
+  .accent { color: var(--accent); }
+  .accroche { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: 280px; height: 920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px; }
+  .accroche-ligne { font-family: var(--titre); font-weight: 800; font-size: 90px; line-height: 1.02; letter-spacing: -0.03em; }
+  .chrono { margin-top: 56px; display: flex; align-items: center; gap: 34px; }
+  .chrono-avant { position: relative; font-family: var(--titre); font-weight: 700; font-size: 110px; color: color-mix(in srgb, var(--texte) 62%, var(--fond)); }
+  .barre { position: absolute; left: -8px; right: -8px; top: 52%; height: 12px; border-radius: 6px; background: var(--accent); transform-origin: 0 50%; }
+  .chrono-fleche { font-size: 96px; font-weight: 700; color: var(--texte); }
+  .chrono-apres { font-family: var(--titre); font-weight: 800; font-size: 136px; color: var(--fond); background: var(--accent); padding: 4px 36px 12px; border-radius: 28px; }
+  .badge { position: absolute; left: ${L.marge}px; top: ${L.badgeY}px; padding: 10px 28px; border-radius: 999px; background: var(--accent); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 40px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-succes { background: var(--succes); }
+  .titre { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: ${L.titreY}px; font-family: var(--titre); font-weight: 800; font-size: 92px; line-height: 1.0; letter-spacing: -0.03em; }
+  .carte { position: absolute; left: ${L.marge}px; top: ${L.carteY}px; width: ${L.carteL}px; height: ${L.carteH}px; border-radius: 44px; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--texte) 16%, transparent), 0 40px 90px rgba(0, 0, 0, 0.45); }
+  .carte-img { position: absolute; left: 0; top: 0; width: ${L.carteL}px; transform-origin: 0 0; }
+  .carte-img img { display: block; width: 100%; height: 100%; }
+  .clic { position: absolute; width: 0; height: 0; opacity: 0; }
+  .clic-onde { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--accent); }
+  .clic-point { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 80%, transparent); border: 5px solid #fff; }
+  .gain { position: absolute; right: ${L.marge - 20}px; top: ${L.carteY + L.carteH - 70}px; padding: 18px 34px; border-radius: 26px; background: var(--succes); color: var(--fond); font-family: var(--titre); font-weight: 800; font-size: 58px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); }
+  .cta { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: 260px; height: 940px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cta-commente { font-family: var(--titre); font-weight: 800; font-size: 120px; letter-spacing: -0.03em; }
+  .cta-mot { margin-top: 18px; font-family: var(--titre); font-weight: 800; font-size: 150px; letter-spacing: 0.02em; color: var(--fond); background: var(--accent); padding: 6px 54px 18px; border-radius: 36px; }
+  .cta-texte { margin-top: 44px; font-size: 54px; font-weight: 600; line-height: 1.2; max-width: 860px; }
+  .cta-abonne { margin-top: 70px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .cta-bouton { padding: 18px 52px; border-radius: 999px; border: 5px solid var(--texte); font-family: var(--titre); font-weight: 800; font-size: 56px; }
+  .cta-sous { font-size: 42px; font-weight: 600; color: color-mix(in srgb, var(--texte) 85%, var(--fond)); }
+  .cta-pseudo { font-size: 38px; font-weight: 700; color: var(--accent); }`;
+
+function sousComposition(id, duree, css, corps, anims) {
+  return `<!doctype html>
+<!-- FICHIER GÉNÉRÉ par scripts/generer.mjs : modifie tuto.json ou le générateur, pas ce fichier. -->
+<html lang="fr">
+<head><meta charset="UTF-8" /></head>
+<body>
+<template id="${id}-template">
+<style>
+  ${POLICES}
+  ${ROOT_CSS}
+  ${css}
+</style>
+<div id="root" data-composition-id="${id}" data-start="0" data-duration="${duree}" data-width="${W}" data-height="${H}">
+${corps}
+</div>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+  ${anims.join("\n  ")}
+  tl.to({}, { duration: ${duree} }, 0);
+  window.__timelines["${id}"] = tl;
+})();
+</script>
+</template>
+</body>
+</html>
+`;
+}
+
+const audios = [];
+let piste = 20;
+const audio = (id, src, debut, dureeA, volume) =>
+  audios.push(`      <audio id="${id}" src="${src}" data-start="${r3(debut)}" data-duration="${r3(dureeA)}" data-track-index="${piste++}" data-volume="${volume}"></audio>`);
+
+function carteHTML(s) {
+  const g = s.geo;
+  const clic = g.clic
+    ? `<div class="clic" id="s${s.n}-clic" style="left:${g.clic.x}px;top:${g.clic.y}px"><div class="clic-onde" id="s${s.n}-onde"></div><div class="clic-point" id="s${s.n}-point"></div></div>`
+    : "";
+  return `<div class="carte" id="s${s.n}-carte"><div class="carte-img" id="s${s.n}-img" data-layout-allow-overflow style="height:${g.BH}px"><img src="${echapper(g.src)}" alt="" /></div>${clic}</div>`;
+}
+// Temps relatifs au début de la scène (chaque scène a sa propre timeline).
+function animCarte(s, anims) {
+  const g = s.geo;
+  anims.push(`tl.fromTo("#s${s.n}-img", { x: ${g.depart.x}, y: ${g.depart.y}, scale: 1 }, { x: ${g.arrivee.x}, y: ${g.arrivee.y}, scale: ${g.arrivee.s}, duration: 1.1, ease: "power2.inOut" }, 0.55);`);
+  if (g.clic) {
+    const a = g.clic.a;
+    anims.push(`tl.fromTo("#s${s.n}-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, ${r3(a - 0.12)});`);
+    anims.push(`tl.fromTo("#s${s.n}-point", { scale: 1 }, { scale: 0.7, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, ${r3(a)});`);
+    anims.push(`tl.fromTo("#s${s.n}-onde", { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, ${r3(a)});`);
+    anims.push(`tl.to("#s${s.n}-clic", { opacity: 0, duration: 0.25 }, ${r3(Math.min(a + 0.9, s.duree - 0.3))});`);
+    audio(`sfx-clic-${s.n}`, "assets/sfx/click-soft.mp3", s.debut + a, 0.4, 0.6);
+  }
+}
+
+const hotes = [];
+for (const s of scenes) {
+  const T = s.debut;
+  const id = `scene-${s.n}`;
+  const anims = [];
+  let contenu = "";
+  if (s.type === "accroche") {
+    const lignesTxt = Array.isArray(s.ecran) ? s.ecran : [s.ecran || ""];
+    const lignes = lignesTxt.map((l, i) => `<div class="accroche-ligne" id="s${s.n}-l${i}">${marquer(l)}</div>`).join("");
+    const chrono = s.avant || s.apres
+      ? `<div class="chrono">${s.avant ? `<div class="chrono-avant" id="s${s.n}-avant">${echapper(s.avant)}<div class="barre" id="s${s.n}-barre"></div></div>` : ""}${s.avant && s.apres ? `<div class="chrono-fleche" id="s${s.n}-fleche">→</div>` : ""}${s.apres ? `<div class="chrono-apres" id="s${s.n}-apres">${echapper(s.apres)}</div>` : ""}</div>`
+      : "";
+    contenu = `<div class="accroche">${lignes}${chrono}</div>`;
+    lignesTxt.forEach((_, i) =>
+      anims.push(`tl.fromTo("#s${s.n}-l${i}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${r3(0.02 + i * 0.12)});`));
+    if (s.avant) {
+      anims.push(`tl.fromTo("#s${s.n}-avant", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35);`);
+      anims.push(`tl.fromTo("#s${s.n}-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, ${r3(Math.min(1.1, s.duree * 0.4))});`);
+    }
+    if (s.avant && s.apres) anims.push(`tl.fromTo("#s${s.n}-fleche", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, ${r3(Math.min(1.3, s.duree * 0.45))});`);
+    if (s.apres) {
+      const a = Math.min(1.45, s.duree * 0.5);
+      anims.push(`tl.fromTo("#s${s.n}-apres", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, ${r3(a)});`);
+      audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
+    }
+  } else if (s.type === "etape" || s.type === "resultat") {
+    const badge = s.type === "etape" ? `Étape ${s.numero}/${nbEtapes}` : "Résultat";
+    const gain = s.type === "resultat" && s.gain ? `<div class="gain" id="s${s.n}-gain">✓ ${echapper(s.gain)}</div>` : "";
+    contenu = `<div class="badge ${s.type === "resultat" ? "badge-succes" : ""}" id="s${s.n}-badge">${badge}</div><div class="titre" id="s${s.n}-titre">${marquer(s.ecran || "")}</div>${carteHTML(s)}${gain}`;
+    anims.push(`tl.fromTo("#s${s.n}-badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);`);
+    anims.push(`tl.fromTo("#s${s.n}-titre", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);`);
+    anims.push(`tl.fromTo("#s${s.n}-carte", { opacity: 0, y: 120, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.15);`);
+    animCarte(s, anims);
+    if (gain) {
+      const a = Math.min(2.0, s.duree * 0.55);
+      anims.push(`tl.fromTo("#s${s.n}-gain", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: "back.out(2.2)" }, ${r3(a)});`);
+      audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
+    }
+  } else if (s.type === "cta") {
+    contenu = `<div class="cta">
+    <div class="cta-commente" id="s${s.n}-commente">Commente</div>
+    <div class="cta-mot" id="s${s.n}-mot">${echapper(s.mot_cle || "IA")}</div>
+    <div class="cta-texte" id="s${s.n}-texte">${marquer(s.ecran || "")}</div>
+    <div class="cta-abonne" id="s${s.n}-abonne"><div class="cta-bouton">+ Abonne-toi</div><div class="cta-sous">${echapper(s.abonnement || "")}</div><div class="cta-pseudo">${echapper(PSEUDO)}</div></div>
+  </div>`;
+    anims.push(`tl.fromTo("#s${s.n}-commente", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);`);
+    anims.push(`tl.fromTo("#s${s.n}-mot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.3);`);
+    anims.push(`tl.to("#s${s.n}-mot", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.2);`);
+    anims.push(`tl.fromTo("#s${s.n}-texte", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.7);`);
+    const ab = Math.min(s.duree * 0.55, s.duree - 1.2);
+    anims.push(`tl.fromTo("#s${s.n}-abonne", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, ${r3(ab)});`);
+    audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + 0.3, 0.5, 0.5);
+  }
+  anims.unshift(`tl.fromTo("#s${s.n}-int", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);`);
+  if (T > 0) audio(`sfx-whoosh-${s.n}`, "assets/sfx/whoosh-short.mp3", Math.max(0, T - 0.12), 0.6, 0.3);
+  audio(`voix-${s.n}`, `assets/voix/${s.n}.wav`, T + DECALAGE_VOIX, s.voixDuree, 1);
+
+  const corps = `  <div id="s${s.n}-scene" class="clip" data-start="0" data-duration="${s.duree}" data-track-index="0">
+    <div class="scene-int" id="s${s.n}-int">
+    ${contenu}
+    </div>
+  </div>`;
+  writeFileSync(join(ICI, `compositions/${id}.html`), sousComposition(id, s.duree, CSS_SCENES, corps, anims));
+  hotes.push(`      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-track-kind="graphics" data-start="${T}" data-duration="${s.duree}" data-track-index="${Number(s.n) % 2 === 0 ? 2 : 1}" data-width="${W}" data-height="${H}"></div>`);
+}
+if (musique) audio("musique", musique.src, 0, TOTAL, musique.volume);
+
+// Habillage : fond, pseudo, barre de progression (toute la durée)
+writeFileSync(
+  join(ICI, "compositions/habillage.html"),
+  sousComposition(
+    "habillage",
+    TOTAL,
+    `#root { background: var(--fond); }
+  .decor { position: absolute; inset: 0; background: radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--accent) 22%, transparent) 0, transparent 38%), radial-gradient(circle at 10% 75%, var(--fond-2) 0, transparent 55%); }
+  .entete { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: ${L.enteteY}px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 32px; color: color-mix(in srgb, var(--texte) 82%, var(--fond)); }
+  .entete b { font-family: var(--titre); font-weight: 800; color: var(--accent); letter-spacing: 0.06em; font-size: 28px; }
+  .progression { position: absolute; left: ${L.marge}px; right: ${L.marge}px; top: ${L.enteteY + 56}px; height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--texte) 14%, transparent); overflow: hidden; }
+  .progression-fill { position: absolute; inset: 0; background: var(--accent); border-radius: 8px; transform-origin: 0 50%; }`,
+    `  <div id="habillage-fond" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="0">
+    <div class="decor"></div>
+    <div class="entete"><span>${echapper(PSEUDO)}</span><b>TUTO IA</b></div>
+    <div class="progression"><div class="progression-fill" id="progression-fill"></div></div>
+  </div>`,
+    [`tl.fromTo("#progression-fill", { scaleX: 0 }, { scaleX: 1, duration: ${TOTAL}, ease: "none" }, 0);`],
+  ),
+);
+
+// Sous-titres : une seule piste, un groupe visible à la fois, mot actif surligné
+const stHTML = groupes
+  .map((g, i) => `    <div class="st-groupe" id="st-${i}"><div class="st-ligne" id="st-${i}-l">${g.mots.map((w, j) => `<span class="st-mot" id="st-${i}-${j}">${echapper(w.texte)}</span>`).join("")}</div></div>`)
+  .join("\n");
+const stAnims = [];
+groupes.forEach((g, i) => {
+  stAnims.push(`tl.set("#st-${i}", { opacity: 1, visibility: "visible" }, ${g.debut});`);
+  stAnims.push(`tl.fromTo("#st-${i}-l", { scale: 0.9 }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, ${g.debut});`);
+  stAnims.push(`tl.set("#st-${i}", { opacity: 0, visibility: "hidden" }, ${g.fin});`);
+  g.mots.forEach((w, j) => {
+    stAnims.push(`tl.set("#st-${i}-${j}", { className: "st-mot" }, ${g.debut});`);
+    stAnims.push(`tl.set("#st-${i}-${j}", { className: "st-mot actif" }, ${w.debut});`);
+    const fin = j + 1 < g.mots.length ? g.mots[j + 1].debut : Math.min(g.fin, w.fin + 0.1);
+    stAnims.push(`tl.set("#st-${i}-${j}", { className: "st-mot dit" }, ${r3(fin)});`);
+  });
+});
+writeFileSync(
+  join(ICI, "compositions/sous-titres.html"),
+  sousComposition(
+    "sous-titres",
+    TOTAL,
+    `.st-zone { position: absolute; left: 60px; right: 60px; top: ${L.sousTitresY}px; height: ${L.sousTitresH}px; }
+  .st-groupe { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; }
+  .st-ligne { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; max-width: 940px; font-family: var(--corps); font-weight: 900; font-size: 70px; line-height: 1.15; text-align: center; }
+  .st-mot { display: inline-block; color: var(--texte); text-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.35); border-radius: 16px; }
+  .st-mot.actif { color: var(--fond); background: var(--accent); box-shadow: 0 0 0 10px var(--accent); text-shadow: none; }
+  .st-mot.dit { color: var(--texte); }`,
+    `  <div id="st-piste" class="clip st-zone" data-start="0" data-duration="${TOTAL}" data-track-index="0">
+${stHTML}
+  </div>`,
+    stAnims,
+  ),
+);
+
+const html = `<!doctype html>
+<!-- FICHIER GÉNÉRÉ par scripts/generer.mjs à partir de tuto.json : ne pas modifier à la main,
+     modifie tuto.json (contenu) ou scripts/generer.mjs (gabarit) puis relance la génération. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=${W}, height=${H}" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: ${W}px; height: ${H}px; overflow: hidden; background: ${C.fond}; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: ${C.fond}; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="${W}" data-height="${H}">
+      <div id="habillage" data-composition-id="habillage" data-composition-src="compositions/habillage.html" data-track-kind="graphics" data-start="0" data-duration="${TOTAL}" data-track-index="0" data-width="${W}" data-height="${H}"></div>
+${hotes.join("\n")}
+      <div id="sous-titres" data-composition-id="sous-titres" data-composition-src="compositions/sous-titres.html" data-track-kind="captions" data-start="0" data-duration="${TOTAL}" data-track-index="3" data-width="${W}" data-height="${H}"></div>
+${audios.join("\n")}
+    </div>
+    <script>
+      var tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: ${TOTAL} }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+`;
+writeFileSync(join(ICI, "index.html"), html);
+writeFileSync(
+  join(ICI, "timings.json"),
+  JSON.stringify(
+    {
+      duree_totale_s: TOTAL,
+      scenes: scenes.map((s) => ({ n: s.n, type: s.type, debut: s.debut, duree: s.duree, voix_s: r3(s.voixDuree), clic: s.geo?.clic ?? null })),
+      sous_titres: groupes.map((g) => ({ debut: g.debut, fin: g.fin, texte: g.mots.map((w) => w.texte).join(" ") })),
+      avertissements,
+    },
+    null,
+    2,
+  ) + "\n",
+);
+console.log(`✓ index.html + compositions/ écrits : ${scenes.length} scènes, ${TOTAL.toFixed(1)} s, ${groupes.length} groupes de sous-titres${musique ? ", musique incluse" : ""}.`);
+if (avertissements.length) console.log(`  ${avertissements.length} avertissement(s), voir ci-dessus et timings.json.`);
