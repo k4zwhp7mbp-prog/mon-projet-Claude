@@ -8,3 +8,6 @@ snapshots/
 videos/*/renders/*
 !videos/*/renders/video.mp4
 *.log
+
+# Enregistrements de voix pour le clonage : jamais dans le dépôt
+videos/*/echantillons/

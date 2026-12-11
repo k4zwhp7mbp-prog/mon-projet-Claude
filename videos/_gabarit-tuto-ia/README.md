@@ -55,12 +55,15 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
     "couleurs": { "fond": "#14123A", "fond_2": "#211E5C", "texte": "#FFF4E2", "accent": "#FF8A1F", "succes": "#3DDC97" }
   },
   "voix": {
-    "id": "ff_siwis",          // voix française Kokoro (locale, gratuite)
+    "moteur": "kokoro",        // "kokoro" (locale, gratuite) ou "elevenlabs" (ta voix clonée)
+    "id": "ff_siwis",          // voix française Kokoro
     "vitesse": 1.0,            // 1.1 pour un rythme plus nerveux
-    "remplacements": { "IA": "I A", "PDF": "P D F", "prompt": "prommpte" },
+    "remplacements": { "IA": "I A", "PDF": "P D F", "prompt": "prommpte" },   // Kokoro uniquement
+    "elevenlabs": { "voice_id": "", "modele": "eleven_multilingual_v2", "stabilite": 0.45, "similarite": 0.85, "style": 0.15, "remplacements": {} },
     "fournie": false           // true = tu enregistres toi-même assets/voix/01.wav, 02.wav...
   },
   "musique": { "fichier": "assets/musique/fond.mp3", "volume": 0.1 },
+  "animations": { "style": "viral", "transition": "glisse", "sous_titres": "surligne" },
   "scenes": [ ... ]
 }
 ```
@@ -81,6 +84,10 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
 | `gain`         | resultat                     | Texte du tampon vert, ex. `"2 h gagnées"`                                                |
 | `mot_cle`      | cta                          | Mot à commenter, ex. `"RÉSUMÉ"`                                                          |
 | `abonnement`   | cta                          | Promesse sous le bouton, ex. `"Un tuto IA par jour"`                                     |
+| `frappe`       | etape (facultatif)           | Prompt qui s'écrit lettre à lettre dans une bulle, puis s'efface avant le clic           |
+| `frappe_debut` | etape (facultatif)           | Seconde où la frappe commence (1,0 par défaut)                                           |
+| `emoji`        | toutes (facultatif)          | Autocollant qui apparaît en « pop », ex. `"⏱️"`, `"✅"`                                    |
+| `animations`   | toutes (facultatif)          | Réglages d'animation propres à la scène, ex. `{ "projecteur": false }`                   |
 
 **Coordonnées `x` / `y`** : position dans la capture, de 0 à 1 (0,0 = coin haut gauche,
 1,1 = coin bas droit). Pour un bouton situé à 240 px du bord gauche d'une capture de 1080 px de
@@ -103,6 +110,34 @@ large : `x = 240 / 1080 = 0.22`. Le générateur prévient si un clic sort du ca
     --screenshot=assets/captures/etape-1.png "file://$PWD/exemple/maquettes/assistant-ia.html#etape-1"
   ```
 
+## Animations « virales »
+
+Les procédés relevés chez les créateurs IA / productivité qui font le plus de vues (veille du
+11/12/2026 : [`docs/veille-animations/`](../../docs/veille-animations/)) sont rassemblés dans
+`scripts/animations.mjs`. On reprend leur méthode, jamais leurs fichiers.
+
+`"animations": { "style": "viral" }` les active tous ; `"style": "sobre"` revient au rendu calme
+d'origine. Chaque clé ci-dessous peut ensuite être forcée, pour toute la vidéo (bloc `animations`
+global) ou pour une scène (`"animations"` dans la scène).
+
+| Clé                | Valeurs                                   | Effet                                                                        |
+| ------------------ | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| `transition`       | `glisse`, `zoom`, `flash`, `fondu`        | Entrée de chaque scène (glissé avec flou de vitesse, alterné gauche / droite) |
+| `sous_titres`      | `surligne`, `pop`, `karaoke`, `boite`     | Style des sous-titres mot à mot (réglage global uniquement)                  |
+| `majuscules`       | `true` / `false`                          | Sous-titres en majuscules                                                    |
+| `accroche_image_1` | `true` / `false`                          | Texte de l'accroche lisible dès la 1re image (miniature, lecture sans le son) |
+| `secousse`         | `true` / `false`                          | Secousse quand le temps « avant » est barré                                  |
+| `coup_zoom`        | `true` / `false`                          | Punch-in sur le compteur, le clic, le mot-clé du CTA                        |
+| `relances`         | `true` / `false`                          | La caméra bouge toutes les ~2 s quand la capture est immobile               |
+| `curseur`          | `true` / `false`                          | Curseur qui voyage jusqu'au point de `clic` puis clique                      |
+| `projecteur`       | `true` / `false`                          | Tout s'assombrit sauf la zone cliquée (`projecteur_taille: { "l": 280, "h": 150 }`) |
+| `compteur`         | `true` / `false`                          | Les nombres de `apres` et `gain` défilent (à partir de 5 : `"120 min gagnées"`) |
+
+Change au moins 2 réglages d'une vidéo à l'autre (transition, style de sous-titres, emoji...) :
+des vidéos identiques à la chaîne risquent le classement « contenu répétitif ». Avant chaque vidéo,
+refais la veille : procédure dans [`docs/veille-animations/README.md`](../../docs/veille-animations/README.md)
+(Claude la suit avec le skill `veille-animations`).
+
 ## Voix off
 
 - Par défaut, voix française **Kokoro `ff_siwis`**, générée localement par `hyperframes tts`.
@@ -112,8 +147,39 @@ large : `x = 240 / 1080 = 0.22`. Le générateur prévient si un clic sort du ca
   un `prononciation` sur la scène. `npm run phonemes` montre la prononciation sans rien générer.
   Exemples testés : `IA` → `I A`, `PDF` → `P D F`, `prompt` → `prommpte`.
 - L'accroche doit tenir en 3 s : le générateur avertit au-delà de 3,3 s.
-- Ta propre voix : enregistre `assets/voix/01.wav`, `02.wav`... (une par scène, dans l'ordre) et
-  mets `"fournie": true`.
+- Ta propre voix, enregistrée : `assets/voix/01.wav`, `02.wav`... (une par scène, dans l'ordre) et
+  `"fournie": true`.
+
+### Voix clonée (ElevenLabs)
+
+Ta voix, générée à partir du texte de chaque scène : plus naturelle que Kokoro, et tu n'as plus à
+enregistrer chaque vidéo.
+
+1. **Abonnement** : le clonage instantané demande le plan **Starter** (6 $/mois, 1er mois à 1 $,
+   30 000 crédits ≈ 30 min de voix, licence commerciale). Le plan gratuit ne clone pas.
+2. **Enregistrer 1 à 3 minutes** de ta voix : pièce calme, téléphone à 20 cm, ton naturel de
+   tutoriel, sans musique ni bruit. Lis par exemple un de tes scripts. Plusieurs fichiers possibles
+   (m4a, mp3, wav). Range-les dans `echantillons/` (ignoré par git, jamais dans le dépôt).
+3. **Clé API** : ElevenLabs > Developers > API Keys, puis dans le terminal
+   `export ELEVENLABS_API_KEY=...` (ne l'écris jamais dans un fichier du dépôt).
+4. **Cloner** : `npm run cloner-voix -- --nom "Voix studio" echantillons/*.m4a`. Le script crée la
+   voix et écrit son `voice_id` dans `tuto.json` (`voix.moteur` passe à `elevenlabs`).
+   Le clonage se fait aussi sur elevenlabs.io (Voices > Add a new voice > Instant Voice Clone) :
+   copie alors l'ID de la voix dans `voix.elevenlabs.voice_id`.
+5. **Générer** : `npm run generer -- --force-voix`, puis `npm run check` et `npm run render`.
+   Une phrase coûte ~1 crédit par caractère : une vidéo de 40 s ≈ 600 crédits.
+
+Réglages : `stabilite` plus basse = voix plus expressive ; `similarite` haute = plus proche de toi ;
+`vitesse` (0,7 à 1,2) agit aussi sur ElevenLabs. Les `remplacements` Kokoro ne s'appliquent pas :
+ElevenLabs prononce « IA » et « prompt » correctement ; ajoute des corrections dans
+`voix.elevenlabs.remplacements` si besoin.
+
+Réseau : la génération appelle `api.elevenlabs.io`. Dans les sessions Claude du dépôt, ce domaine
+doit être autorisé dans les réglages réseau de l'environnement ; sinon lance `npm run generer` sur
+ton ordinateur, ou dépose les fichiers produits dans `assets/voix/` avec `"fournie": true`.
+
+Une voix clonée reste une voix générée par IA : active l'étiquette « contenu généré par IA »
+quand la plateforme l'exige (TikTok la demande pour les contenus réalistes générés par IA).
 - Voix de synthèse : active l'étiquette « contenu généré par IA » quand la plateforme l'exige.
 
 ## Sous-titres
@@ -157,6 +223,8 @@ calculés sont écrits dans `timings.json` pour contrôle.
 | `assets/captures/`             | Tes captures d'écran                                        | Oui              |
 | `scripts/generer.mjs`          | Le gabarit (mise en page, animations, calage)               | Pour changer le style |
 | `scripts/musique.py`           | Musique de secours                                          | Non              |
+| `scripts/animations.mjs`       | Bibliothèque d'animations (procédés de la veille)           | Pour ajouter un procédé |
+| `scripts/cloner-voix.mjs`      | Clonage de ta voix sur ElevenLabs                           | Non              |
 | `index.html`, `compositions/`  | Compositions HyperFrames                                    | Non : générées   |
 | `assets/voix/`, `assets/musique/fond-mix.m4a`, `timings.json` | Fichiers produits | Non : générés   |
 | `renders/video.mp4`            | Vidéo finale                                                | Non : rendue     |

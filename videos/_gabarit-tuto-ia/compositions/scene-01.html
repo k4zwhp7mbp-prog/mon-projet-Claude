@@ -36,24 +36,47 @@
   .cta-bouton { padding: 18px 52px; border-radius: 999px; border: 5px solid var(--texte); font-family: var(--titre); font-weight: 800; font-size: 56px; }
   .cta-sous { font-size: 42px; font-weight: 600; color: color-mix(in srgb, var(--texte) 85%, var(--fond)); }
   .cta-pseudo { font-size: 38px; font-weight: 700; color: var(--accent); }
+  
+  @font-face { font-family: "Emoji Systeme"; src: local("Noto Color Emoji"), local("Apple Color Emoji"), local("Segoe UI Emoji"); }
+  .cam, .coup { position: absolute; inset: 0; transform-origin: 50% 62%; }
+  .flash { position: absolute; inset: -40px; background: #fff; opacity: 0; pointer-events: none; }
+  .curseur { position: absolute; width: 0; height: 0; opacity: 0; transform-origin: 0 0; z-index: 4; }
+  .curseur svg { position: absolute; left: -6px; top: -4px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+  .projecteur { position: absolute; border-radius: 30px; border: 7px solid var(--accent); box-shadow: 0 0 0 3000px rgba(8, 7, 26, 0.58); opacity: 0; z-index: 3; }
+  .frappe { position: absolute; left: 118px; right: 118px; top: 940px; padding: 26px 32px 30px; border-radius: 30px; background: var(--fond-2); border: 4px solid var(--accent); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); opacity: 0; }
+  .frappe-label { font-family: var(--titre); font-weight: 800; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .frappe-texte { font-size: 40px; font-weight: 600; line-height: 1.25; color: var(--texte); }
+  .fr-c { opacity: 0; }
+  .fr-curseur { display: inline-block; width: 4px; height: 42px; margin-left: 4px; vertical-align: -6px; background: var(--accent); opacity: 0; }
+  .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
+  .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
 <div id="root" data-composition-id="scene-01" data-start="0" data-duration="3.087" data-width="1080" data-height="1920">
   <div id="s01-scene" class="clip" data-start="0" data-duration="3.087" data-track-index="0">
-    <div class="scene-int" id="s01-int">
-    <div class="accroche"><div class="accroche-ligne" id="s01-l0">Rapport de <span class="accent">40 pages</span></div><div class="accroche-ligne" id="s01-l1">résumé en</div><div class="chrono"><div class="chrono-avant" id="s01-avant">2 h<div class="barre" id="s01-barre"></div></div><div class="chrono-fleche" id="s01-fleche">→</div><div class="chrono-apres" id="s01-apres">2 min</div></div></div>
-    </div>
+    <div class="scene-int" id="s01-int"><div class="cam" id="s01-cam"><div class="coup" id="s01-coup">
+    <div class="accroche"><div class="accroche-emoji" id="s01-emoji">⏱️</div><div class="accroche-ligne" id="s01-l0">Rapport de <span class="accent">40 pages</span></div><div class="accroche-ligne" id="s01-l1">résumé en</div><div class="chrono" id="s01-chrono"><div class="chrono-avant" id="s01-avant">120 min<div class="barre" id="s01-barre"></div></div><div class="chrono-fleche" id="s01-fleche">→</div><div class="chrono-apres" id="s01-apres">2 min</div></div></div>
+    </div></div></div>
   </div>
 </div>
 <script>
 (function () {
   var tl = gsap.timeline({ paused: true });
-  tl.fromTo("#s01-int", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);
-  tl.fromTo("#s01-l0", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.02);
-  tl.fromTo("#s01-l1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.14);
+  tl.fromTo("#s01-emoji", { opacity: 0, scale: 0.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 10, duration: 0.45, ease: "back.out(2.6)" }, 0.35);
+  tl.fromTo("#s01-emoji", { rotation: 10 }, { rotation: -6, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 0.8);
+  tl.fromTo("#s01-l0", { opacity: 1, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+  tl.fromTo("#s01-l1", { opacity: 1, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
   tl.fromTo("#s01-avant", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35);
   tl.fromTo("#s01-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 1.1);
+  tl.fromTo("#s01-chrono", { x: 0 }, { x: -16, duration: 0.045, ease: "none", immediateRender: false }, 1.35);
+  tl.fromTo("#s01-chrono", { x: -16 }, { x: 14, duration: 0.045, ease: "none", immediateRender: false }, 1.395);
+  tl.fromTo("#s01-chrono", { x: 14 }, { x: -10, duration: 0.045, ease: "none", immediateRender: false }, 1.44);
+  tl.fromTo("#s01-chrono", { x: -10 }, { x: 7, duration: 0.045, ease: "none", immediateRender: false }, 1.485);
+  tl.fromTo("#s01-chrono", { x: 7 }, { x: -3, duration: 0.045, ease: "none", immediateRender: false }, 1.53);
+  tl.fromTo("#s01-chrono", { x: -3 }, { x: 0, duration: 0.045, ease: "none", immediateRender: false }, 1.575);
   tl.fromTo("#s01-fleche", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 1.3);
   tl.fromTo("#s01-apres", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 1.45);
+  tl.fromTo("#s01-coup", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: false }, 1.5);
+  tl.fromTo("#s01-coup", { scale: 1.07 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 1.6);
   tl.to({}, { duration: 3.087 }, 0);
   window.__timelines["scene-01"] = tl;
 })();
