@@ -223,7 +223,14 @@ Le script s'utilise aussi seul, par exemple pour nettoyer des enregistrements av
 `node scripts/nettoyage-voix.mjs prise.ogg prise-propre.wav`. Clone toujours à partir de prises
 nettoyées : le clone reproduit les souffles de ses échantillons.
 
-Réglages par défaut : `stabilite` 0,6 et `style` 0 pour un débit régulier.
+**Cadence** (`voix.cadence`) : un seul mot règle débit, intonation et pauses.
+- `posee` : 1,0, stabilité 0,6, style 0, pauses 0,32 / 0,18 / 0,1 s.
+- `dynamique` : 1,1, stabilité 0,5, style 0,25, pauses 0,22 / 0,12 / 0,05 s.
+- `tres-dynamique` (défaut du gabarit, choisi le 12/12) : vitesse ElevenLabs 1,2 (son maximum), puis
+  accélération 1,04 sans changer la hauteur (`tempo`, filtre atempo), stabilité 0,42, style 0,4,
+  pauses 0,16 / 0,08 / 0,03 s, pauses entre scènes réduites de moitié.
+Une valeur écrite dans `tuto.json` (`vitesse`, `elevenlabs.stabilite`, `nettoyage.tempo`...) passe
+avant la cadence.
 
 Réglages : `stabilite` plus basse = voix plus expressive ; `similarite` haute = plus proche de toi ;
 `vitesse` (0,7 à 1,2) agit aussi sur ElevenLabs. Les `remplacements` Kokoro ne s'appliquent pas :

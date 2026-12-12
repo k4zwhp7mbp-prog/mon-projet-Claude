@@ -12,8 +12,8 @@
   },
   "voix": {
     "moteur": "elevenlabs",
+    "cadence": "tres-dynamique",
     "id": "ff_siwis",
-    "vitesse": 1.0,
     "remplacements": {
       "IA": "I A",
       "PDF": "P D F",
@@ -21,9 +21,7 @@
     },
     "elevenlabs": {
       "modele": "eleven_multilingual_v2",
-      "stabilite": 0.6,
       "similarite": 0.8,
-      "style": 0,
       "remplacements": {}
     },
     "nettoyage": true
