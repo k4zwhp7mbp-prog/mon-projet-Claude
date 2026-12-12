@@ -12,7 +12,7 @@
   },
   "voix": {
     "moteur": "elevenlabs",
-    "cadence": "tres-dynamique",
+    "cadence": "dynamique",
     "id": "ff_siwis",
     "remplacements": {
       "IA": "I A",

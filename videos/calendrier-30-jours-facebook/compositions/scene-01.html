@@ -58,8 +58,8 @@
   .emoji { position: absolute; right: 56px; top: 404px; font-size: 116px; z-index: 5; line-height: 1; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
   .accroche-emoji { font-size: 130px; line-height: 1.1; margin-bottom: 10px; font-family: "Emoji Systeme", sans-serif; opacity: 0; }
 </style>
-<div id="root" data-composition-id="scene-01" data-start="0" data-duration="1.927" data-width="1080" data-height="1920">
-  <div id="s01-scene" class="clip" data-start="0" data-duration="1.927" data-track-index="0">
+<div id="root" data-composition-id="scene-01" data-start="0" data-duration="2.563" data-width="1080" data-height="1920">
+  <div id="s01-scene" class="clip" data-start="0" data-duration="2.563" data-track-index="0">
     <div class="scene-int" id="s01-int"><div class="cam" id="s01-cam"><div class="coup" id="s01-coup">
     <div class="accroche"><div class="accroche-emoji" id="s01-emoji">⏱️</div><div class="accroche-ligne" id="s01-l0">Un mois de <span class="accent">posts</span></div><div class="accroche-ligne" id="s01-l1">prêt en</div><div class="chrono" id="s01-chrono"><div class="chrono-avant" id="s01-avant">8 h<div class="barre" id="s01-barre"></div></div><div class="chrono-fleche" id="s01-fleche">→</div><div class="chrono-apres" id="s01-apres"><span id="s01-apres-n">10</span> min</div></div></div>
     </div></div></div>
@@ -73,19 +73,19 @@
   tl.fromTo("#s01-l0", { opacity: 1, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
   tl.fromTo("#s01-l1", { opacity: 1, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
   tl.fromTo("#s01-avant", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35);
-  tl.fromTo("#s01-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 0.771);
-  tl.fromTo("#s01-chrono", { x: 0 }, { x: -16, duration: 0.045, ease: "none", immediateRender: false }, 1.021);
-  tl.fromTo("#s01-chrono", { x: -16 }, { x: 14, duration: 0.045, ease: "none", immediateRender: false }, 1.066);
-  tl.fromTo("#s01-chrono", { x: 14 }, { x: -10, duration: 0.045, ease: "none", immediateRender: false }, 1.111);
-  tl.fromTo("#s01-chrono", { x: -10 }, { x: 7, duration: 0.045, ease: "none", immediateRender: false }, 1.156);
-  tl.fromTo("#s01-chrono", { x: 7 }, { x: -3, duration: 0.045, ease: "none", immediateRender: false }, 1.201);
-  tl.fromTo("#s01-chrono", { x: -3 }, { x: 0, duration: 0.045, ease: "none", immediateRender: false }, 1.246);
-  tl.fromTo("#s01-fleche", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 0.867);
-  tl.fromTo("#s01-apres", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 0.964);
-  tl.fromTo("#s01-apres-n", { innerText: 0 }, { innerText: 10, snap: { innerText: 1 }, duration: 0.45, ease: "power2.out" }, 0.964);
-  tl.fromTo("#s01-coup", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: false }, 1.014);
-  tl.fromTo("#s01-coup", { scale: 1.07 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 1.114);
-  tl.to({}, { duration: 1.927 }, 0);
+  tl.fromTo("#s01-barre", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 1.025);
+  tl.fromTo("#s01-chrono", { x: 0 }, { x: -16, duration: 0.045, ease: "none", immediateRender: false }, 1.275);
+  tl.fromTo("#s01-chrono", { x: -16 }, { x: 14, duration: 0.045, ease: "none", immediateRender: false }, 1.32);
+  tl.fromTo("#s01-chrono", { x: 14 }, { x: -10, duration: 0.045, ease: "none", immediateRender: false }, 1.365);
+  tl.fromTo("#s01-chrono", { x: -10 }, { x: 7, duration: 0.045, ease: "none", immediateRender: false }, 1.41);
+  tl.fromTo("#s01-chrono", { x: 7 }, { x: -3, duration: 0.045, ease: "none", immediateRender: false }, 1.455);
+  tl.fromTo("#s01-chrono", { x: -3 }, { x: 0, duration: 0.045, ease: "none", immediateRender: false }, 1.5);
+  tl.fromTo("#s01-fleche", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 1.153);
+  tl.fromTo("#s01-apres", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 1.282);
+  tl.fromTo("#s01-apres-n", { innerText: 0 }, { innerText: 10, snap: { innerText: 1 }, duration: 0.45, ease: "power2.out" }, 1.282);
+  tl.fromTo("#s01-coup", { scale: 1 }, { scale: 1.07, duration: 0.1, ease: "power2.out", immediateRender: false }, 1.332);
+  tl.fromTo("#s01-coup", { scale: 1.07 }, { scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 1.432);
+  tl.to({}, { duration: 2.563 }, 0);
   window.__timelines["scene-01"] = tl;
 })();
 </script>
