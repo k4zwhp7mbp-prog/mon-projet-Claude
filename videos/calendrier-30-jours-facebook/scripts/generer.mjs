@@ -70,7 +70,7 @@ const CADENCES = {
   posee: { vitesse: 1.0, stabilite: 0.6, style: 0, nettoyage: {}, pauseScene: 1 },
   dynamique: {
     vitesse: 1.1, stabilite: 0.5, style: 0.25, pauseScene: 0.65,
-    nettoyage: { pauseLongue: 0.22, pauseVirgule: 0.12, pauseCourte: 0.05, marge: 0.02 },
+    nettoyage: { pauseLongue: 0.22, pauseVirgule: 0.12, pauseCourte: 0.05, marge: 0.035 },
   },
   // Choisie par Joel le 12/12 : option C des essais, encore accélérée (tempo 1,04 après ElevenLabs).
   "tres-dynamique": {
