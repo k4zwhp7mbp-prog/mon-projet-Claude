@@ -1,28 +1,28 @@
 {
-  "duree_totale_s": 45.22,
+  "duree_totale_s": 32.528,
   "scenes": [
     {
       "n": "01",
       "type": "accroche",
       "debut": 0,
-      "duree": 2.65,
-      "voix_s": 2.4,
+      "duree": 1.927,
+      "voix_s": 1.759,
       "clic": null
     },
     {
       "n": "02",
       "type": "intro",
-      "debut": 2.65,
-      "duree": 5.63,
-      "voix_s": 5.28,
+      "debut": 1.927,
+      "duree": 4.033,
+      "voix_s": 3.821,
       "clic": null
     },
     {
       "n": "03",
       "type": "etape",
-      "debut": 8.28,
-      "duree": 7.84,
-      "voix_s": 7.14,
+      "debut": 5.96,
+      "duree": 6.148,
+      "voix_s": 5.778,
       "clic": {
         "x": 832.95,
         "y": 609.6,
@@ -32,9 +32,9 @@
     {
       "n": "04",
       "type": "etape",
-      "debut": 16.12,
-      "duree": 6.55,
-      "voix_s": 5.85,
+      "debut": 12.108,
+      "duree": 4.816,
+      "voix_s": 4.446,
       "clic": {
         "x": 832.95,
         "y": 609.6,
@@ -44,291 +44,291 @@
     {
       "n": "05",
       "type": "etape",
-      "debut": 22.67,
-      "duree": 8.15,
-      "voix_s": 7.45,
+      "debut": 16.924,
+      "duree": 5.208,
+      "voix_s": 4.838,
       "clic": {
         "x": 747,
         "y": 504.32,
-        "a": 6.7
+        "a": 4.908
       }
     },
     {
       "n": "06",
       "type": "resultat",
-      "debut": 30.82,
-      "duree": 6.9,
-      "voix_s": 6,
+      "debut": 22.132,
+      "duree": 5.049,
+      "voix_s": 4.589,
       "clic": null
     },
     {
       "n": "07",
       "type": "cta",
-      "debut": 37.72,
-      "duree": 7.5,
-      "voix_s": 6.2,
+      "debut": 27.181,
+      "duree": 5.347,
+      "voix_s": 4.707,
       "clic": null
     }
   ],
   "sous_titres": [
     {
-      "debut": 0.16,
-      "fin": 0.66,
+      "debut": 0.1,
+      "fin": 0.58,
       "texte": "Un mois de"
     },
     {
-      "debut": 0.66,
-      "fin": 1.68,
+      "debut": 0.58,
+      "fin": 1.26,
       "texte": "posts Facebook,"
     },
     {
-      "debut": 1.68,
-      "fin": 2.16,
+      "debut": 1.26,
+      "fin": 1.64,
       "texte": "prêt en 10"
     },
     {
-      "debut": 2.16,
-      "fin": 2.65,
+      "debut": 1.64,
+      "fin": 1.927,
       "texte": "minutes."
     },
     {
-      "debut": 2.83,
-      "fin": 3.34,
+      "debut": 2.087,
+      "fin": 2.307,
       "texte": "Moi,"
     },
     {
-      "debut": 3.35,
-      "fin": 4.14,
+      "debut": 2.307,
+      "fin": 2.907,
       "texte": "c'est Kol."
     },
     {
-      "debut": 4.29,
-      "fin": 5.05,
+      "debut": 2.907,
+      "fin": 3.547,
       "texte": "Chaque semaine,"
     },
     {
-      "debut": 5.05,
-      "fin": 6.01,
+      "debut": 3.547,
+      "fin": 4.387,
       "texte": "une astuce IA"
     },
     {
-      "debut": 6.01,
-      "fin": 6.67,
+      "debut": 4.387,
+      "fin": 4.947,
       "texte": "pour gagner des"
     },
     {
-      "debut": 6.67,
-      "fin": 7.28,
+      "debut": 4.947,
+      "fin": 5.287,
       "texte": "heures."
     },
     {
-      "debut": 7.39,
-      "fin": 8.26,
+      "debut": 5.287,
+      "fin": 5.96,
       "texte": "C'est parti !"
     },
     {
-      "debut": 8.46,
-      "fin": 9.35,
+      "debut": 6.12,
+      "fin": 6.96,
       "texte": "Étape 1 :"
     },
     {
-      "debut": 9.5,
-      "fin": 10.12,
+      "debut": 6.96,
+      "fin": 7.5,
       "texte": "sur Claude,"
     },
     {
-      "debut": 10.12,
-      "fin": 10.6,
+      "debut": 7.5,
+      "fin": 7.84,
       "texte": "en version"
     },
     {
-      "debut": 10.6,
-      "fin": 11.18,
+      "debut": 7.84,
+      "fin": 8.28,
       "texte": "gratuite,"
     },
     {
-      "debut": 11.18,
-      "fin": 11.62,
+      "debut": 8.28,
+      "fin": 8.7,
       "texte": "demande un"
     },
     {
-      "debut": 11.62,
-      "fin": 12.74,
+      "debut": 8.7,
+      "fin": 9.58,
       "texte": "calendrier de 30"
     },
     {
-      "debut": 12.74,
-      "fin": 13.31,
+      "debut": 9.58,
+      "fin": 9.9,
       "texte": "jours."
     },
     {
-      "debut": 13.38,
-      "fin": 14.46,
+      "debut": 9.9,
+      "fin": 10.84,
       "texte": "Donne ton activité,"
     },
     {
-      "debut": 14.46,
-      "fin": 15.02,
+      "debut": 10.84,
+      "fin": 11.42,
       "texte": "ta ville et"
     },
     {
-      "debut": 15.02,
-      "fin": 15.85,
+      "debut": 11.42,
+      "fin": 12.108,
       "texte": "tes clients."
     },
     {
-      "debut": 16.3,
-      "fin": 17.15,
+      "debut": 12.308,
+      "fin": 12.848,
       "texte": "Étape 2 :"
     },
     {
-      "debut": 17.22,
-      "fin": 17.84,
+      "debut": 12.848,
+      "fin": 13.368,
       "texte": "demande-lui de"
     },
     {
-      "debut": 17.84,
-      "fin": 18.64,
+      "debut": 13.368,
+      "fin": 14.068,
       "texte": "rédiger chaque"
     },
     {
-      "debut": 18.64,
-      "fin": 19.2,
+      "debut": 14.068,
+      "fin": 14.468,
       "texte": "post,"
     },
     {
-      "debut": 19.2,
-      "fin": 20.19,
+      "debut": 14.468,
+      "fin": 15.148,
       "texte": "avec le texte,"
     },
     {
-      "debut": 20.22,
-      "fin": 21.14,
+      "debut": 15.148,
+      "fin": 15.888,
       "texte": "trois hashtags et"
     },
     {
-      "debut": 21.14,
-      "fin": 21.64,
+      "debut": 15.888,
+      "fin": 16.308,
       "texte": "une idée de"
     },
     {
-      "debut": 21.64,
-      "fin": 22.33,
+      "debut": 16.308,
+      "fin": 16.924,
       "texte": "photo."
     },
     {
-      "debut": 22.87,
-      "fin": 23.86,
+      "debut": 17.084,
+      "fin": 17.704,
       "texte": "Étape 3 :"
     },
     {
-      "debut": 23.95,
-      "fin": 24.85,
+      "debut": 17.704,
+      "fin": 18.384,
       "texte": "dans Meta Business"
     },
     {
-      "debut": 24.85,
-      "fin": 25.46,
+      "debut": 18.384,
+      "fin": 18.684,
       "texte": "Suite,"
     },
     {
-      "debut": 25.47,
-      "fin": 25.91,
+      "debut": 18.684,
+      "fin": 18.964,
       "texte": "ouvre le"
     },
     {
-      "debut": 25.91,
-      "fin": 27.05,
+      "debut": 18.964,
+      "fin": 19.764,
       "texte": "Planificateur."
     },
     {
-      "debut": 27.05,
-      "fin": 28.09,
+      "debut": 19.764,
+      "fin": 20.444,
       "texte": "Colle le texte,"
     },
     {
-      "debut": 28.09,
-      "fin": 29.19,
+      "debut": 20.444,
+      "fin": 21.164,
       "texte": "choisis la date,"
     },
     {
-      "debut": 29.19,
-      "fin": 29.77,
+      "debut": 21.164,
+      "fin": 21.544,
       "texte": "puis valide"
     },
     {
-      "debut": 29.77,
-      "fin": 30.48,
+      "debut": 21.544,
+      "fin": 22.132,
       "texte": "l'envoi."
     },
     {
-      "debut": 31,
-      "fin": 31.85,
+      "debut": 22.272,
+      "fin": 22.932,
       "texte": "Résultat :"
     },
     {
-      "debut": 32,
-      "fin": 32.62,
+      "debut": 22.932,
+      "fin": 23.452,
       "texte": "ton mois est"
     },
     {
-      "debut": 32.62,
-      "fin": 33.36,
+      "debut": 23.452,
+      "fin": 24.032,
       "texte": "programmé,"
     },
     {
-      "debut": 33.36,
-      "fin": 34.53,
+      "debut": 24.032,
+      "fin": 24.872,
       "texte": "sans payer d'outil."
     },
     {
-      "debut": 34.68,
-      "fin": 35.82,
+      "debut": 24.872,
+      "fin": 25.792,
       "texte": "Relis juste chaque"
     },
     {
-      "debut": 35.82,
-      "fin": 36.44,
+      "debut": 25.792,
+      "fin": 26.432,
       "texte": "post avant de"
     },
     {
-      "debut": 36.44,
-      "fin": 37.19,
+      "debut": 26.432,
+      "fin": 27.102,
       "texte": "valider."
     },
     {
-      "debut": 37.92,
-      "fin": 39,
+      "debut": 27.361,
+      "fin": 28.281,
       "texte": "Écris CALENDRIER en"
     },
     {
-      "debut": 39,
-      "fin": 39.68,
+      "debut": 28.281,
+      "fin": 28.781,
       "texte": "commentaire,"
     },
     {
-      "debut": 39.68,
-      "fin": 40.32,
+      "debut": 28.781,
+      "fin": 29.301,
       "texte": "et je t'envoie"
     },
     {
-      "debut": 40.32,
-      "fin": 41.62,
+      "debut": 29.301,
+      "fin": 30.221,
       "texte": "le prompt complet."
     },
     {
-      "debut": 41.62,
-      "fin": 42.28,
+      "debut": 30.221,
+      "fin": 30.721,
       "texte": "Suis la page"
     },
     {
-      "debut": 42.28,
-      "fin": 42.86,
+      "debut": 30.721,
+      "fin": 31.181,
       "texte": "pour d'autres"
     },
     {
-      "debut": 42.86,
-      "fin": 44.29,
+      "debut": 31.181,
+      "fin": 32.211,
       "texte": "astuces IA."
     }
   ],

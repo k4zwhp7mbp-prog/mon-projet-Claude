@@ -19,7 +19,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as A from "./animations.mjs";
 import { lire, nettoyerVoix } from "./nettoyage-voix.mjs";
-import { alignerMots, coupesHesitations, transcrire } from "./verifier-voix.mjs";
+import { alignerMots, coupesHesitations, ecartsPrononciation, transcrire } from "./verifier-voix.mjs";
 
 const ICI = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -75,7 +75,7 @@ const CADENCES = {
   // Choisie par Joel le 12/12 : option C des essais, encore accélérée (tempo 1,04 après ElevenLabs).
   "tres-dynamique": {
     vitesse: 1.2, stabilite: 0.42, style: 0.4, pauseScene: 0.45,
-    nettoyage: { pauseLongue: 0.16, pauseVirgule: 0.08, pauseCourte: 0.03, marge: 0.015, tempo: 1.04 },
+    nettoyage: { pauseLongue: 0.16, pauseVirgule: 0.08, pauseCourte: 0.04, marge: 0.035, tempo: 1.04 },
   },
 };
 const CADENCE = CADENCES[cfg.voix?.cadence || "posee"];
@@ -270,6 +270,10 @@ for (const s of scenes) {
     s.mots = await transcrire(wav, join(ICI, `assets/voix/${s.n}.mots.json`));
     if (s.mots) {
       const reste = s.mots.filter((w) => w.type === "audio_event" || (w.type === "word" && /^(euh+|heu+|hum+|hmm+)[.,!?]*$/i.test(w.texte)));
+      // Mots peu distincts : la transcription les a entendus autrement. À corriger avec voix.elevenlabs.remplacements.
+      const ecarts = ecartsPrononciation(s.voix.split(/\s+/), s.mots);
+      s.ecartsPrononciation = ecarts;
+      if (ecarts.length) avertir(`Voix ${s.n} : mot(s) peu distinct(s) : ${ecarts.map((e) => `« ${e.attendu} » entendu « ${e.entendu || "rien"} »`).join(", ")}`);
       if (reste.length) avertir(`Voix ${s.n} : hésitation encore audible (${reste.map((w) => w.texte).join(", ")}). Reformule la phrase ou change voix.elevenlabs.graine.`);
     } else avertir(`Voix ${s.n} : transcription indisponible, sous-titres calés par estimation et hésitations non contrôlées.`);
   }
