@@ -64,11 +64,27 @@ const C = Object.assign(
   cfg.marque?.couleurs || {},
 );
 const PSEUDO = cfg.marque?.pseudo || "@ton.compte";
+// Cadence de la voix : un mot dans tuto.json (voix.cadence) règle débit, intonation et pauses.
+// Les valeurs écrites explicitement dans tuto.json gardent la priorité.
+const CADENCES = {
+  posee: { vitesse: 1.0, stabilite: 0.6, style: 0, nettoyage: {}, pauseScene: 1 },
+  dynamique: {
+    vitesse: 1.1, stabilite: 0.5, style: 0.25, pauseScene: 0.65,
+    nettoyage: { pauseLongue: 0.22, pauseVirgule: 0.12, pauseCourte: 0.05, marge: 0.02 },
+  },
+  // Choisie par Joel le 12/12 : option C des essais, encore accélérée (tempo 1,04 après ElevenLabs).
+  "tres-dynamique": {
+    vitesse: 1.2, stabilite: 0.42, style: 0.4, pauseScene: 0.45,
+    nettoyage: { pauseLongue: 0.16, pauseVirgule: 0.08, pauseCourte: 0.03, marge: 0.015, tempo: 1.04 },
+  },
+};
+const CADENCE = CADENCES[cfg.voix?.cadence || "posee"];
+if (!CADENCE) throw new Error(`voix.cadence inconnue : ${cfg.voix.cadence} (posee, dynamique ou tres-dynamique)`);
 // Voix par défaut : la voix clonée du studio (ElevenLabs). Kokoro sert de secours.
-const VOIX = Object.assign({ moteur: "elevenlabs", id: "ff_siwis", vitesse: 1.0, remplacements: {} }, cfg.voix || {});
+const VOIX = Object.assign({ moteur: "elevenlabs", id: "ff_siwis", vitesse: CADENCE.vitesse, remplacements: {} }, cfg.voix || {});
 // Moteur ElevenLabs (ta voix clonée) : réglages par défaut, surchargés par voix.elevenlabs dans tuto.json.
 const ELEVEN = Object.assign(
-  { voice_id: "", modele: "eleven_multilingual_v2", stabilite: 0.6, similarite: 0.8, style: 0, remplacements: {} },
+  { voice_id: "", modele: "eleven_multilingual_v2", stabilite: CADENCE.stabilite, similarite: 0.8, style: CADENCE.style, remplacements: {} },
   VOIX.elevenlabs || {},
 );
 
@@ -245,7 +261,7 @@ for (const s of scenes) {
         if (h.hesitations.length) console.log(`✂️  Voix ${s.n} : hésitation(s) retirée(s) : ${h.hesitations.join(", ")}`);
         if (h.schwas.length) console.log(`✂️  Voix ${s.n} : « e » final traîné coupé : ${h.schwas.join(", ")}`);
       }
-      const r = nettoyerVoix(brut, wav, { ...(typeof VOIX.nettoyage === "object" ? VOIX.nettoyage : {}), texte: s.voix, coupes });
+      const r = nettoyerVoix(brut, wav, { ...CADENCE.nettoyage, ...(typeof VOIX.nettoyage === "object" ? VOIX.nettoyage : {}), texte: s.voix, coupes });
       console.log(`🧹 Voix ${s.n} : ${r.souffles_retires} souffle(s), ${r.parasites_retires} bruit(s) de bord retiré(s), ${r.pauses} pause(s) régularisée(s), ${r.duree_avant_s} → ${r.duree_apres_s} s`);
     }
   }
@@ -271,7 +287,7 @@ for (const s of scenes) {
   if (!["accroche", "intro", "etape", "resultat", "cta"].includes(s.type)) throw new Error(`Scène ${s.n} : type inconnu « ${s.type} »`);
   if (s.type === "etape") s.numero = ++numEtape;
   s.debut = r3(t);
-  s.duree = r3(DECALAGE_VOIX + s.voixDuree + (PAUSE[s.type] ?? 0.3));
+  s.duree = r3(DECALAGE_VOIX + s.voixDuree + (PAUSE[s.type] ?? 0.3) * CADENCE.pauseScene);
   t += s.duree;
 }
 const TOTAL = r3(t);
