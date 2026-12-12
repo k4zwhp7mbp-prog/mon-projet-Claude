@@ -297,7 +297,7 @@ for (const s of scenes) {
 const TOTAL = r3(t);
 const accroche = scenes.find((s) => s.type === "accroche");
 if (accroche && accroche.duree > 3.3) avertir(`L'accroche dure ${accroche.duree.toFixed(1)} s : vise 3 s maximum (raccourcis la phrase ou augmente voix.vitesse).`);
-if (nbEtapes > 3) avertir(`${nbEtapes} étapes : le format en prévoit 3 au maximum.`);
+if (nbEtapes > 3 && !scenes.some((x) => x.badge)) avertir(`${nbEtapes} étapes : le format en prévoit 3 au maximum.`);
 if (TOTAL < 30 || TOTAL > 60) avertir(`Durée totale ${TOTAL.toFixed(1)} s : le format vise 30 à 60 s.`);
 
 // ── 3. Sous-titres mot à mot ──────────────────────────────────────────────
@@ -517,7 +517,7 @@ function carteHTML(s, R) {
 // Temps relatifs au début de la scène (chaque scène a sa propre timeline).
 function animCarte(s, anims, R) {
   const g = s.geo;
-  anims.push(`tl.fromTo("#s${s.n}-img", { x: ${g.depart.x}, y: ${g.depart.y}, scale: 1 }, { x: ${g.arrivee.x}, y: ${g.arrivee.y}, scale: ${g.arrivee.s}, duration: 1.1, ease: "power2.inOut" }, 0.55);`);
+  anims.push(`tl.fromTo("#s${s.n}-img", { x: ${g.depart.x}, y: ${g.depart.y}, scale: 1 }, { x: ${g.arrivee.x}, y: ${g.arrivee.y}, scale: ${g.arrivee.s}, duration: ${s.zoom?.duree ?? 1.1}, ease: "power2.inOut" }, ${s.zoom?.a ?? 0.55});`);
   if (g.clic) {
     const a = g.clic.a;
     anims.push(`tl.fromTo("#s${s.n}-clic", { opacity: 0 }, { opacity: 1, duration: 0.12 }, ${r3(a - 0.12)});`);
@@ -575,7 +575,7 @@ for (const [index, s] of scenes.entries()) {
       audio(`sfx-pop-${s.n}`, "assets/sfx/pop.mp3", T + a, 0.5, 0.5);
     }
   } else if (s.type === "etape" || s.type === "resultat") {
-    const badge = s.type === "etape" ? `Étape ${s.numero}/${nbEtapes}` : "Résultat";
+    const badge = s.badge ? echapper(s.badge) : s.type === "etape" ? `Étape ${s.numero}/${nbEtapes}` : "Résultat";
     const nbGain = R.compteur && s.gain ? A.decouperNombre(s.gain) : null;
     const gainTexte = nbGain ? `${echapper(nbGain.avant)}<span id="s${s.n}-gain-n">${nbGain.n}</span>${echapper(nbGain.apres)}` : echapper(s.gain || "");
     const gain = s.type === "resultat" && s.gain ? `<div class="gain" id="s${s.n}-gain">✓ ${gainTexte}</div>` : "";

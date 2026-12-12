@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Vignette de la vidéo 03. Taille choisie par le fragment : #1080x1920, #1080x1350, #1080x1080.
+     Concept : un classement en trois paliers, BOF et BIEN s'effacent, TOP surgit en menthe ; chrono 2 h → 10 min. -->
+<html lang="fr"><head><meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; }
+  :root { --fond: #14123A; --fond2: #211E5C; --creme: #FFF4E2; --orange: #FF8A1F; --menthe: #3DDC97; --jaune: #FFD66B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: var(--w); height: var(--h); overflow: hidden; background: var(--fond); font-family: "DM Sans", sans-serif; color: var(--creme); position: relative; }
+  .decor { position: absolute; inset: 0; background: radial-gradient(circle at 90% 8%, rgba(255,138,31,.30) 0, transparent 36%), radial-gradient(circle at 6% 92%, var(--fond2) 0, transparent 55%); }
+  .zone { position: absolute; left: 0; right: 0; top: 50%; height: var(--zh); transform: translateY(-50%); padding: 0 84px; display: flex; flex-direction: column; justify-content: center; }
+  .marque { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 36px; color: rgba(255,244,226,.85); }
+  .k { width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--fond); display: grid; place-items: center; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 38px; }
+  h1 { margin-top: 30px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: var(--t); line-height: .95; letter-spacing: -.04em; }
+  h1 em { font-style: normal; color: var(--menthe); }
+  .sous { margin-top: 18px; font-family: "Bricolage Grotesque"; font-weight: 700; font-size: var(--st); color: var(--orange); }
+  .tiers { margin-top: 40px; display: flex; flex-direction: column; gap: var(--g); width: 100%; }
+  .t { display: flex; align-items: center; gap: 26px; padding: var(--p) 30px; border-radius: 28px; font-family: "Bricolage Grotesque"; font-weight: 800; }
+  .t b { flex: none; width: 170px; text-align: center; padding: 6px 0; border-radius: 18px; font-size: 44px; }
+  .t span { font-size: 46px; }
+  .bof { background: rgba(255,244,226,.08); color: rgba(255,244,226,.38); }
+  .bof b { background: rgba(255,244,226,.14); }
+  .bof span { text-decoration: line-through; text-decoration-thickness: 5px; }
+  .bien { background: rgba(255,214,107,.14); color: var(--jaune); }
+  .bien b { background: var(--jaune); color: var(--fond); }
+  .top { background: var(--menthe); color: var(--fond); transform: rotate(-2deg) scale(1.04); box-shadow: 0 24px 60px rgba(61,220,151,.35); }
+  .top b { background: var(--fond); color: var(--menthe); }
+  .chrono { margin-top: var(--cm); align-self: flex-end; display: flex; align-items: center; gap: 16px; font-family: "Bricolage Grotesque"; font-weight: 800; }
+  .avant { position: relative; font-size: 64px; color: rgba(255,244,226,.55); }
+  .avant::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 9px; border-radius: 5px; background: var(--orange); transform: rotate(-6deg); }
+  .fl { font-size: 54px; }
+  .apres { font-size: 78px; color: var(--fond); background: var(--orange); padding: 0 24px 6px; border-radius: 20px; transform: rotate(-3deg); }
+  .haut, .bas { position: absolute; left: 84px; display: none; font-family: "Bricolage Grotesque"; font-weight: 800; }
+  .haut { top: 200px; padding: 14px 30px; border-radius: 999px; border: 4px solid var(--orange); color: var(--orange); font-size: 38px; letter-spacing: .04em; }
+  .bas { top: 1580px; right: 84px; font-family: "DM Sans"; font-weight: 700; font-size: 42px; color: rgba(255,244,226,.85); }
+</style></head>
+<body>
+  <div class="decor"></div>
+  <div class="zone">
+    <div class="marque"><div class="k">K</div>Les astuces de Kol</div>
+    <h1>Bof, bien<br>ou <em>top</em> ?</h1>
+    <div class="sous">5 outils IA, classés</div>
+    <div class="tiers">
+      <div class="t bof"><b>BOF</b><span>2 h à la main</span></div>
+      <div class="t bien"><b>BIEN</b><span>1 h avec de l'aide</span></div>
+      <div class="t top"><b>TOP</b><span>10 min, dès 0 FCFA</span></div>
+    </div>
+    <div class="chrono"><div class="avant">2 h</div><div class="fl">→</div><div class="apres">10 min</div></div>
+  </div>
+  <div class="haut" id="haut">TUTO IA · LE CLASSEMENT</div>
+  <div class="bas" id="bas">La liste avec les liens en commentaire</div>
+<script>
+  var t = (location.hash || "#1080x1920").slice(1).split("x").map(Number), w = t[0], h = t[1];
+  var r = document.documentElement.style, carre = h === w;
+  r.setProperty("--w", w + "px"); r.setProperty("--h", h + "px");
+  var zh = Math.min(h, Math.round(w * 1.25)) - (carre ? 40 : 0);
+  r.setProperty("--zh", zh + "px");
+  r.setProperty("--t", (carre ? 120 : 150) + "px");
+  r.setProperty("--st", (carre ? 46 : 54) + "px");
+  r.setProperty("--g", (carre ? 12 : 18) + "px");
+  r.setProperty("--p", (carre ? 12 : 20) + "px");
+  r.setProperty("--cm", (carre ? 22 : 44) + "px");
+  if (h > w * 1.4) { document.getElementById("haut").style.display = "block"; document.getElementById("bas").style.display = "block"; }
+</script>
+</body></html>
