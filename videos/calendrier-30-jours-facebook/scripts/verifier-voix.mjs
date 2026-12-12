@@ -133,3 +133,31 @@ export function alignerMots(motsTexte, mots) {
   }
   return res;
 }
+
+// Prononciation : mots du texte que la transcription n'a pas reconnus à l'identique.
+// Un mot mal transcrit est un mot qu'un auditeur risque de mal entendre.
+// Les nombres sont ignorés (« 30 » peut être transcrit « trente »).
+export function ecartsPrononciation(motsTexte, mots) {
+  const t = mots.filter((w) => w.type === "word" && norm(w.texte) && !HESITATIONS.test(norm(w.texte)));
+  const a = motsTexte.map(norm).filter(Boolean);
+  const b = t.map((w) => norm(w.texte));
+  const n = a.length;
+  const D = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= n; i++)
+    for (let j = 1; j <= b.length; j++)
+      D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 0.6));
+  const ecarts = [];
+  let i = n, j = b.length;
+  while (i > 0 && j > 0) {
+    if (D[i][j] === D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 0.6)) {
+      if (a[i - 1] !== b[j - 1]) ecarts.push({ attendu: a[i - 1], entendu: b[j - 1] });
+      i--; j--;
+    } else if (D[i][j] === D[i - 1][j] + 1) { ecarts.push({ attendu: a[i - 1], entendu: "" }); i--; }
+    else j--;
+  }
+  while (i > 0) { ecarts.push({ attendu: a[i - 1], entendu: "" }); i--; }
+  const nombre = (m) => /\d/.test(m) || /^(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|vingt|trente|quarante|cinquante|cent|mille)$/.test(m);
+  // Homophones probables : même mot à une finale muette près (prêt / prêts, post / poste, Kol / cole).
+  const racine = (m) => m.replace(/^c/, "k").replace(/[estx]+$/, "");
+  return ecarts.reverse().filter((e) => !(nombre(e.attendu) || nombre(e.entendu)) && !(e.entendu && racine(e.attendu) === racine(e.entendu)));
+}

@@ -12,7 +12,7 @@
 //    Début et fin coupés net. Fondus de 8 ms à chaque coupe (aucun clic).
 //    Les bouts de son isolés de moins de 80 ms en début ou en fin (attaque coupée) sont retirés.
 //    Option coupes : zones rendues silencieuses avant tout (hésitations repérées par verifier-voix.mjs).
-// 4. Normalise le volume (loudnorm, -16 LUFS, crête -1,5 dB).
+// 4. Accélère si demandé (tempo, hauteur conservée) et normalise le volume (loudnorm, -16 LUFS, crête -1,5 dB).
 //
 // Utilisable seul : node scripts/nettoyage-voix.mjs entree.(wav|mp3|ogg) sortie.wav [--rapport]
 
@@ -37,6 +37,7 @@ export const REGLAGES_NETTOYAGE = {
   marge: 0.03, // s gardées autour de la parole pour ne pas couper les attaques et finales
   fondu: 0.008, // s
   lufs: -16,
+  tempo: 1, // accélération finale sans changement de hauteur (au-delà de la limite 1,2 d'ElevenLabs)
 };
 
 export function lire(fichier, taux) {
@@ -46,12 +47,14 @@ export function lire(fichier, taux) {
   return new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
 }
 
-function ecrire(echantillons, fichier, taux, lufs) {
+function ecrire(echantillons, fichier, taux, lufs, tempo = 1) {
+  // atempo accélère sans changer la hauteur : le timbre est conservé.
+  const acc = tempo && tempo !== 1 ? `atempo=${tempo},` : "";
   const buf = Buffer.from(echantillons.buffer, echantillons.byteOffset, echantillons.byteLength);
   execFileSync(
     "ffmpeg",
     ["-v", "error", "-y", "-f", "f32le", "-ar", String(taux), "-ac", "1", "-i", "-",
-      "-af", `loudnorm=I=${lufs}:TP=-1.5:LRA=9,aresample=${taux}`, "-ar", String(taux), "-ac", "1", fichier],
+      "-af", `${acc}loudnorm=I=${lufs}:TP=-1.5:LRA=9,aresample=${taux}`, "-ar", String(taux), "-ac", "1", fichier],
     { input: buf, maxBuffer: 1 << 30 },
   );
 }
@@ -190,11 +193,11 @@ export function nettoyerVoix(entree, sortie, reglages = {}) {
     y.set(m, o);
     o += m.length;
   }
-  ecrire(y, sortie, R.taux, R.lufs);
+  ecrire(y, sortie, R.taux, R.lufs, R.tempo);
   const ecarts = pauses.map(([t]) => t);
   return {
     duree_avant_s: +dureeAvant.toFixed(2),
-    duree_apres_s: +(total / R.taux).toFixed(2),
+    duree_apres_s: +(total / R.taux / (R.tempo || 1)).toFixed(2),
     souffles_retires: souffles,
     parasites_retires: parasites,
     pauses: pauses.length,

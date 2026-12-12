@@ -2,7 +2,7 @@
 
 Première publication de la Page « Les astuces de Kol » (facebook.com/dixminutes.chrono).
 
-- Format : Reel Facebook vertical 9:16 (1080 x 1920), 45,2 s. Moins de 90 s, donc Reel.
+- Format : Reel Facebook vertical 9:16 (1080 x 1920), 32,5 s. Moins de 90 s, donc Reel.
 - Version 2 (11/12) : intro de présentation de la Page, « programme-euh » traîné supprimé (étape 3 reformulée),
   appel à l'action reformulé (« Commente » était compris « Commande »), sous-titres calés sur les temps réels des mots.
 - Sujet inspiré de « Simple Social Media System for Beginners » (Sabrina Ramonov, 11/12/2026) :
