@@ -1,0 +1,208 @@
+{
+  "titre": "03 - Bof, bien ou top : 5 outils IA pour gagner des heures (1re publication Page)",
+  "marque": {
+    "pseudo": "Les astuces de Kol",
+    "couleurs": {
+      "fond": "#14123A",
+      "fond_2": "#211E5C",
+      "texte": "#FFF4E2",
+      "accent": "#FF8A1F",
+      "succes": "#3DDC97"
+    }
+  },
+  "voix": {
+    "moteur": "elevenlabs",
+    "cadence": "dynamique",
+    "id": "ff_siwis",
+    "remplacements": {
+      "IA": "I A",
+      "PDF": "P D F",
+      "prompt": "prommpte"
+    },
+    "elevenlabs": {
+      "modele": "eleven_multilingual_v2",
+      "similarite": 0.8,
+      "remplacements": {}
+    },
+    "nettoyage": true
+  },
+  "musique": {
+    "fichier": "assets/musique/fond.mp3",
+    "volume": 0.1
+  },
+  "animations": {
+    "style": "viral",
+    "transition": "glisse",
+    "sous_titres": "boite"
+  },
+  "scenes": [
+    {
+      "type": "accroche",
+      "voix": "Bof, bien ou top ? Mes 5 outils I A.",
+      "ecran": [
+        "Bof, bien ou *top* ?",
+        "5 outils IA :"
+      ],
+      "avant": "2 h",
+      "apres": "10 min",
+      "emoji": "🔥"
+    },
+    {
+      "type": "intro",
+      "voix": "Ici, c'est Les astuces de Kol : l'I A qui te fait gagner des heures.",
+      "sur": "Bienvenue sur",
+      "ecran": "Les astuces de *Kol*",
+      "promesse": "L'IA qui te fait gagner *des heures*",
+      "etiquette": "Version Afrique, 100 % pratique",
+      "initiale": "K"
+    },
+    {
+      "type": "etape",
+      "badge": "1/5 · Chercher",
+      "voix": "Pour chercher : Google et dix onglets, bof. ChatGPT, bien. Le top : Perplexity, avec ses sources.",
+      "ecran": "Trouver une *info*",
+      "capture": "assets/captures/cat-1.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 1.0,
+        "echelle": 1.0,
+        "depart": {
+          "y": 0.0
+        },
+        "a": 5.22,
+        "duree": 0.9
+      },
+      "clic": {
+        "x": 0.185,
+        "y": 0.817,
+        "a": 6.25
+      },
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "badge": "2/5 · Écrire",
+      "voix": "Pour écrire : la page blanche, bof. Traduire de l'anglais, bien. Le top : Claude, qui écrit en bon français.",
+      "ecran": "Écrire un *mail*",
+      "capture": "assets/captures/cat-2.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 1.0,
+        "echelle": 1.0,
+        "depart": {
+          "y": 0.0
+        },
+        "a": 4.44,
+        "duree": 0.9
+      },
+      "clic": {
+        "x": 0.185,
+        "y": 0.817,
+        "a": 5.27
+      },
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "badge": "3/5 · Présenter",
+      "voix": "Pour présenter : PowerPoint vide, bof. Un modèle Canva, bien. Le top : Gamma, dix diapos en une minute.",
+      "ecran": "Faire une *présentation*",
+      "capture": "assets/captures/cat-3.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 1.0,
+        "echelle": 1.0,
+        "depart": {
+          "y": 0.0
+        },
+        "a": 4.62,
+        "duree": 0.9
+      },
+      "clic": {
+        "x": 0.185,
+        "y": 0.817,
+        "a": 5.47
+      },
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "badge": "4/5 · Illustrer",
+      "voix": "Pour une affiche : chercher une photo, bof. Un modèle Canva, bien. Le top : Gemini, l'image en une phrase.",
+      "ecran": "Créer un *visuel*",
+      "capture": "assets/captures/cat-4.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 1.0,
+        "echelle": 1.0,
+        "depart": {
+          "y": 0.0
+        },
+        "a": 4.06,
+        "duree": 0.9
+      },
+      "clic": {
+        "x": 0.185,
+        "y": 0.817,
+        "a": 4.95
+      },
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "etape",
+      "badge": "5/5 · Répondre",
+      "voix": "Pour les commentaires : répondre un par un, bof. Un outil à vingt-neuf dollars, bien. Le top : Meta Business Suite, gratuit.",
+      "ecran": "Réponses *auto*",
+      "capture": "assets/captures/cat-5.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 1.0,
+        "echelle": 1.0,
+        "depart": {
+          "y": 0.0
+        },
+        "a": 5.44,
+        "duree": 0.9
+      },
+      "clic": {
+        "x": 0.185,
+        "y": 0.817,
+        "a": 6.23
+      },
+      "animations": {
+        "projecteur": false
+      }
+    },
+    {
+      "type": "resultat",
+      "voix": "Résultat : les cinq tops démarrent gratuitement. Deux heures de travail en dix minutes.",
+      "ecran": "Les 5 *tops*",
+      "capture": "assets/captures/resultat.png",
+      "zoom": {
+        "x": 0.5,
+        "y": 0.5,
+        "echelle": 1.0
+      },
+      "gain": "1 h 50 gagnée",
+      "animations": {
+        "coup_zoom": false
+      }
+    },
+    {
+      "type": "cta",
+      "voix": "Écris OUTILS en commentaire, je t'envoie la liste avec les liens. Et suis la page pour ne rien rater.",
+      "mot_cle": "OUTILS",
+      "ecran": "et reçois la liste avec les liens",
+      "abonnement": "Des astuces IA chaque semaine",
+      "bouton": "+ Suis la page"
+    }
+  ]
+}

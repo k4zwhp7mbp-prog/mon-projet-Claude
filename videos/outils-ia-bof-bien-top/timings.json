@@ -1,0 +1,474 @@
+{
+  "duree_totale_s": 57.561,
+  "scenes": [
+    {
+      "n": "01",
+      "type": "accroche",
+      "debut": 0,
+      "duree": 3.113,
+      "voix_s": 2.915,
+      "clic": null
+    },
+    {
+      "n": "02",
+      "type": "intro",
+      "debut": 3.113,
+      "duree": 3.943,
+      "voix_s": 3.68,
+      "clic": null
+    },
+    {
+      "n": "03",
+      "type": "etape",
+      "debut": 7.056,
+      "duree": 8.54,
+      "voix_s": 8.05,
+      "clic": {
+        "x": 166.5,
+        "y": 491.25,
+        "a": 6.25
+      }
+    },
+    {
+      "n": "04",
+      "type": "etape",
+      "debut": 15.596,
+      "duree": 7.02,
+      "voix_s": 6.53,
+      "clic": {
+        "x": 166.5,
+        "y": 491.25,
+        "a": 5.27
+      }
+    },
+    {
+      "n": "05",
+      "type": "etape",
+      "debut": 22.616,
+      "duree": 8.19,
+      "voix_s": 7.7,
+      "clic": {
+        "x": 166.5,
+        "y": 491.25,
+        "a": 5.47
+      }
+    },
+    {
+      "n": "06",
+      "type": "etape",
+      "debut": 30.806,
+      "duree": 7.2,
+      "voix_s": 6.71,
+      "clic": {
+        "x": 166.5,
+        "y": 491.25,
+        "a": 4.95
+      }
+    },
+    {
+      "n": "07",
+      "type": "etape",
+      "debut": 38.006,
+      "duree": 8.25,
+      "voix_s": 7.76,
+      "clic": {
+        "x": 166.5,
+        "y": 491.25,
+        "a": 6.23
+      }
+    },
+    {
+      "n": "08",
+      "type": "resultat",
+      "debut": 46.256,
+      "duree": 4.475,
+      "voix_s": 3.855,
+      "clic": null
+    },
+    {
+      "n": "09",
+      "type": "cta",
+      "debut": 50.731,
+      "duree": 6.83,
+      "voix_s": 5.95,
+      "clic": null
+    }
+  ],
+  "sous_titres": [
+    {
+      "debut": 0.18,
+      "fin": 0.6,
+      "texte": "Bof,"
+    },
+    {
+      "debut": 0.6,
+      "fin": 1.53,
+      "texte": "bien ou top ?"
+    },
+    {
+      "debut": 1.64,
+      "fin": 2.58,
+      "texte": "Mes 5 outils"
+    },
+    {
+      "debut": 2.58,
+      "fin": 3.113,
+      "texte": "I A."
+    },
+    {
+      "debut": 3.293,
+      "fin": 3.913,
+      "texte": "Ici,"
+    },
+    {
+      "debut": 3.913,
+      "fin": 4.573,
+      "texte": "c'est Les astuces"
+    },
+    {
+      "debut": 4.573,
+      "fin": 4.713,
+      "texte": "de Kol :"
+    },
+    {
+      "debut": 4.713,
+      "fin": 5.893,
+      "texte": "l'I A qui"
+    },
+    {
+      "debut": 5.893,
+      "fin": 6.433,
+      "texte": "te fait gagner"
+    },
+    {
+      "debut": 6.433,
+      "fin": 7.056,
+      "texte": "des heures."
+    },
+    {
+      "debut": 7.196,
+      "fin": 8.106,
+      "texte": "Pour chercher :"
+    },
+    {
+      "debut": 8.296,
+      "fin": 9.076,
+      "texte": "Google et dix"
+    },
+    {
+      "debut": 9.076,
+      "fin": 9.726,
+      "texte": "onglets,"
+    },
+    {
+      "debut": 9.776,
+      "fin": 10.426,
+      "texte": "bof."
+    },
+    {
+      "debut": 10.576,
+      "fin": 11.586,
+      "texte": "ChatGPT,"
+    },
+    {
+      "debut": 11.616,
+      "fin": 12.126,
+      "texte": "bien."
+    },
+    {
+      "debut": 12.276,
+      "fin": 13.006,
+      "texte": "Le top :"
+    },
+    {
+      "debut": 13.256,
+      "fin": 14.276,
+      "texte": "Perplexity,"
+    },
+    {
+      "debut": 14.276,
+      "fin": 15.346,
+      "texte": "avec ses sources."
+    },
+    {
+      "debut": 15.736,
+      "fin": 16.566,
+      "texte": "Pour écrire :"
+    },
+    {
+      "debut": 16.596,
+      "fin": 17.626,
+      "texte": "la page blanche,"
+    },
+    {
+      "debut": 17.696,
+      "fin": 18.306,
+      "texte": "bof."
+    },
+    {
+      "debut": 18.436,
+      "fin": 18.836,
+      "texte": "Traduire de"
+    },
+    {
+      "debut": 18.836,
+      "fin": 19.456,
+      "texte": "l'anglais,"
+    },
+    {
+      "debut": 19.456,
+      "fin": 19.946,
+      "texte": "bien."
+    },
+    {
+      "debut": 20.036,
+      "fin": 20.726,
+      "texte": "Le top :"
+    },
+    {
+      "debut": 20.816,
+      "fin": 21.076,
+      "texte": "Claude,"
+    },
+    {
+      "debut": 21.076,
+      "fin": 21.616,
+      "texte": "qui écrit en"
+    },
+    {
+      "debut": 21.616,
+      "fin": 22.506,
+      "texte": "bon français."
+    },
+    {
+      "debut": 22.756,
+      "fin": 23.616,
+      "texte": "Pour présenter :"
+    },
+    {
+      "debut": 23.616,
+      "fin": 24.806,
+      "texte": "PowerPoint vide,"
+    },
+    {
+      "debut": 24.816,
+      "fin": 25.426,
+      "texte": "bof."
+    },
+    {
+      "debut": 25.476,
+      "fin": 26.526,
+      "texte": "Un modèle Canva,"
+    },
+    {
+      "debut": 26.676,
+      "fin": 27.166,
+      "texte": "bien."
+    },
+    {
+      "debut": 27.236,
+      "fin": 27.966,
+      "texte": "Le top :"
+    },
+    {
+      "debut": 28.036,
+      "fin": 28.666,
+      "texte": "Gamma,"
+    },
+    {
+      "debut": 28.816,
+      "fin": 29.916,
+      "texte": "dix diapos en"
+    },
+    {
+      "debut": 29.916,
+      "fin": 30.726,
+      "texte": "une minute."
+    },
+    {
+      "debut": 30.966,
+      "fin": 31.956,
+      "texte": "Pour une affiche :"
+    },
+    {
+      "debut": 32.046,
+      "fin": 32.866,
+      "texte": "chercher une photo,"
+    },
+    {
+      "debut": 32.866,
+      "fin": 33.496,
+      "texte": "bof."
+    },
+    {
+      "debut": 33.506,
+      "fin": 34.366,
+      "texte": "Un modèle Canva,"
+    },
+    {
+      "debut": 34.366,
+      "fin": 34.866,
+      "texte": "bien."
+    },
+    {
+      "debut": 34.866,
+      "fin": 35.616,
+      "texte": "Le top :"
+    },
+    {
+      "debut": 35.706,
+      "fin": 36.426,
+      "texte": "Gemini,"
+    },
+    {
+      "debut": 36.426,
+      "fin": 37.166,
+      "texte": "l'image en une"
+    },
+    {
+      "debut": 37.166,
+      "fin": 37.896,
+      "texte": "phrase."
+    },
+    {
+      "debut": 38.146,
+      "fin": 38.406,
+      "texte": "Pour les"
+    },
+    {
+      "debut": 38.406,
+      "fin": 39.336,
+      "texte": "commentaires :"
+    },
+    {
+      "debut": 39.426,
+      "fin": 40.226,
+      "texte": "répondre un par"
+    },
+    {
+      "debut": 40.226,
+      "fin": 40.676,
+      "texte": "un,"
+    },
+    {
+      "debut": 40.686,
+      "fin": 41.356,
+      "texte": "bof."
+    },
+    {
+      "debut": 41.406,
+      "fin": 41.906,
+      "texte": "Un outil à"
+    },
+    {
+      "debut": 41.906,
+      "fin": 42.926,
+      "texte": "vingt-neuf dollars,"
+    },
+    {
+      "debut": 42.926,
+      "fin": 43.446,
+      "texte": "bien."
+    },
+    {
+      "debut": 43.446,
+      "fin": 44.176,
+      "texte": "Le top :"
+    },
+    {
+      "debut": 44.186,
+      "fin": 44.886,
+      "texte": "Meta Business"
+    },
+    {
+      "debut": 44.886,
+      "fin": 45.426,
+      "texte": "Suite,"
+    },
+    {
+      "debut": 45.426,
+      "fin": 46.156,
+      "texte": "gratuit."
+    },
+    {
+      "debut": 46.436,
+      "fin": 47.176,
+      "texte": "Résultat :"
+    },
+    {
+      "debut": 47.176,
+      "fin": 47.736,
+      "texte": "les cinq tops"
+    },
+    {
+      "debut": 47.736,
+      "fin": 48.076,
+      "texte": "démarrent"
+    },
+    {
+      "debut": 48.076,
+      "fin": 48.966,
+      "texte": "gratuitement."
+    },
+    {
+      "debut": 48.976,
+      "fin": 49.416,
+      "texte": "Deux heures de"
+    },
+    {
+      "debut": 49.416,
+      "fin": 49.996,
+      "texte": "travail en dix"
+    },
+    {
+      "debut": 49.996,
+      "fin": 50.526,
+      "texte": "minutes."
+    },
+    {
+      "debut": 50.931,
+      "fin": 52.091,
+      "texte": "Écris OUTILS en"
+    },
+    {
+      "debut": 52.091,
+      "fin": 52.971,
+      "texte": "commentaire,"
+    },
+    {
+      "debut": 52.971,
+      "fin": 53.531,
+      "texte": "je t'envoie la"
+    },
+    {
+      "debut": 53.531,
+      "fin": 54.531,
+      "texte": "liste avec les"
+    },
+    {
+      "debut": 54.531,
+      "fin": 55.011,
+      "texte": "liens."
+    },
+    {
+      "debut": 55.011,
+      "fin": 55.451,
+      "texte": "Et suis la"
+    },
+    {
+      "debut": 55.451,
+      "fin": 56.291,
+      "texte": "page pour ne"
+    },
+    {
+      "debut": 56.291,
+      "fin": 57.101,
+      "texte": "rien rater."
+    }
+  ],
+  "avertissements": [
+    "Voix 01 : mot(s) peu distinct(s) : « i » entendu « rien », « a » entendu « ia »",
+    "Voix 02 : mot(s) peu distinct(s) : « kol » entendu « rien », « l'i » entendu « col », « a » entendu « l'ia »",
+    "Voix 06 : mot(s) peu distinct(s) : « chercher » entendu « cherchez »"
+  ]
+}

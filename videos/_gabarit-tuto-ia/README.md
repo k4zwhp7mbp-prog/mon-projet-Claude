@@ -81,6 +81,8 @@ Pour prévisualiser et retoucher dans HyperFrames Studio : `npm run dev`.
 | `capture`      | etape, resultat              | Chemin de l'image, ex. `assets/captures/etape-1.png`                                     |
 | `zoom`         | etape, resultat              | `{ "x": 0.3, "y": 0.84, "echelle": 1.7 }` : point visé et grossissement final            |
 | `zoom.depart`  | etape, resultat (facultatif) | `{ "y": 0.38 }` : la vue démarre ailleurs puis glisse vers le point visé (panoramique)   |
+| `zoom.a`, `zoom.duree` | etape, resultat (facultatif) | Seconde où le zoom ou le panoramique démarre (0,55 par défaut) et sa durée (1,1 s) : caler le mouvement sur un mot de la voix |
+| `badge`        | etape, resultat (facultatif) | Texte de la pastille à la place de « Étape 1/3 », ex. `"1/5 · Chercher"` (format classement) |
 | `clic`         | etape (facultatif)           | `{ "x": 0.2, "y": 0.865, "a": 2.2 }` : point cliqué et seconde du clic dans la scène     |
 | `gain`         | resultat                     | Texte du tampon vert, ex. `"2 h gagnées"`                                                |
 | `mot_cle`      | cta                          | Mot à commenter, ex. `"RÉSUMÉ"`                                                          |

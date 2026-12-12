@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Tableaux « Bof / Bien / Top » ILLUSTRÉS servant à fabriquer les captures de la vidéo 03.
+  Aucun logo officiel : pastilles avec initiales, couleurs de notre charte.
+  États : #cat-1 ... #cat-5, #resultat (ouvrir tiers.html#cat-1).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Bricolage"; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "DM Sans"; src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1500px; overflow: hidden; background: #FFF4E2; font-family: "DM Sans", sans-serif; color: #14123A; }
+  .etat { display: none; position: absolute; inset: 0; padding: 50px 54px; flex-direction: column; gap: 34px; }
+  .etat:target { display: flex; }
+  .ligne { flex: 1; display: flex; align-items: center; gap: 34px; padding: 30px 38px; border-radius: 44px; background: #fff; border: 4px solid #eadfcb; }
+  .tier { flex: none; width: 210px; height: 118px; border-radius: 30px; display: grid; place-items: center; font-family: "Bricolage"; font-weight: 800; font-size: 56px; letter-spacing: .03em; }
+  .bof .tier { background: #E9E2D6; color: #8a8176; }
+  .bien .tier { background: #FFD66B; color: #14123A; }
+  .top { background: #14123A; border-color: #3DDC97; border-width: 6px; box-shadow: 0 18px 0 #3DDC97; }
+  .top .tier { background: #3DDC97; color: #14123A; }
+  .ico { flex: none; width: 150px; height: 150px; border-radius: 40px; display: grid; place-items: center; font-family: "Bricolage"; font-weight: 800; font-size: 64px; color: #fff; }
+  .txt { flex: 1; min-width: 0; }
+  .nom { font-family: "Bricolage"; font-weight: 800; font-size: 62px; line-height: 1.02; }
+  .note { margin-top: 10px; font-size: 36px; font-weight: 600; color: #6f675d; line-height: 1.2; }
+  .bof .nom { color: #8a8176; text-decoration: line-through; text-decoration-thickness: 5px; text-decoration-color: #c9bfae; }
+  .top .nom { color: #FFF4E2; }
+  .top .note { color: #3DDC97; }
+  .tag { display: inline-block; margin-top: 14px; padding: 6px 20px; border-radius: 999px; background: #FFD66B; color: #14123A; font-weight: 800; font-size: 30px; }
+  /* Résultat */
+  body.court { height: 864px; }
+  .res { padding: 34px 44px !important; gap: 16px !important; }
+  .res h2 { font-family: "Bricolage"; font-weight: 800; font-size: 60px; text-align: center; }
+  .res h2 span { color: #FF8A1F; }
+  .item { display: flex; align-items: center; gap: 24px; padding: 14px 30px; border-radius: 36px; background: #14123A; color: #FFF4E2; }
+  .item .ico { width: 96px; height: 96px; font-size: 44px; border-radius: 32px; }
+  .item .nom { font-size: 48px; color: #FFF4E2; }
+  .item .note { font-size: 32px; color: #3DDC97; margin-top: 4px; }
+  .item .ok { margin-left: auto; flex: none; padding: 10px 24px; border-radius: 999px; background: #FFD66B; color: #14123A; font-weight: 800; font-size: 30px; }
+</style>
+</head>
+<body>
+<script>if (location.hash === "#resultat") document.body.classList.add("court");</script>
+<!-- 1. Recherche -->
+<section class="etat" id="cat-1">
+  <div class="ligne bof"><div class="tier">BOF</div><div class="ico" style="background:#9aa3b5">G</div><div class="txt"><div class="nom">Google + 10 onglets</div><div class="note">30 min à tout recouper</div></div></div>
+  <div class="ligne bien"><div class="tier">BIEN</div><div class="ico" style="background:#4a8f7c">C</div><div class="txt"><div class="nom">ChatGPT</div><div class="note">Réponse rapide, sources à vérifier</div></div></div>
+  <div class="ligne top"><div class="tier">TOP</div><div class="ico" style="background:#2b7a8c">P</div><div class="txt"><div class="nom">Perplexity</div><div class="note">Réponse + sources citées</div><span class="tag">Gratuit</span></div></div>
+</section>
+<!-- 2. Rédaction -->
+<section class="etat" id="cat-2">
+  <div class="ligne bof"><div class="tier">BOF</div><div class="ico" style="background:#9aa3b5">✎</div><div class="txt"><div class="nom">La page blanche</div><div class="note">1 h pour un mail clair</div></div></div>
+  <div class="ligne bien"><div class="tier">BIEN</div><div class="ico" style="background:#5b6fd6">T</div><div class="txt"><div class="nom">Traduire de l'anglais</div><div class="note">Ça marche, mais ça sonne faux</div></div></div>
+  <div class="ligne top"><div class="tier">TOP</div><div class="ico" style="background:#d9774b">C</div><div class="txt"><div class="nom">Claude</div><div class="note">Écrit en bon français, à ta place</div><span class="tag">Gratuit</span></div></div>
+</section>
+<!-- 3. Présentations -->
+<section class="etat" id="cat-3">
+  <div class="ligne bof"><div class="tier">BOF</div><div class="ico" style="background:#9aa3b5">P</div><div class="txt"><div class="nom">PowerPoint vide</div><div class="note">2 h de mise en page</div></div></div>
+  <div class="ligne bien"><div class="tier">BIEN</div><div class="ico" style="background:#3aa6c9">C</div><div class="txt"><div class="nom">Modèle Canva</div><div class="note">Joli, mais tu remplis tout</div></div></div>
+  <div class="ligne top"><div class="tier">TOP</div><div class="ico" style="background:#7a4fd6">G</div><div class="txt"><div class="nom">Gamma</div><div class="note">10 diapos en 1 minute</div><span class="tag">Crédits gratuits</span></div></div>
+</section>
+<!-- 4. Visuels -->
+<section class="etat" id="cat-4">
+  <div class="ligne bof"><div class="tier">BOF</div><div class="ico" style="background:#9aa3b5">⌕</div><div class="txt"><div class="nom">Chercher une photo</div><div class="note">Des heures pour un résultat moyen</div></div></div>
+  <div class="ligne bien"><div class="tier">BIEN</div><div class="ico" style="background:#3aa6c9">C</div><div class="txt"><div class="nom">Modèle Canva</div><div class="note">Vu et revu partout</div></div></div>
+  <div class="ligne top"><div class="tier">TOP</div><div class="ico" style="background:#3b6fd1">G</div><div class="txt"><div class="nom">Gemini</div><div class="note">L'image en une phrase</div><span class="tag">Gratuit</span></div></div>
+</section>
+<!-- 5. Commentaires -->
+<section class="etat" id="cat-5">
+  <div class="ligne bof"><div class="tier">BOF</div><div class="ico" style="background:#9aa3b5">✋</div><div class="txt"><div class="nom">Répondre un par un</div><div class="note">Tes soirées y passent</div></div></div>
+  <div class="ligne bien"><div class="tier">BIEN</div><div class="ico" style="background:#5b6fd6">M</div><div class="txt"><div class="nom">Outil payant</div><div class="note">Dès 29 $ par mois</div></div></div>
+  <div class="ligne top"><div class="tier">TOP</div><div class="ico" style="background:#1877f2">M</div><div class="txt"><div class="nom">Meta Business Suite</div><div class="note">Commentaire → message auto</div><span class="tag">Gratuit</span></div></div>
+</section>
+<!-- Résultat -->
+<section class="etat res" id="resultat">
+  <h2>Mes 5 <span>TOP</span></h2>
+  <div class="item"><div class="ico" style="background:#2b7a8c">P</div><div><div class="nom">Perplexity</div><div class="note">Chercher</div></div><div class="ok">Dès 0 FCFA</div></div>
+  <div class="item"><div class="ico" style="background:#d9774b">C</div><div><div class="nom">Claude</div><div class="note">Écrire</div></div><div class="ok">Dès 0 FCFA</div></div>
+  <div class="item"><div class="ico" style="background:#7a4fd6">G</div><div><div class="nom">Gamma</div><div class="note">Présenter</div></div><div class="ok">Dès 0 FCFA</div></div>
+  <div class="item"><div class="ico" style="background:#3b6fd1">G</div><div><div class="nom">Gemini</div><div class="note">Illustrer</div></div><div class="ok">Dès 0 FCFA</div></div>
+  <div class="item"><div class="ico" style="background:#1877f2">M</div><div><div class="nom">Meta Business Suite</div><div class="note">Répondre</div></div><div class="ok">Dès 0 FCFA</div></div>
+</section>
+</body>
+</html>
