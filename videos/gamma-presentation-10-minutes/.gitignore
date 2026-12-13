@@ -1,0 +1,4 @@
+# Dépôt public : la voix clonée (audio, identifiants) et le rendu qui la contient restent hors du dépôt.
+# Pour refaire la vidéo : npm run generer (clé ElevenLabs dans l'environnement), puis npm run render.
+assets/voix/
+renders/
